@@ -1,6 +1,6 @@
 # 05 — HIVE-QUEEN v12.2 Competition Readiness Checklist
 
-**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426m` (v12.6 production pass) · **Manual:** BIOBUZZ TU07
+**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426n` (v12.6 production pass) · **Manual:** BIOBUZZ TU07
 
 This file separates **what has been verified in CAD/analysis** (done, with numbers) from **what can only be verified on the real robot** (checklist for the build/pit crew). CAD can prove geometry, not friction, wiring, or tuning.
 
@@ -24,8 +24,8 @@ See also [`06_WIRING_PLAN.md`](06_WIRING_PLAN.md) (every cable, port and length)
 | 9 Mechanism sweeps | **6 mechanisms swept through full travel, 0 collisions**: intake low→high, gecko 1/2 lift, counter-wheel, indexer gate 0→60°, G407 blocker |
 | 10 Support chain | every custom part connects to the chassis through ≤ 0.15 mm contacts |
 | 11 Device screw paths (v12.5) | every sensor, the main switch, the servo injector and the HuskyLens: each mounting hole has a matching hole with material around it in a printed or CNC part (2/2, 2/2, 2/2, 2/2, 3/3, 4/4, 2/2) |
-| Fastening audit (v12.6, `cad/fastening_audit.py`) | every non-moving custom part has a real screw path into another part; contact alone never counts. **v111426m: 63 parts checked, 0 unfastened; 48 have real screw paths and 15 are moving parts (swing arms, gates, hood, compliant wheels) that ride bearings or REX shafts.** Whole-token classification (the old substring skip list hid 4 unscrewed parts, and the sign slide rails were only resting on the mid towers - now 2x M4 each). Custom-to-custom joints are now also part of Gate 11 (HuskyLens bracket → turret plate 5/2) |
-| Production pass (v111426m) | Flywheel saddles, intake stop plates and the M7 cradle are screwed down; S1/S3/S6 drive their mechanisms through goBILDA 4001 servo-to-REX couplers; the 5 CNC plates are flat 2D (`cad/CNC/`, verified by `cad/export_cnc.py`); `cad/cots_mount_audit.py`: every COTS device has screw paths |
+| Fastening audit (v12.6, `cad/fastening_audit.py`) | every non-moving custom part has a real screw path into another part; contact alone never counts. **v111426n: 63 parts checked, 0 unfastened; 48 have real screw paths and 15 are moving parts (swing arms, gates, hood, compliant wheels) that ride bearings or REX shafts.** Whole-token classification (the old substring skip list hid 4 unscrewed parts, and the sign slide rails were only resting on the mid towers - now 2x M4 each). Custom-to-custom joints are now also part of Gate 11 (HuskyLens bracket → turret plate 5/2) |
+| Production pass (v111426n) | Flywheel saddles, intake stop plates and the M7 cradle are screwed down; S1/S3/S6 drive their mechanisms through goBILDA 4001 servo-to-REX couplers; the 5 CNC plates are flat 2D (`cad/CNC/`, verified by `cad/export_cnc.py`); `cad/cots_mount_audit.py`: every COTS device has screw paths |
 | Belts | 7 belts (4 HTD-5M 9 mm, 3 HTD-3M 6 mm in the magazine), all exact (0.000 mm) |
 
 Every mechanism also stays inside R105 at its **mechanical** extreme, not just its software limit (R105.B). That includes the G407 blocker at any angle: X ≤ 291.5 mm, well inside 610 mm.
@@ -34,7 +34,7 @@ Every mechanism also stays inside R105 at its **mechanical** extreme, not just i
 | Rule | Status |
 |---|---|
 | R102 / R105 | ✅ see above |
-| R104 weight | no limit. Estimate **12.39 kg (27.3 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426m): CG 128 mm high, 43/57 front/rear axle load, 1.04 g needed to tip (more than the tyres can grip); 46 deg to tip backward |
+| R104 weight | no limit. Estimate **12.39 kg (27.3 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426n): CG 128 mm high, 43/57 front/rear axle load, 1.04 g needed to tip (more than the tyres can grip); 46 deg to tip backward |
 | R203 / R204 | ✅ backdrivable 312 RPM drive (pushable unpowered); no floor-grabbing |
 | R401–R403 signs | ✅ 174 × 78 mm plates (min 165 × 64) with 57.5 mm white numerals (≈ 2.25 in) and a 7.25 mm border visible inside the rail lips (min 6). One on each side, 180° apart. Red/blue plates swap on slide rails, so the opposite colour is never visible |
 | R501 motors | ✅ 8 × goBILDA 5203 (Yellow Jacket 5203 series is listed) |
@@ -150,6 +150,7 @@ Gates 1–10 re-pass with the holes in.
 - [ ] Flywheel: tune kS / kV / kP until the at-speed window holds within ±30 RPM between shots.
 - [ ] **Shot table:** fire 10 POLLEN and 10 NECTAR at D = 0.75, 1.0 and 1.25 m from the CELL lip; record RPM, hood and hit rate. Expect POLLEN and NECTAR to need different settings.
 - [ ] HuskyLens: learn the HIVE AprilTags (IDs per the table in `RobotConstants`).
+- [ ] HuskyLens pitch: measure the mounted angle (phone inclinometer on the bracket) and set `HUSKYLENS_PITCH_DEG` (CAD 38°). Confirm the up CELL's tag cluster is detected at 0.75, 1.0 and 1.25 m; if it is not seen at 1.25 m, aim stays on odometry there (expected fallback).
 - [ ] Auto: run the full 30 s routine 10 times from both alliance sides. It **must park by 30 s every time**, even if a step fails.
 
 ### 2.4 Pre-match pit routine

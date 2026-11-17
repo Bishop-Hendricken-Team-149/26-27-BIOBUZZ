@@ -92,11 +92,11 @@
    "file": "dfrobot_huskylens_mount_block.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 10.2,
+   "vol_cm3": 9.4,
    "extents_mm": [
-    18.0,
+    18.6,
     27.9,
-    35.2
+    41.0
    ],
    "fits_plate": true,
    "plate": "256"

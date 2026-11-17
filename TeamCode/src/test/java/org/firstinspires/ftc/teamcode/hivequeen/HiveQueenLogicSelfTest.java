@@ -779,7 +779,7 @@ public final class HiveQueenLogicSelfTest {
     // ------------------------------------------------------------------------------------------
     static void cameraOffset() {
         group = "CameraOffset";
-        // Target dead ahead of the SHOOTER at 1.2 m horizontal: the camera, 86 mm to the right, sees it
+        // Target dead ahead of the SHOOTER at 1.2 m horizontal: the camera, 88.5 mm to the right, sees it
         // slightly LEFT; converting back must give ~0 deg.
         double camX = RobotConstants.HUSKYLENS_ROBOT_X_MM, camY = RobotConstants.HUSKYLENS_ROBOT_Y_MM;
         double tx = RobotConstants.SHOOTER_EXIT_X_MM + 1200, ty = 0;
@@ -790,6 +790,25 @@ public final class HiveQueenLogicSelfTest {
         near(ShotTable.cameraToShooterYawDeg(10.0, 1000, RobotConstants.SHOOTER_EXIT_X_MM, 0.0), 10.0, 1e-9,
                 "camera at the shooter exit: no correction");
         check(!Double.isNaN(ShotTable.cameraToShooterYawDeg(0.0, Double.NaN, camX, camY)), "NaN range -> default range");
-        near(RobotConstants.CAMERA_HEIGHT_MM, 354.0, 1e-9, "HuskyLens lens height 354 mm (CAD)");
+        near(RobotConstants.CAMERA_HEIGHT_MM, 353.3, 1e-9, "HuskyLens lens height 353.3 mm (CAD, pitched pose)");
+
+        // Pitched camera: project a known robot-frame ray into the image, then invert it.
+        int w = RobotConstants.HUSKYLENS_IMAGE_WIDTH_PX, h = RobotConstants.HUSKYLENS_IMAGE_HEIGHT_PX;
+        double hfov = RobotConstants.HUSKYLENS_HFOV_DEG, pitch = RobotConstants.HUSKYLENS_PITCH_DEG;
+        double f = (w / 2.0) / Math.tan(Math.toRadians(hfov / 2.0));
+        double yaw = Math.toRadians(12.0), elev = Math.toRadians(40.0), p = Math.toRadians(pitch);
+        double xr = Math.cos(elev) * Math.cos(yaw), yr = Math.cos(elev) * Math.sin(yaw), zr = Math.sin(elev);
+        double xc = xr * Math.cos(p) + zr * Math.sin(p), zc = -xr * Math.sin(p) + zr * Math.cos(p);
+        double xPx = w / 2.0 - f * yr / xc, yPx = h / 2.0 - f * zc / xc;
+        check(xPx > 0 && xPx < w && yPx > 0 && yPx < h, "12 deg left / 40 deg up is inside the pitched frame");
+        near(ShotTable.pitchedPixelToYawDeg(xPx, yPx, w, h, hfov, pitch), 12.0, 1e-9, "pitched pixel -> true 12 deg yaw");
+        double level = Math.toDegrees(Math.atan((w / 2.0 - xPx) / f));
+        check(Math.abs(level - 12.0) > 2.0, "level-camera formula would under-read it by >2 deg");
+        near(ShotTable.pitchedPixelToYawDeg(w / 2.0, 17.0, w, h, hfov, pitch), 0.0, 1e-9, "centre column -> 0 deg at any height");
+        near(ShotTable.pitchedPixelToYawDeg(250.0, h / 2.0, w, h, hfov, 0.0),
+                Math.toDegrees(Math.atan((w / 2.0 - 250.0) / f)), 1e-9, "pitch 0 -> level pinhole formula");
+        // Shot window: tags 32-45 deg above the lens must sit inside the pitched vertical view.
+        double halfV = Math.toDegrees(Math.atan((h / 2.0) / f));
+        check(pitch - halfV < 32.0 && pitch + halfV > 45.0, "38 deg pitch frames tags 32-45 deg up (0.75-1.25 m)");
     }
 }

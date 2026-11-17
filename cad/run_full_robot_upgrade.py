@@ -699,12 +699,28 @@ add(s6c, "turret_servo_cradle_s6_hood", "mount_slate")
 # flange lies on the plate's outboard face, held by 2x M3 through the plate (see HUSKY_PLATE_SCREWS). Lens aim unchanged.
 # The 2" screen sits 3.5 mm behind the PCB over Z 329.8-365.9, so the block stays behind the screen plane
 # (X <= 72.0) and only a lip under the screen reaches forward to the ear standoffs (X 75.29).
-hk = U(box(56.05, 72.0, -100.0, -72.1, 316.0, 334.0), box(71.0, 75.25, -100.0, -72.1, 316.0, 329.5),
+# v12.6: the camera is pitched 38 deg nose-up about its ear line (v12_design HUSKY_PITCH_DEG) so it can see the CELL
+# tag clusters under the upward CELL. The ear seat (lip) and ear holes rotate with the board; the body is cut back by the
+# board's tilted envelope (+0.3 mm) so the leaning screen clears it.
+_hp = L["husky_pitch"]
+_hd = (math.cos(math.radians(L["HUSKY_PITCH_DEG"])), 0.0, math.sin(math.radians(L["HUSKY_PITCH_DEG"])))
+_hy0, _hy1 = -102.5, -74.6
+_ym = (_hy0 + _hy1) / 2.0
+
+
+def _hbox(x0, x1, z0, z1, dy=0.0):
+    c = _hp(((x0 + x1) / 2.0, _ym, (z0 + z1) / 2.0))
+    return obox3(c, _hd, (0.0, 1.0, 0.0), x1 - x0, (_hy1 - _hy0) + dy, z1 - z0)
+
+
+hk = U(box(56.05, 72.0, _hy0, _hy1, 316.0, 334.0), _hbox(71.0, 75.25, 316.0, 329.5),
        box(L["HUSKY_FLANGE_X"][0], L["HUSKY_FLANGE_X"][1], -100.0, -95.0, 316.0, 334.0))   # v12.6: flange on the plate's outboard face
+S(hk, _hbox(71.75, 90.0, 329.6, 372.0, 12.0))          # the tilted board + screen envelope (+0.3 mm)
 for _sx, _sz in L["HUSKY_PLATE_SCREWS"]:
     S(hk, tb.createCylinderOrCone(P(_sx, -101.0, _sz), 0.17, P(_sx, -84.0, _sz), 0.17))
 for _hy in L["HUSKY_EAR_YS"]:
-    S(hk, cyl(66.0, _hy, L["HUSKY_EAR_Z"], 75.6, _hy, L["HUSKY_EAR_Z"], 2.0))
+    _e0, _e1 = _hp((66.0, _hy, L["HUSKY_EAR_Z"])), _hp((75.6, _hy, L["HUSKY_EAR_Z"]))
+    S(hk, cyl(_e0[0], _e0[1], _e0[2], _e1[0], _e1[1], _e1[2], 2.0))
 add(hk, "dfrobot_huskylens_mount_block", "mount_slate")
 deck = box(-168.0, 12.0, -180.0, 180.0, 216.0, 222.0)
 S(deck, box(-124.0, 13.0, -SH_OUT, SH_OUT, 210.0, 230.0), box(-32.0, 13.0, -76.0, 76.0, 210.0, 230.0))

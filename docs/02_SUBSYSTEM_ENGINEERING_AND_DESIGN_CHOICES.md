@@ -1,6 +1,6 @@
 # 02 — Project HIVE-QUEEN v12: Part-by-Part Subsystem Engineering, Kinematics & Design Choices
 
-**Team:** FTC Team 149 · **CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426m` (v12.6 production pass; v12.3 buildability pass `HIVE QUEEN v111426e`; earlier passes `HIVE QUEEN v111426` = v12.0, `v111426b` = v12.1 and `v111426c` = v12.2 kept for reference) · local STEP `cad/STEP/project_hive_queen_robot_v12.step`
+**Team:** FTC Team 149 · **CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426n` (v12.6 production pass; v12.3 buildability pass `HIVE QUEEN v111426e`; earlier passes `HIVE QUEEN v111426` = v12.0, `v111426b` = v12.1 and `v111426c` = v12.2 kept for reference) · local STEP `cad/STEP/project_hive_queen_robot_v12.step`
 
 **v12 verification (re-run on the saved document, `cad/verify_v12_gates.py` → `cad/out/v12_gate_report.json`):**
 `1,808` visible solid bodies · **`0` unfiltered B-Rep overlaps** (every body pair, no masking) · `0` multi-lump / sub-0.25 cm³ custom bodies · **every custom body chained to the chassis by contacts ≤ 0.15 mm (Gate 10)** · **6 mechanisms swept through full travel with 0 collisions (Gate 9)** · stowed `444.0 × 447.6 × 445.6 mm` (R102) · expanded `464.8 × 447.6 × 445.6 mm` (R105) · `91.95 mm` NECTAR clears all 10 path stations · all 7 HTD-5M belts exact to `0.003 mm`.
@@ -23,7 +23,7 @@ All numbers below come from the single source `cad/v12_design.py`, which both th
 
 ---
 
-## v12.6 production pass (CAD `HIVE QUEEN v111426m`)
+## v12.6 production pass (CAD `HIVE QUEEN v111426n`)
 
 A whole-robot "can it be built and wired" review found parts that every geometry gate passed but nothing held. Contact is not
 fastening, so each was given a real screw path, and the audits (`cad/fastening_audit.py`, `cad/cots_mount_audit.py`) now classify
@@ -39,6 +39,7 @@ parts by whole name tokens instead of substrings (the old skip list let "wheel" 
 | Plate stock stays **metric 6.0 / 5.0 mm 5052** | The deck sits on the tower tops and carries parts on top, so it cannot grow to 6.35 mm (0.250") or shrink to 4.75 mm (0.187") without moving everything | Order from **JLCCNC** (5052 in 5/6 mm, taps holes). SendCutSend, OSH Cut and Protocase stock inch sizes only |
 | **Real flywheels:** 2x goBILDA **3628-0032-0082** plates (82 x 6 mm, 152 g, 1651 g-cm2) per side, bolted through the 32 mm pattern of a goBILDA **1313-1632-4008** hub (plates clocked 45 deg); the main shaft is now REX | The source model's "flywheel" was a solid 82 x 10 mm REX disc (~415 g) that goBILDA does not make | ~4.0 J stored at 1050 RPM, so a NECTAR shot costs ~15 % of it (~7.5 % speed drop) instead of ~30 % with one plate per side |
 | **Ball-count sensors** moved to queue slots 2 and 3 (slot 1 = throat Color V3, slot 4 = lip Color V3) | The old spots straddled slots: ballCount2 saw the held ball, so the code read "full" with one ball aboard | The code counts by slot occupancy (`BallCounter`), with lip/throat edge counting as the primary count |
+| **HuskyLens pitched 38° nose-up** about its ear line (bracket seat and ear holes rotate with it; body cut back for the leaning screen; moved 2.5 mm outboard so the board clears the side plate) | The tags are under the CELLS, 32–45° above the lens from the shot window; the level camera's ±23° view never reached them | Tags at 44.5° / 37.4° / 32.1° (0.75 / 1.0 / 1.25 m) inside the 14.6–61.4° view; pitched pixel→yaw self-tested |
 | **Sign slide rails bolted to the mid towers:** bottom rails get a tab to Z 106, top rails a base to Z 213, each with 2x M4 on the tower's hole grid (right: M4 x 16 + nylock into the tower wall; left: the tower's open side faces out, so M4 x 60 crosses the channel through printed spacer tubes to its far wall) | The rails only rested on the towers (the old audit exempted anything named "sign") | Fastening audit: 63 parts checked, 0 unfastened |
 | **Hole driller rejects crossing and tangent holes** (with their mated hole) | A side-plate joint hole ran through a deck-joint hole (two inserts in one place) and a hole tangent to a face tore the printed mesh | 5 holes / 6 joint pairs dropped; 60/60 print files watertight |
 | **Sign plate 174 x 78 mm** | The rail lips cover 3 mm top and bottom, so only 4.25 mm of the old border showed (R403 needs 6 mm) | 7.25 mm visible border, 72 mm visible background |
@@ -200,7 +201,7 @@ The v11 "spring-in-a-slot" gecko axles changed belt length as they moved. v12 us
 * **Topspin (Gate 8):** `5203-2402-0005` (1150 RPM) gives front-wheel surface speed `5.78 m/s` and rear `8.67 m/s`, so `v_rear > v_front` and the exit speed is about `7.23 m/s`.
 * **M6** is 5 mm further outboard than in v11 and coupled to the right pivot stub, so its shaft can't run into the arm hub.
 * **Hood** (`variable_pitch_exit_hood_full`): the hinge moved 20 mm rearward to `(-116, 382)`, out of the NECTAR exit column. It is driven coaxially by **S6** through `hood_servo_shaft_coupler`. Top at `Z = 439.3`.
-* **HuskyLens** (I2C; the spec chose it over the Limelight 3A, which is also legal per R702 Table 12-9): the real DFRobot SEN0305 model, front-right, with the lens at `(Y −86, Z 354)` facing forward.
+* **HuskyLens** (I2C; the spec chose it over the Limelight 3A, which is also legal per R702 Table 12-9): the real DFRobot SEN0305 model, front-right, lens at `(X 64.5, Y −88.5, Z 353)`, **pitched 38° nose-up**. The CELL tag clusters face the floor from about 1.22 m (manual 9.6/9.9), so from the 0.75–1.25 m shot window they sit 32–45° above the lens; a level camera (±23° vertical view) never saw them. At 38° the view covers about 15–61°. The code converts pixels to yaw with the pitch (`ShotTable.pitchedPixelToYawDeg`); Pinpoint odometry stays the primary aim and vision corrects it when tags are seen.
   * It hangs by its two M3 ears from `dfrobot_huskylens_mount_block`. **v12.6 fix:** that block used to only *touch* the plate's 5 mm front edge, with no screws (the overlap and contact gates can't tell touching from fastened). It is now an L-bracket: a 5 mm flange lies on the plate's outboard face and 2× M3 × 12 go through flange + plate into nylock nuts on the inboard side. Gate 11 now also checks custom-to-custom screw joints, starting with this one.
   * The block stays behind the 3.5 mm screen on the back of the PCB, and only a lip under the screen reaches the ear standoffs.
 

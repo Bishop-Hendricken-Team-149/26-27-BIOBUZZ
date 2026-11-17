@@ -2,41 +2,41 @@
  "step": [
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/STEP/project_hive_queen_robot_v12.step",
-   161783035
+   161791690
   ],
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/out/HIVE_QUEEN_149_FUSION360.step",
-   161783031
+   161791686
   ]
  ],
  "3mf": [
   [
    "floating_spoked_compliant_wheel_1",
-   33271
+   33274
   ],
   [
    "floating_intake_swing_arm_left",
-   10683
+   10685
   ],
   [
    "intake_upright_bearing_and_stop_plate_left",
-   20612
+   20610
   ],
   [
    "floating_intake_swing_arm_right",
-   10721
+   10700
   ],
   [
    "intake_upright_bearing_and_stop_plate_right",
-   29038
+   29033
   ],
   [
    "gecko1_coaxial_swing_arm_on_m8",
-   17003
+   16998
   ],
   [
    "gecko2_coaxial_swing_arm_left",
-   11859
+   11852
   ],
   [
    "gecko2_coaxial_swing_arm_right",
@@ -44,11 +44,11 @@
   ],
   [
    "indexer_stopper_gate_3prong_fingers",
-   16080
+   16084
   ],
   [
    "unified_continuous_j_chute",
-   29406
+   29405
   ],
   [
    "sprung_magazine_shroud_left",
@@ -56,67 +56,67 @@
   ],
   [
    "sprung_magazine_shroud_right",
-   10868
+   10864
   ],
   [
    "s3_indexer_servo_bracket",
-   16568
+   16571
   ],
   [
    "magazine_outboard_double_shear_plate_right",
-   16541
+   16544
   ],
   [
    "m7_intake_motor_clamp_saddle_left",
-   12421
+   12418
   ],
   [
    "m8_magazine_motor_clamp_saddle_right",
-   9348
+   9358
   ],
   [
    "shooter_coaxial_swing_arm_left",
-   15608
+   15617
   ],
   [
    "shooter_coaxial_swing_arm_right",
-   15640
+   15648
   ],
   [
    "variable_pitch_exit_hood_full",
-   8781
+   8789
   ],
   [
    "turret_side_plate_foot_bracket_left",
-   5144
+   5145
   ],
   [
    "turret_side_plate_foot_bracket_right",
-   6142
+   6143
   ],
   [
    "turret_ds_standoff_tube_left_-46",
-   14935
+   14938
   ],
   [
    "turret_ds_standoff_tube_left_50",
-   14997
+   14994
   ],
   [
    "turret_ds_standoff_tube_right_-60",
-   15581
+   15579
   ],
   [
    "turret_ds_standoff_tube_right_50",
-   15561
+   15559
   ],
   [
    "turret_flywheel_motor_saddle_left_m5",
-   13060
+   13066
   ],
   [
    "turret_flywheel_motor_saddle_right_m6",
-   13346
+   13345
   ],
   [
    "turret_servo_cradle_s6_hood",
@@ -124,71 +124,71 @@
   ],
   [
    "dfrobot_huskylens_mount_block",
-   16891
+   18415
   ],
   [
    "odom_pod_center_y_strafe_rear_cradle",
-   11121
+   11117
   ],
   [
    "odom_pod_left_x_rail_cradle",
-   12124
+   12103
   ],
   [
    "pinpoint_v2_mount_plate",
-   11086
+   11089
   ],
   [
    "rev_control_hub_mount_plate_right",
-   6203
+   6204
   ],
   [
    "rev_expansion_hub_mount_plate_left",
-   10687
+   10686
   ],
   [
    "rev_main_power_switch_housing",
-   10760
+   10761
   ],
   [
    "main_power_switch_impact_guard_cage",
-   4564
+   4567
   ],
   [
    "g407_front_lip_blocker_gate",
-   13105
+   13074
   ],
   [
    "asymmetrical_funnel_wing_left_long",
-   7008
+   6999
   ],
   [
    "asymmetrical_funnel_wing_right_short",
-   7047
+   7050
   ],
   [
    "g409_sloped_deck_shed_shield_left",
-   5973
+   5974
   ],
   [
    "g409_sloped_deck_shed_shield_right",
-   3356
+   3354
   ],
   [
    "s1_servo_guard_cage",
-   12814
+   12810
   ],
   [
    "sign_rail_bolt_spacer_left_-28_112",
-   15074
+   15071
   ],
   [
    "sign_rail_bolt_spacer_left_-28_208",
-   15064
+   15066
   ],
   [
    "sign_rail_bolt_spacer_left_4_112",
-   14956
+   14953
   ],
   [
    "sign_rail_bolt_spacer_left_4_208",
@@ -196,19 +196,19 @@
   ],
   [
    "robot_sign_left_slide_rail_bottom",
-   4231
-  ],
-  [
-   "robot_sign_left_slide_rail_top",
-   4264
-  ],
-  [
-   "robot_sign_right_slide_rail_bottom",
    4225
   ],
   [
+   "robot_sign_left_slide_rail_top",
+   4267
+  ],
+  [
+   "robot_sign_right_slide_rail_bottom",
+   4221
+  ],
+  [
    "robot_sign_right_slide_rail_top",
-   4261
+   4263
   ]
  ],
  "stl": [

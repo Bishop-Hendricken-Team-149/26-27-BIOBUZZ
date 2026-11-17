@@ -65,6 +65,7 @@ public class HuskyLensTargeting {
         // Accumulate per-cluster (cluster index = (tagId - 30) / 4, 0..3).
         int[] count = new int[4];
         double[] sumX = new double[4];
+        double[] sumY = new double[4];
         double[] sumW = new double[4];
         for (HuskyLens.Block b : blocks) {
             int tagId = learnedIdToAprilTag(b.id);
@@ -73,6 +74,7 @@ public class HuskyLensTargeting {
             if (c < 0 || c > 3) continue;
             count[c]++;
             sumX[c] += b.x;
+            sumY[c] += b.y;
             sumW[c] += b.width;
         }
         int best = -1;
@@ -89,8 +91,12 @@ public class HuskyLensTargeting {
         double cx = sumX[best] / count[best];
         double meanWidthPx = sumW[best] / count[best];
         double slantMm = widthToRangeMm(meanWidthPx);
-        double camYaw = pixelToYawDeg(cx) + RobotConstants.CAMERA_YAW_OFFSET_DEG;
-        // The lens is 86 mm right of the shooter centreline: convert to the shooter-axis bearing.
+        double cy = sumY[best] / count[best];
+        // The camera is pitched nose-up (tags face the floor from above the lens): use both pixel axes.
+        double camYaw = ShotTable.pitchedPixelToYawDeg(cx, cy, RobotConstants.HUSKYLENS_IMAGE_WIDTH_PX,
+                RobotConstants.HUSKYLENS_IMAGE_HEIGHT_PX, RobotConstants.HUSKYLENS_HFOV_DEG,
+                RobotConstants.HUSKYLENS_PITCH_DEG) + RobotConstants.CAMERA_YAW_OFFSET_DEG;
+        // The lens is 88.5 mm right of the shooter centreline: convert to the shooter-axis bearing.
         double horiz = ShotTable.slantToHorizontalMm(slantMm,
                 RobotConstants.CELL_TAG_HEIGHT_MM - RobotConstants.CAMERA_HEIGHT_MM);
         double yaw = ShotTable.cameraToShooterYawDeg(camYaw, horiz,
@@ -105,13 +111,6 @@ public class HuskyLensTargeting {
         int idx = learnedId - 1;
         int[] table = RobotConstants.HUSKYLENS_LEARNED_ID_TO_APRILTAG;
         return (idx >= 0 && idx < table.length) ? table[idx] : -1;
-    }
-
-    /** Horizontal pixel -> yaw (deg, + = left of centre) using a pinhole model. */
-    static double pixelToYawDeg(double xPx) {
-        double half = RobotConstants.HUSKYLENS_IMAGE_WIDTH_PX / 2.0;
-        double focalPx = half / Math.tan(Math.toRadians(RobotConstants.HUSKYLENS_HFOV_DEG / 2.0));
-        return Math.toDegrees(Math.atan((half - xPx) / focalPx));
     }
 
     /** Apparent tag width -> range (mm). Rough: ignores tag tilt (tags face the floor, Sec. 9.9). */

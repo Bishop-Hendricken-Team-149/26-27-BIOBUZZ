@@ -1,7 +1,7 @@
 # FTC 2026–2027 BIOBUZZ™ (TU07) — Master Engineering Portfolio, Strategy Guide & "Project HIVE-QUEEN" CAD Architecture
 
 **Prepared for:** FTC Team 149 (Captain & Lead Programmer: Danu Kim)  
-**Robot Name:** Project HIVE-QUEEN (Rev 12.6 — Fusion 360 `HIVE QUEEN v111426m`, remediated from `HIVE QUEEN v111326`)  
+**Robot Name:** Project HIVE-QUEEN (Rev 12.6 — Fusion 360 `HIVE QUEEN v111426n`, remediated from `HIVE QUEEN v111326`)  
 **Envelope (stowed):** `444.0 mm (L) × 443.7 mm (W) × 439.5 mm (H)` (`17.48" × 17.47" × 17.30"`, inside the `R102` $18.0"$ starting cube) · **Expanded (intake on upper stop):** `464.8 × 443.7 × 439.5 mm` (inside `R105` `609.6 × 457 × 736.6 mm`)  
 **CAD Verification Status (`cad/out/v12_gate_report.json`):** `1,808` visible solid bodies · **`0` unfiltered B-Rep interferences** (no masking cutters) · 6 mechanisms swept with 0 collisions · every custom part chained to the chassis · `0` multi-lump bodies · `91.95 mm` NECTAR clears 10 path stations · 7/7 HTD-5M belts exact · 2 pods + 4 wheels on the floor · topspin `v_rear 8.67 > v_front 5.78 m/s`  
 **Manual & Sim Data Synthesized:** `BIOBUZZ_Competition_Manual_TU07.pdf` (Updated October 29, 2026) + Official Q&A Rulings (Q1–Q29) + Event Field Setup Guide V1.0 + NCSSM 12,000-Match Physics Simulator (`biobuzz.ncssmftc.org`).
@@ -215,7 +215,7 @@ Key v12 numbers:
 | **S1** | goBILDA 2000-0025-0002 (torque) | G407/G408 front-lip blocker | spline on `(156, 180.95, 168)` |
 | **S3** | goBILDA 2000-0025-0002 (torque) | Indexer gate (3 fingers) | spline on `(-78.08, 55.3, 89.65)` |
 | **S6** | goBILDA 2000-0025-0002 (torque) | Hood pitch (coaxial) | spline on `(-116, -68.1, 382)` |
-| **Cam** | DFRobot HuskyLens (`R702`) | Ball/tag tracking | front-right of shooter |
+| **Cam** | DFRobot HuskyLens (`R702`) | Ball/tag tracking | front-right of shooter, pitched 38° up (tags face the floor) |
 | **Sens ×4** | 2× REV Color Sensor V3 + 2× REV 2m Distance | Lip G407/G408 + throat classifier (colour); 2× magazine ball count (distance) | lip `(195, 59, 50)`; left shroud windows |
 | **Odom** | Pinpoint v2 + 2× Swingarm pods (48 mm wheel) | Field pose `(x, y, θ)` | left X-pod, rear-centre Y-pod |
 | **Pwr** | REV main switch (`R603`) + goBILDA servo power module | Upward switch in a 4-sided cage; 6 V servo rail | deck rear-left; under deck |

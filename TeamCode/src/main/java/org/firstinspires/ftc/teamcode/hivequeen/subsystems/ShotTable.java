@@ -152,6 +152,22 @@ public final class ShotTable {
     }
 
     /**
+     * Pixel -> robot-frame yaw (deg, + = left) for a camera pitched {@code pitchDeg} nose-up. On a
+     * pitched camera a target high in the image is pulled toward the centre column, so the
+     * level-camera formula atan(u) under-reads the yaw (about 3 deg at 12 deg yaw / 40 deg up).
+     * Pinhole model: ray (1, u, v) in the camera frame, rotated by the pitch into the robot frame.
+     */
+    public static double pitchedPixelToYawDeg(double xPx, double yPx, int widthPx, int heightPx,
+                                              double hfovDeg, double pitchDeg) {
+        double f = (widthPx / 2.0) / Math.tan(Math.toRadians(hfovDeg / 2.0));
+        double u = (widthPx / 2.0 - xPx) / f;    // + = left of the image centre
+        double v = (heightPx / 2.0 - yPx) / f;   // + = above the image centre
+        double p = Math.toRadians(pitchDeg);
+        double forward = Math.cos(p) - v * Math.sin(p);
+        return Math.toDegrees(Math.atan2(u, forward));
+    }
+
+    /**
      * Vision gives a SLANT range to the tag cluster (well above the lens); convert to horizontal.
      */
     public static double slantToHorizontalMm(double slantMm, double heightDiffMm) {

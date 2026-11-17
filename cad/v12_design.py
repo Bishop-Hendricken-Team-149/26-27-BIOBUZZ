@@ -426,9 +426,26 @@ LIP_SENSOR_AP = (167.0, 43.5)   # lip Color V3 lens (X, Z), looking across the m
 _bc1s, _bc2s, _thr = SENSOR_SPOTS
 INJECTOR_T = (-10.0, 96.25, 207.95)   # base plate (local Z -8) against the deck underside (Z 216)
 INJECTOR_HOLES = [(INJECTOR_T[0] + sx * 16.0, INJECTOR_T[1] + sy * 16.0) for sx in (-1, 1) for sy in (-1, 1)]
-HUSKY_T = (75.55, -59.22, 365.9)      # lens at (Y -86, Z 354) facing +X; screen (3.5 mm behind the PCB) clears the turret plate (X 72)
+HUSKY_T = (75.55, -61.72, 365.9)      # level pose: lens at (Y -88.5, Z 354) facing +X; screen 3.5 mm behind the PCB
 HUSKY_EAR_YS = (HUSKY_T[1] - 18.3, HUSKY_T[1] - 34.2)
 HUSKY_EAR_Z = HUSKY_T[2] - 40.5
+# v12.6: the CELL AprilTag clusters face the floor from ~1.22 m (manual 9.6/9.9). From the 0.75-1.25 m shot window they
+# sit 32-45 deg above a lens at Z 354, but the HuskyLens sees only ~+/-23 deg vertically (60 deg HFOV, 4:3), so a level
+# camera never saw them while shooting. Pitch it 38 deg nose-up (covers ~15-61 deg) about its ear line, so the bracket
+# seat barely moves; it also moved 2.5 mm outboard (Y) so the board, leaning back, clears the right side plate (Y >= -61).
+HUSKY_PITCH_DEG = 38.0
+HUSKY_PIVOT = (75.25, HUSKY_EAR_Z)    # (X, Z) of the ear line the board tilts about
+_hc, _hs = math.cos(math.radians(HUSKY_PITCH_DEG)), math.sin(math.radians(HUSKY_PITCH_DEG))
+
+
+def husky_pitch(p):
+    """Rotate a level-pose point (X, Y, Z) nose-up by HUSKY_PITCH_DEG about the ear line."""
+    dx, dz = p[0] - HUSKY_PIVOT[0], p[2] - HUSKY_PIVOT[1]
+    return (HUSKY_PIVOT[0] + dx * _hc - dz * _hs, p[1], HUSKY_PIVOT[1] + dx * _hs + dz * _hc)
+
+
+HUSKY_T_TILT = husky_pitch(HUSKY_T)
+HUSKY_LENS = husky_pitch((84.0, HUSKY_T[1] - 26.78, 354.0))   # optical centre, for the code's camera offsets
 # v12.6: the HuskyLens block becomes an L-bracket: a 5 mm flange runs back along the right turret double-shear
 # plate's outboard face (Y -95) and 2x M3 x 12 go through flange + 5 mm plate into nylock nuts on the inboard side.
 HUSKY_FLANGE_X = (40.0, 56.05)
@@ -469,7 +486,7 @@ VENDOR_DEVICES = [
     ("REV-31-1557.STEP", "rev_color_sensor_v3_lip", (1, 0, 0), (0, 1, 0), (0, 0, 1), (LIP_SENSOR_AP[0] - REV_COLOR_AP_DX, SENSOR_FACE_Y, LIP_SENSOR_AP[1])),
     ("3125-0001-0001.step", "gobilda_servo_power_injector_3125", (1, 0, 0), (0, -1, 0), (0, 0, -1), INJECTOR_T),
     ("REV-31-1387.STEP", "rev_main_power_switch_31_1387", (1, 0, 0), (0, 0, 1), (0, -1, 0), (-114.0, 146.0, 251.0)),
-    ("SEN0305/SEN0305.stp", "dfrobot_huskylens_sen0305", (0, -1, 0), (0, 0, -1), (1, 0, 0), HUSKY_T),
+    ("SEN0305/SEN0305.stp", "dfrobot_huskylens_sen0305", (0, -1, 0), (_hs, 0, -_hc), (_hc, 0, _hs), HUSKY_T_TILT),   # pitched 38 deg nose-up
     ("1209-0001-0001-REV0.step", "gobilda_nested_battery_mount_1209", (1, 0, 0), (0, 1, 0), (0, 0, 1), BATT_MOUNT_T),
     ("4001-0025-4008 assembly.STEP", "gobilda_servo_rex_coupler_s3", (1, 0, 0), (0, -1, 0), (0, 0, -1), (GATE_PIVOT[0] + 27.51, 59.3 + 1.32, GATE_PIVOT[1] + 8.46)),
     ("4001-0025-4008 assembly.STEP", "gobilda_servo_rex_coupler_s1", (1, 0, 0), (0, -1, 0), (0, 0, -1), (BLOCKER_PIVOT[0] + 27.51, 184.94 + 1.32, BLOCKER_PIVOT[1] + 8.46)),

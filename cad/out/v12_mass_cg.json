@@ -51,6 +51,6 @@
     "right_deg": 57.6
   },
   "accel_to_tip_g": 1.04,
-  "front_axle_load_fraction": 0.429,
+  "front_axle_load_fraction": 0.428,
   "left_right_offset_mm": 1.5
 }

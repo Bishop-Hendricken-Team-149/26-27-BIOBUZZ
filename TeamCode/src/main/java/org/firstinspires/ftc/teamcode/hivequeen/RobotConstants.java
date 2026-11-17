@@ -144,12 +144,19 @@ public final class RobotConstants {
     /** Camera yaw offset vs. the shooter axis (+ = camera points left of the shooter). TUNE */
     public static final double CAMERA_YAW_OFFSET_DEG = 0.0;
     /**
-     * HuskyLens lens position in the robot frame (CAD v12_design HUSKY_T: lens at Y -86, Z 354,
-     * facing +X; i.e. 86 mm RIGHT of the shooter centreline). The lateral term is applied when the
-     * camera yaw is converted to a shooter-axis yaw (ShotTable.cameraToShooterYawDeg). TUNE X.
+     * HuskyLens nose-up pitch (CAD v12_design HUSKY_PITCH_DEG). The CELL tag clusters face the floor
+     * from ~1.22 m (Sec. 9.6/9.9), 32-45 deg above the lens across the 0.75-1.25 m shot window; a
+     * level camera (~+/-23 deg vertical view) never saw them. 38 deg covers ~15-61 deg. Pixel ->
+     * yaw must account for it (ShotTable.pitchedPixelToYawDeg). TUNE: measure the mounted unit.
      */
-    public static final double HUSKYLENS_ROBOT_X_MM  = 76.0;
-    public static final double HUSKYLENS_ROBOT_Y_MM  = -86.0;
+    public static final double HUSKYLENS_PITCH_DEG   = 38.0;
+    /**
+     * HuskyLens lens position in the robot frame (CAD v12_design HUSKY_LENS, pitched pose: X 64.5,
+     * Y -88.5, Z 353.3; i.e. 88.5 mm RIGHT of the shooter centreline). The lateral term is applied
+     * when the camera yaw is converted to a shooter-axis yaw (ShotTable.cameraToShooterYawDeg). TUNE X.
+     */
+    public static final double HUSKYLENS_ROBOT_X_MM  = 64.5;
+    public static final double HUSKYLENS_ROBOT_Y_MM  = -88.5;
     public static final double HEADING_LOCK_KP       = 0.018;  // turn power per degree. TUNE
     public static final double HEADING_LOCK_KS       = 0.04;   // static friction kick. TUNE
     public static final double HEADING_LOCK_MAX_TURN = 0.6;
@@ -371,8 +378,8 @@ public final class RobotConstants {
     public static final double VISION_RANGE_TO_D_OFFSET_MM = 0.0;
     /** Height of the AprilTag cluster (bottom face of the upward CELL) above the TILES. TUNE */
     public static final double CELL_TAG_HEIGHT_MM     = 1220.0;
-    /** HuskyLens lens height above the TILES (CAD v12_design HUSKY_T: Z 354, front-right of the shooter). */
-    public static final double CAMERA_HEIGHT_MM       = 354.0;
+    /** HuskyLens lens height above the TILES (CAD v12_design HUSKY_LENS, pitched: Z 353.3, front-right of the shooter). */
+    public static final double CAMERA_HEIGHT_MM       = 353.3;
     /** Shooter exit direction relative to robot +X (0 = fires over the front). TUNE if not. */
     public static final double SHOOTER_YAW_OFFSET_DEG = 0.0;
 
