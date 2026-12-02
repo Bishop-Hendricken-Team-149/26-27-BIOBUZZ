@@ -221,7 +221,7 @@
    "file": "j_chute_part2_bend_lower_ramp.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 233.7,
+   "vol_cm3": 233.6,
    "extents_mm": [
     130.7,
     132.0,
@@ -247,7 +247,7 @@
    "file": "j_chute_part4_front_hanger_left.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 11.1,
+   "vol_cm3": 11.0,
    "extents_mm": [
     20.0,
     46.9,
@@ -260,7 +260,7 @@
    "file": "j_chute_part4_front_hanger_right.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 11.1,
+   "vol_cm3": 11.0,
    "extents_mm": [
     20.0,
     46.9,
@@ -338,7 +338,7 @@
    "file": "odom_pod_left_x_rail_cradle.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 12.1,
+   "vol_cm3": 12.0,
    "extents_mm": [
     24.0,
     47.5,
@@ -780,11 +780,11 @@
    "file": "variable_pitch_exit_hood_full.3mf",
    "pieces": 1,
    "watertight": true,
-   "vol_cm3": 33.4,
+   "vol_cm3": 33.3,
    "extents_mm": [
     30.6,
     64.8,
-    109.6
+    108.8
    ],
    "fits_plate": true,
    "plate": "256"

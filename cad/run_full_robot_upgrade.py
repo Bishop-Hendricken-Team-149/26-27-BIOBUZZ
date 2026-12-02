@@ -609,9 +609,14 @@ for _s in (-5.5, -15.5):
 S(ch_p2, _edge_chamfer(_pB[0], _pB[1], (dX, dZ), (nX, nZ), -55.0, 55.0))
 
 add(ch_p1, "j_chute_part1_upper_wall", "amber_chute")
+# v111426zb: the indexer REX turns with the gate; its corners sweep r ~4.0 and reached 0.5 mm into part 2 -> 4.6 mm groove
+S(ch_p2, cy(L["GATE_PIVOT"][0], L["GATE_PIVOT"][1], -42.0, 55.0, 4.6))
 add(ch_p2, "j_chute_part2_bend_lower_ramp", "amber_chute")
 add(ch_p3, "j_chute_part3_front_ramp", "amber_chute")
 for sl, hg in ch_hangers.items():
+    # v111426zb: the hanger lay 0.1-0.15 mm off the front axle end + its bearing face (both spin) -> 1.5 mm recess
+    _sg = 1.0 if sl == "left" else -1.0
+    S(hg, cy(168.0, 48.0, *sorted((_sg * 130.4, _sg * 133.0)), 7.5))
     add(hg, f"j_chute_part4_front_hanger_{sl}", "amber_chute")
 
 # ---- 1F. SPRUNG MAGAZINE SHROUDS with concentric arc slots --------------------------------------
@@ -746,7 +751,7 @@ h0 = (HH[0] + 6 * hs_, HH[1] + 6 * hc_)
 h1 = (HH[0] + L["HOOD_LEN"] * hs_, HH[1] + L["HOOD_LEN"] * hc_)
 hood = bar_xz(h0, h1, -54.0, 54.0, 5.5)
 for sy in (-1, 1):
-    q0, q1 = sorted((sy * 49.5, sy * 54.8))
+    q0, q1 = sorted((sy * 49.5, sy * 54.4))      # v111426zb: 0.6 mm to the acrylic side plates (was 0.2 for a printed, pivoting hood)
     U(hood, cy(HH[0], HH[1], q0, q1, 7.5), bar_xz(HH, h0, q0, q1, 8.0))
 add(S(hood, rex_bore_y(HH[0], HH[1], -60, 60)), "variable_pitch_exit_hood_full", "hood_cyan")   # v12.6: REX bore; S6 drives it via a goBILDA 4001 coupler
 # side plates: bearing pockets + TRUE concentric arc slot (no keyhole)
@@ -914,6 +919,8 @@ pc1 = U(box(-139.0, -121.0, 84.45, 88.45, 9.0, 46.0),          # inboard plate p
         box(-139.0, -121.0, 128.4, 132.0, 14.0, 46.0),         # tab on the rail inner wall; shaft end at Y 131.5
         box(-145.0, -121.0, 122.5, 132.0, 46.0, 70.0))         # v111426x (to X -145 in z: insert wall): 9.5 mm tab above the arm (probed clear) for M4 inserts
 S(pc1, cyl(-133.0, 83.5, POD_PIVOT_Z, -133.0, 90.0, POD_PIVOT_Z, REX_R), cyl(-133.0, 127.5, POD_PIVOT_Z, -133.0, 133.0, POD_PIVOT_Z, REX_R))
+# v111426zb: the tab lay on the rear-left axle end and its bearing face (both spin) -> 1.5 mm recess around them
+S(pc1, cy(-144.0, 48.0, 130.5, 133.0, 7.5))
 add(pc1, "odom_pod_left_x_rail_cradle", "pulley_alu")          # pod outboard face Y 124 <-> left rail inner wall Y 132
 # v12.6: the plate used to sit on the mid cross-channel with no screws. The Pinpoint can't move (chute wall at Y -55.0,
 # Control Hub at Y <= -99.5) and no position puts its 32 mm-square M4 holes on channel holes, so: the plate is screwed to

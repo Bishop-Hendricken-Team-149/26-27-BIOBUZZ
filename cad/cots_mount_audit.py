@@ -14,7 +14,7 @@ P = lambda x, y, z: core.Point3D.create(x / 10.0, y / 10.0, z / 10.0)
 DEVICES = ("official_rev_control_hub", "official_rev_expansion_hub", "servo_s1", "servo_s3", "servo_s6",
            "gobilda_nested_battery_mount", "official_gobilda_pinpoint", "rev_color_sensor", "rev_2m_distance",
            "rev_main_power_switch", "gobilda_servo_power_injector", "dfrobot_huskylens",
-           "gobilda_5203_motor_m5", "gobilda_5203_motor_m6")   # flywheel motors: were held by nothing until v111426v
+           "gobilda_5203_motor")   # every 5203 (drive M1-M4, M5-M8): the flywheel motors were held by nothing until v111426v
 
 occs = [root.allOccurrences.item(i) for i in range(root.allOccurrences.count)]
 targets = {}

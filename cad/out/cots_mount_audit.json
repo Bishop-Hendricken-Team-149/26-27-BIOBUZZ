@@ -1,4 +1,32 @@
 {
+  "obot_base_core:1+strafer_chassis_stage:1+gobilda_5203_motor_m1_drive:1": {
+    "holes": 28,
+    "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "obot_base_core:1+strafer_chassis_stage:1+gobilda_5203_motor_m2_drive:1": {
+    "holes": 28,
+    "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "obot_base_core:1+strafer_chassis_stage:1+gobilda_5203_motor_m3_drive:1": {
+    "holes": 28,
+    "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "obot_base_core:1+strafer_chassis_stage:1+gobilda_5203_motor_m4_drive:1": {
+    "holes": 28,
+    "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
   "base_core:1+strafer_chassis_stage:1+official_rev_control_hub_31_1595:1": {
     "holes": 47,
     "screw_paths": 4,
@@ -20,9 +48,23 @@
       "HIVE_QUEEN_v12_Remediation:1"
     ]
   },
+  "t_base_core:1+gatekeeper_intake_stage:1+gobilda_5203_motor_m7_intake:1": {
+    "holes": 28,
+    "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
   "robot_base_core:1+gatekeeper_intake_stage:1+servo_s1_g407_lip_gate:1": {
     "holes": 18,
     "screw_paths": 4,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "t_base_core:1+sprung_magazine_stage:1+gobilda_5203_motor_m8_magazine:1": {
+    "holes": 28,
+    "screw_paths": 2,
     "into": [
       "HIVE_QUEEN_v12_Remediation:1"
     ]

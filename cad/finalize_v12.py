@@ -4,7 +4,7 @@ HIVE-QUEEN v12 finalize (runs inside Fusion AFTER a 100% gate pass):
   * save the document to BHHS FTC 149 / Default Project / FTC 26-27 as 'HIVE QUEEN v111426'
     (HIVE QUEEN v111326 is never opened for write and stays untouched)
 """
-TARGET_NAME = "HIVE QUEEN v111426za"
+TARGET_NAME = "HIVE QUEEN v111426zb"
 out = {}
 rbc = root.occurrences.itemByName("robot_base_core:1")
 s1 = rbc.childOccurrences.itemByName("strafer_chassis_stage:1")

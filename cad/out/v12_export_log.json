@@ -2,125 +2,125 @@
  "step": [
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/STEP/project_hive_queen_robot_v12.step",
-   162077242
+   162089468
   ],
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/out/HIVE_QUEEN_149_FUSION360.step",
-   162077238
+   162089464
   ]
  ],
  "3mf": [
   [
    "floating_spoked_compliant_wheel_1",
-   33273
+   33270
   ],
   [
    "floating_intake_swing_arm_left",
-   10685
+   10684
   ],
   [
    "intake_upright_bearing_and_stop_plate_left",
-   20295
+   20298
   ],
   [
    "floating_intake_swing_arm_right",
-   10705
+   10700
   ],
   [
    "intake_upright_bearing_and_stop_plate_right",
-   29041
+   29038
   ],
   [
    "gecko1_coaxial_swing_arm_on_m8",
-   17002
+   17003
   ],
   [
    "gecko2_coaxial_swing_arm_left",
-   11858
+   11852
   ],
   [
    "gecko2_coaxial_swing_arm_right",
-   11849
+   11852
   ],
   [
    "indexer_stopper_gate_3prong_fingers",
-   16083
+   16084
   ],
   [
    "j_chute_part1_upper_wall",
-   13824
+   13827
   ],
   [
    "j_chute_part2_bend_lower_ramp",
-   36074
+   37424
   ],
   [
    "j_chute_part3_front_ramp",
-   17642
+   17640
   ],
   [
    "j_chute_part4_front_hanger_left",
-   12127
+   13984
   ],
   [
    "j_chute_part4_front_hanger_right",
-   12090
+   13913
   ],
   [
    "sprung_magazine_shroud_left",
-   16941
+   16989
   ],
   [
    "sprung_magazine_shroud_right",
-   9855
+   9853
   ],
   [
    "s3_indexer_servo_bracket",
-   15951
+   15954
   ],
   [
    "magazine_outboard_double_shear_plate_right",
-   16550
+   16544
   ],
   [
    "m7_intake_motor_clamp_saddle_left",
-   12265
+   12266
   ],
   [
    "m8_magazine_motor_clamp_saddle_right",
-   9114
+   9117
   ],
   [
    "shooter_coaxial_swing_arm_left",
-   15612
+   15611
   ],
   [
    "shooter_coaxial_swing_arm_right",
-   15641
+   15644
   ],
   [
    "variable_pitch_exit_hood_full",
-   8810
+   8815
   ],
   [
    "turret_side_plate_foot_bracket_left",
-   7447
+   7432
   ],
   [
    "turret_side_plate_foot_bracket_right",
-   9661
+   9689
   ],
   [
    "turret_ds_standoff_tube_left_-46",
-   15381
+   15371
   ],
   [
    "turret_ds_standoff_tube_left_48",
-   15387
+   15379
   ],
   [
    "turret_ds_standoff_tube_right_-60",
-   15472
+   15474
   ],
   [
    "turret_ds_standoff_tube_right_48",
@@ -128,103 +128,103 @@
   ],
   [
    "turret_flywheel_motor_saddle_left_m5",
-   14211
+   14209
   ],
   [
    "turret_flywheel_motor_saddle_right_m6",
-   14559
+   14562
   ],
   [
    "turret_servo_cradle_s6_hood",
-   10637
+   10642
   ],
   [
    "dfrobot_huskylens_mount_block",
-   13157
+   13147
   ],
   [
    "odom_pod_center_y_strafe_rear_cradle",
-   10760
+   10766
   ],
   [
    "odom_pod_left_x_rail_cradle",
-   10938
+   12109
   ],
   [
    "pinpoint_v2_mount_plate",
-   11082
+   11085
   ],
   [
    "rev_control_hub_mount_plate_right",
-   16117
+   16111
   ],
   [
    "rev_expansion_hub_mount_plate_left",
-   15972
+   15979
   ],
   [
    "rev_main_power_switch_housing",
-   10742
+   10738
   ],
   [
    "main_power_switch_impact_guard_cage",
-   4559
+   4567
   ],
   [
    "g407_front_lip_blocker_gate",
-   13104
+   13098
   ],
   [
    "asymmetrical_funnel_wing_left_long",
-   6961
+   6956
   ],
   [
    "asymmetrical_funnel_wing_right_short",
-   7063
+   7069
   ],
   [
    "g409_sloped_deck_shed_shield_left",
-   4787
+   4788
   ],
   [
    "g409_sloped_deck_shed_shield_right",
-   4688
+   4684
   ],
   [
    "s1_servo_guard_cage",
-   7444
+   7445
   ],
   [
    "sign_rail_bolt_spacer_left_-28_112",
-   15083
+   15072
   ],
   [
    "sign_rail_bolt_spacer_left_-28_208",
-   15063
+   15077
   ],
   [
    "sign_rail_bolt_spacer_left_4_112",
-   14951
+   14952
   ],
   [
    "sign_rail_bolt_spacer_left_4_208",
-   15001
+   15000
   ],
   [
    "robot_sign_left_slide_rail_bottom",
-   4227
+   4230
   ],
   [
    "robot_sign_left_slide_rail_top",
-   4270
+   4269
   ],
   [
    "robot_sign_right_slide_rail_bottom",
-   4223
+   4222
   ],
   [
    "robot_sign_right_slide_rail_top",
-   4258
+   4262
   ]
  ],
  "stl": [

@@ -974,7 +974,7 @@
   },
   {
    "name": "j_chute_part2_bend_lower_ramp",
-   "vol_cm3": 233.634,
+   "vol_cm3": 233.545,
    "bbox_mm": [
     -112.22,
     -66.0,
@@ -998,7 +998,7 @@
   },
   {
    "name": "j_chute_part4_front_hanger_left",
-   "vol_cm3": 11.131,
+   "vol_cm3": 10.954,
    "bbox_mm": [
     150.0,
     85.0,
@@ -1010,7 +1010,7 @@
   },
   {
    "name": "j_chute_part4_front_hanger_right",
-   "vol_cm3": 11.131,
+   "vol_cm3": 10.954,
    "bbox_mm": [
     150.0,
     -131.9,
@@ -1574,13 +1574,13 @@
   },
   {
    "name": "variable_pitch_exit_hood_full",
-   "vol_cm3": 33.429,
+   "vol_cm3": 33.322,
    "bbox_mm": [
     -123.5,
-    -54.8,
+    -54.4,
     374.5,
     -92.89,
-    54.8,
+    54.4,
     439.32
    ]
   },
@@ -1778,7 +1778,7 @@
   },
   {
    "name": "odom_pod_left_x_rail_cradle",
-   "vol_cm3": 12.094,
+   "vol_cm3": 11.984,
    "bbox_mm": [
     -145.0,
     84.45,
