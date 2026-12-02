@@ -86,7 +86,7 @@ lint/tmp/
 cad/tmp/
 cad/_archive_v11/
 # full-robot STEP/GLB exports exceed or approach GitHub's 100 MB limit; the master model lives in
-# Fusion 360 (BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426r) and re-exports with cad/export_v12.py
+# Fusion 360 (BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426zb) and re-exports with cad/export_v12.py
 cad/STEP/*.step
 cad/out/*.step
 cad/GLB/*.glb
