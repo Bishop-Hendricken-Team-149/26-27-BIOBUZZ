@@ -17,7 +17,7 @@ KNOWN_KG = [  # (path keyword, kg per occurrence)
 PRINT_EFF = 0.55
 CUSTOM_DENSITY = {  # g/cm3 by appearance name (builder palette)
     "silver": 7.85, "bearing_steel": 7.85 * 0.55, "spring_steel": 7.85 * 0.25, "stop_alu": 2.70,
-    "belt_black": 1.20, "rubber": 1.20, "brass": 8.50, "pulley_alu": 2.70 * 0.6,
+    "belt_black": 1.20, "rubber": 1.20, "brass": 8.50, "pulley_alu": 2.70 * 0.6, "acrylic_clear": 1.19,
     "compliant_teal": 1.20 * 0.5,
 }
 PRINTED = 1.25 * PRINT_EFF

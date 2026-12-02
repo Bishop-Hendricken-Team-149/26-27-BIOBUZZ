@@ -1,5 +1,5 @@
 {
- "n_bodies": 1808,
+ "n_bodies": 1812,
  "gate1_unfiltered_brep_overlaps": [],
  "gate1_pass": true,
  "gate2_multi_lumps_or_tiny": [],
@@ -243,7 +243,7 @@
    "fastened": 2,
    "need": 2,
    "into": [
-    "unified_continuous_j_chute"
+    "j_chute_part3_front_ramp"
    ]
   },
   "rev_main_power_switch_31_1387": {
@@ -276,8 +276,8 @@
  },
  "gate11_custom_joints": {
   "dfrobot_huskylens_mount_block -> turret_outboard_double_shear_plate_right": {
-   "holes_in_a": 7,
-   "screwed_into_b": 5,
+   "holes_in_a": 4,
+   "screwed_into_b": 2,
    "need": 2
   }
  },
@@ -371,6 +371,6 @@
   "servo_s6_pitch_adjust:1"
  ],
  "rigid_groups": [],
- "secs": 142.1,
+ "secs": 126.2,
  "all_quantitative_pass": true
 }

@@ -1,6 +1,6 @@
 # 05 — HIVE-QUEEN v12.2 Competition Readiness Checklist
 
-**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426n` (v12.6 production pass) · **Manual:** BIOBUZZ TU07
+**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426r` (v12.6 production pass) · **Manual:** BIOBUZZ TU07
 
 This file separates **what has been verified in CAD/analysis** (done, with numbers) from **what can only be verified on the real robot** (checklist for the build/pit crew). CAD can prove geometry, not friction, wiring, or tuning.
 
@@ -23,9 +23,9 @@ See also [`06_WIRING_PLAN.md`](06_WIRING_PLAN.md) (every cable, port and length)
 | 8 Topspin | rear 8.67 m/s > front 5.78 m/s |
 | 9 Mechanism sweeps | **6 mechanisms swept through full travel, 0 collisions**: intake low→high, gecko 1/2 lift, counter-wheel, indexer gate 0→60°, G407 blocker |
 | 10 Support chain | every custom part connects to the chassis through ≤ 0.15 mm contacts |
-| 11 Device screw paths (v12.5) | every sensor, the main switch, the servo injector and the HuskyLens: each mounting hole has a matching hole with material around it in a printed or CNC part (2/2, 2/2, 2/2, 2/2, 3/3, 4/4, 2/2) |
-| Fastening audit (v12.6, `cad/fastening_audit.py`) | every non-moving custom part has a real screw path into another part; contact alone never counts. **v111426n: 63 parts checked, 0 unfastened; 48 have real screw paths and 15 are moving parts (swing arms, gates, hood, compliant wheels) that ride bearings or REX shafts.** Whole-token classification (the old substring skip list hid 4 unscrewed parts, and the sign slide rails were only resting on the mid towers - now 2x M4 each). Custom-to-custom joints are now also part of Gate 11 (HuskyLens bracket → turret plate 5/2) |
-| Production pass (v111426n) | Flywheel saddles, intake stop plates and the M7 cradle are screwed down; S1/S3/S6 drive their mechanisms through goBILDA 4001 servo-to-REX couplers; the 5 CNC plates are flat 2D (`cad/CNC/`, verified by `cad/export_cnc.py`); `cad/cots_mount_audit.py`: every COTS device has screw paths |
+| 11 Device screw paths (v12.5) | every sensor, the main switch, the servo injector and the HuskyLens: each mounting hole has a matching hole with material around it in a printed part or a laser-cut plate (2/2, 2/2, 2/2, 2/2, 3/3, 4/4, 2/2) |
+| Fastening audit (v12.6, `cad/fastening_audit.py`) | every non-moving custom part has a real screw path into another part; contact alone never counts. **v111426r: 63 parts checked, 0 unfastened; 48 have real screw paths and 15 are moving parts (swing arms, gates, hood, compliant wheels) that ride bearings or REX shafts.** Whole-token classification (the old substring skip list hid 4 unscrewed parts, and the sign slide rails were only resting on the mid towers - now 2x M4 each). Custom-to-custom joints are now also part of Gate 11 (HuskyLens bracket → turret plate 5/2) |
+| Production pass (v111426r) | Flywheel saddles, intake stop plates and the M7 cradle are screwed down; S1/S3/S6 drive their mechanisms through goBILDA 4001 servo-to-REX couplers; the 5 laser-cut acrylic plates are flat 2D (`cad/CNC/`, verified by `cad/export_cnc.py`); `cad/cots_mount_audit.py`: every COTS device has screw paths |
 | Belts | 7 belts (4 HTD-5M 9 mm, 3 HTD-3M 6 mm in the magazine), all exact (0.000 mm) |
 
 Every mechanism also stays inside R105 at its **mechanical** extreme, not just its software limit (R105.B). That includes the G407 blocker at any angle: X ≤ 291.5 mm, well inside 610 mm.
@@ -34,7 +34,7 @@ Every mechanism also stays inside R105 at its **mechanical** extreme, not just i
 | Rule | Status |
 |---|---|
 | R102 / R105 | ✅ see above |
-| R104 weight | no limit. Estimate **12.39 kg (27.3 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426n): CG 128 mm high, 43/57 front/rear axle load, 1.04 g needed to tip (more than the tyres can grip); 46 deg to tip backward |
+| R104 weight | no limit. Estimate **12.39 kg (27.3 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426r): CG 128 mm high, 43/57 front/rear axle load, 1.04 g needed to tip (more than the tyres can grip); 46 deg to tip backward |
 | R203 / R204 | ✅ backdrivable 312 RPM drive (pushable unpowered); no floor-grabbing |
 | R401–R403 signs | ✅ 174 × 78 mm plates (min 165 × 64) with 57.5 mm white numerals (≈ 2.25 in) and a 7.25 mm border visible inside the rail lips (min 6). One on each side, 180° apart. Red/blue plates swap on slide rails, so the opposite colour is never visible |
 | R501 motors | ✅ 8 × goBILDA 5203 (Yellow Jacket 5203 series is listed) |
@@ -58,7 +58,7 @@ Every mechanism also stays inside R105 at its **mechanical** extreme, not just i
 | CG / stability | CG (−15.8, 1.3, **115.8**) mm; static tip angles 48–60°; it takes **1.11 g** to tip, beyond mecanum traction | ok |
 | Axle loads | 44.5% front / 55.5% rear | ok for mecanum |
 | Shooter reach | Exit speed needed (drag model): 4.8 m/s at 0.75 m, 5.0 at 1.0 m, 5.3 at 1.25 m, 5.5 at 1.5 m, 5.7 at 1.75 m (shooter exit to CELL lip). Available at the 1050 RPM cap is about 4.95–5.6 m/s | **reliable window 0.75–1.25 m** from the lip (hood range 62–72° also caps long shots). The robot centre should be about **1.3–1.8 m from the HIVE pivot line (sweet spot ≈ 1.55 m / 61 in)**. Auto launches from D ≈ 1.07 m |
-| Printability | 60 print files (one .3mf per printed part, the 4 HTD pulleys in `pulleys/`, red + blue multi-colour signs), all watertight and single-body (`cad/print_audit.py`). All fit a 256 mm bed except the J-chute, which now has a **4-piece split kit** (`cad/3MF/v12/_chute_split/`, every piece ≤ 148.7 mm, volume conserved exactly). Each piece carries its own frame mounting station | fixed |
+| Printability | 60 print files (one .3mf per printed part, the 4 HTD pulleys in `pulleys/`, red + blue multi-colour signs), all watertight and single-body (`cad/print_audit.py`). **All fit a 256 mm bed**, including the J-chute, which is modelled as 5 pieces (`j_chute_part1..4`, largest 200 x 150 x 74 mm) joined by screwed splice plates (4x M3 x 12 per seam into inserts, no fastener in the ball path). Each piece carries its own frame mounting station | fixed |
 
 ### 1.4 Starting configuration (G304 / §10.3.4)
 * **3 preload POLLEN in the magazine, the 4th on the tiles touching the front funnel** (legal: preloads may sit on the tiles contacting the robot).
@@ -88,7 +88,7 @@ Gates 1–10 re-pass with the holes in.
 | Part | Holes | How it is held |
 |---|---|---|
 | `cnc_turret_mounting_deck_plate_clean` | 25 | Bolts to the chassis channels (M4 through + nyloc); also takes the shroud flanges, G409 roofs and switch cage |
-| `unified_continuous_j_chute` | 15 | M4 inserts at its 4 mounting stations into the chassis channels; split kit pieces bonded with epoxy first |
+| `j_chute_part1..4` (5 pieces) | 15 + 8 + laps | M4 inserts at the 4 mounting stations into the chassis channels; 4× M3 × 12 per floor seam into splice-plate inserts (8); front hangers screwed to the ramp arms |
 | `turret_side_plate_right_clean` | 9 | M4 to the deck + double-shear plate and HuskyLens bracket joints |
 | `s3_indexer_servo_bracket` | 8 | **S3's mount**: base flange M4 into the mid cross-channel top web; 4 M3 inserts for S3's ears |
 | `rev_expansion_hub_mount_plate_left` | 8 | M4 to the channels; hub screws to the plate with its own M3 pattern |
@@ -107,7 +107,7 @@ Gates 1–10 re-pass with the holes in.
 | `sprung_magazine_shroud_right` | 3 | Top flange screws up into the deck (M3 inserts in the flange, clearance in the deck) |
 | `dfrobot_huskylens_mount_block` | 2 + joints | 2× M3 inserts for the HuskyLens ears; M3 joints to the turret double-shear plate |
 | `rev_main_power_switch_housing` | 3 + joints | 3× M3 inserts for the switch plate; M3 joints to the deck |
-| Shroud / chute sensor pads | 2 per sensor | 2× M3 inserts per sensor, stopping at the wall (built into `sprung_magazine_shroud_left` and `unified_continuous_j_chute`) |
+| Shroud / chute sensor pads | 2 per sensor | 2× M3 inserts per sensor, stopping at the wall (built into `sprung_magazine_shroud_left` and `j_chute_part3_front_ramp`) |
 | Deck (servo injector) | 4 | 4× **tapped M4** in the aluminium deck for the injector base |
 | `main_power_switch_impact_guard_cage` | 3 | Inboard ear, M3 into the deck (the far side is captured under the G409 roof) |
 | `g409_sloped_deck_shed_shield_left` | 3 | M3 joints along its base rails into the deck |
@@ -125,7 +125,7 @@ Gates 1–10 re-pass with the holes in.
 ## 2. Must be verified on the real robot (pit crew checklist)
 
 ### 2.1 Build
-- [ ] Print the J-chute (whole on an H2D, or the 4-piece kit). Bond the seams flush and sand any lip > 0.3 mm. **Roll a NECTAR and a POLLEN through the whole path by hand.**
+- [ ] Print the 5 J-chute pieces, press the 8 M3 inserts (4 in part 1's splice, 4 into the underside of part 3's side bosses) and screw the seams (4× M3 × 12 each: bend seam from the inside of the bend, ramp seam from underneath); lap the front hangers on. Run a fingertip over both seams: no lip you can feel. **Roll a NECTAR and a POLLEN through the whole path by hand.**
 - [ ] PETG-CF parts need a hardened nozzle. Print TPU wheels at 95A.
 - [ ] Every belt is designed at its exact nominal length with no tensioner. **Check each belt for tooth skip under load.** If one skips, a printed 1–2 mm idler bump is the fix.
 - [ ] Gecko 1: confirm both hub bearings are seated and the shaft has no visible wobble.

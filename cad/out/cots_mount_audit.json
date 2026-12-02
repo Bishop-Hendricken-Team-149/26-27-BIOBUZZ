@@ -14,30 +14,43 @@
     ]
   },
   "bot_base_core:1+strafer_chassis_stage:1+official_gobilda_pinpoint_v2:1": {
-    "holes": 39,
-    "screw_paths": 6,
+    "holes": 19,
+    "screw_paths": 4,
     "into": [
       "HIVE_QUEEN_v12_Remediation:1"
     ]
   },
   "robot_base_core:1+gatekeeper_intake_stage:1+servo_s1_g407_lip_gate:1": {
     "holes": 18,
-    "screw_paths": 8,
+    "screw_paths": 4,
     "into": [
       "HIVE_QUEEN_v12_Remediation:1"
     ]
   },
   "robot_base_core:1+sprung_magazine_stage:1+servo_s3_magazine_stopper:1": {
     "holes": 18,
-    "screw_paths": 5,
+    "screw_paths": 4,
     "into": [
-      "HIVE_QUEEN_v12_Remediation:1",
-      "official_rev_expansion_hub_31_1153:1"
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "turret_launcher_assembly:1+gobilda_5203_motor_m5_shooter_master:1": {
+    "holes": 27,
+    "screw_paths": 6,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
+    ]
+  },
+  "turret_launcher_assembly:1+gobilda_5203_motor_m6_shooter_follower:1": {
+    "holes": 28,
+    "screw_paths": 8,
+    "into": [
+      "HIVE_QUEEN_v12_Remediation:1"
     ]
   },
   "turret_launcher_assembly:1+servo_s6_pitch_adjust:1": {
     "holes": 18,
-    "screw_paths": 4,
+    "screw_paths": 6,
     "into": [
       "HIVE_QUEEN_v12_Remediation:1"
     ]
@@ -101,7 +114,7 @@
     ]
   },
   "gobilda_servo_power_injector_3125:1": {
-    "holes": 33,
+    "holes": 17,
     "screw_paths": 4,
     "into": [
       "HIVE_QUEEN_v12_Remediation:1"

@@ -1,7 +1,7 @@
 # FTC 2026–2027 BIOBUZZ™ (TU07) — Master Engineering Portfolio, Strategy Guide & "Project HIVE-QUEEN" CAD Architecture
 
 **Prepared for:** FTC Team 149 (Captain & Lead Programmer: Danu Kim)  
-**Robot Name:** Project HIVE-QUEEN (Rev 12.6 — Fusion 360 `HIVE QUEEN v111426n`, remediated from `HIVE QUEEN v111326`)  
+**Robot Name:** Project HIVE-QUEEN (Rev 12.6 — Fusion 360 `HIVE QUEEN v111426r`, remediated from `HIVE QUEEN v111326`)  
 **Envelope (stowed):** `444.0 mm (L) × 443.7 mm (W) × 439.5 mm (H)` (`17.48" × 17.47" × 17.30"`, inside the `R102` $18.0"$ starting cube) · **Expanded (intake on upper stop):** `464.8 × 443.7 × 439.5 mm` (inside `R105` `609.6 × 457 × 736.6 mm`)  
 **CAD Verification Status (`cad/out/v12_gate_report.json`):** `1,808` visible solid bodies · **`0` unfiltered B-Rep interferences** (no masking cutters) · 6 mechanisms swept with 0 collisions · every custom part chained to the chassis · `0` multi-lump bodies · `91.95 mm` NECTAR clears 10 path stations · 7/7 HTD-5M belts exact · 2 pods + 4 wheels on the floor · topspin `v_rear 8.67 > v_front 5.78 m/s`  
 **Manual & Sim Data Synthesized:** `BIOBUZZ_Competition_Manual_TU07.pdf` (Updated October 29, 2026) + Official Q&A Rulings (Q1–Q29) + Event Field Setup Guide V1.0 + NCSSM 12,000-Match Physics Simulator (`biobuzz.ncssmftc.org`).

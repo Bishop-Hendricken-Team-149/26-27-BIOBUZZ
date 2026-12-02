@@ -257,12 +257,20 @@ COUNTER_SLOT_R = 4.6              # 9.2 mm wide arc slot
 HOOD_HINGE = (-116.0, 382.0)      # moved 20 mm rearward, clear of the Nectar exit column
 HOOD_DEG_FROM_VERTICAL = 20.0
 HOOD_LEN = 60.0
-SIDE_PLATE_Y = (55.0, 61.0)
+# v12.6 acrylic: the 5 turret plates are laser-cut 1/4 in (6.35 mm) cast acrylic (the team's cutter has a CO2 laser and
+# 1/8, 1/4, 3/8 in acrylic only). 3/8 in would push every stack ~3.5 mm into the chute, swing arms and pulleys; 1/8 in is
+# too weak to carry bearings. Side plates keep their inner face (the chute wall) and grow outward 0.35 mm; the swing
+# arms keep a 0.65 mm gap. The same 0.250 in files can be cut in 5052 aluminium (SendCutSend) as an upgrade.
+ACRYLIC_T = 6.35
+DECK_TOP_Z = 216.0 + ACRYLIC_T       # deck underside stays on the tower tops; parts on the deck lose 0.35 mm at the base
+SIDE_PLATE_Y = (55.0, 55.0 + ACRYLIC_T)
 SWING_ARM_Y = (62.0, 68.0)
 SPRING_Y = (69.0, 75.0)
 M6_DY_OUT = 5.0                   # M6 moved 5 mm outboard so its shaft tip clears the swing-arm hub
-DS_LEFT_Y = (85.0, 90.0)
-DS_RIGHT_Y = (90.0, 95.0)
+# shear plates keep their outer face (the M5/M6 motor faces and the HuskyLens flange) and grow inward 1.35 mm; the left
+# belt lane moves inward 1.35 mm with it (the M5 shaft reaches Y 66.5, the pulley now ends at 71.25)
+DS_LEFT_Y = (90.0 - ACRYLIC_T, 90.0)
+DS_RIGHT_Y = (95.0 - ACRYLIC_T, 95.0)
 
 
 def surface_speed(rpm, d_mm):
@@ -424,7 +432,8 @@ REV_DIST_AP_DX = 0.55       # REV-31-1505 lens insert spans local X -10.0..11.1
 SENSOR_FACE_Y = 61.05       # pad face Y 61.0 (shroud outer face 55 + 6 mm pad), 0.05 seat gap
 LIP_SENSOR_AP = (167.0, 43.5)   # lip Color V3 lens (X, Z), looking across the mouth (-Y) from the left curb pad
 _bc1s, _bc2s, _thr = SENSOR_SPOTS
-INJECTOR_T = (-10.0, 96.25, 207.95)   # base plate (local Z -8) against the deck underside (Z 216)
+INJECTOR_T = (-10.0, 98.25, 207.95)   # base plate (local Z -8) against the deck underside (Z 216); acrylic: +2 mm Y so its
+                                      # hand-tapped holes keep 4.6 mm of acrylic to the gecko-2 relief cut-out (|Y| < 76)
 INJECTOR_HOLES = [(INJECTOR_T[0] + sx * 16.0, INJECTOR_T[1] + sy * 16.0) for sx in (-1, 1) for sy in (-1, 1)]
 HUSKY_T = (75.55, -61.72, 365.9)      # level pose: lens at (Y -88.5, Z 354) facing +X; screen 3.5 mm behind the PCB
 HUSKY_EAR_YS = (HUSKY_T[1] - 18.3, HUSKY_T[1] - 34.2)
@@ -449,7 +458,7 @@ HUSKY_LENS = husky_pitch((84.0, HUSKY_T[1] - 26.78, 354.0))   # optical centre, 
 # v12.6: the HuskyLens block becomes an L-bracket: a 5 mm flange runs back along the right turret double-shear
 # plate's outboard face (Y -95) and 2x M3 x 12 go through flange + 5 mm plate into nylock nuts on the inboard side.
 HUSKY_FLANGE_X = (40.0, 56.05)
-HUSKY_PLATE_SCREWS = ((45.0, 319.5), (51.0, 330.5))   # (X, Z)
+HUSKY_PLATE_SCREWS = ((45.0, 319.5), (50.0, 330.5))   # (X, Z); acrylic: X 51 -> 50 for 4.3 mm to the plate edge
 # v12.6: goBILDA 12V NiMH Nested Battery 3100-0012-0020 (goBILDA's replacement for the discontinued Matrix
 # 14-0014; Table 12-4 legal; XT30). 224.0 x 42.38 x 43.59 mm, lying in the rear bay like the Matrix did:
 # It rides in goBILDA's own 1209-0001-0001 Battery Mount (profile-matched, hook-and-loop strap = tool-free swaps),
@@ -475,8 +484,17 @@ S6_FACE_Y = -72.19 - S6_SHIFT          # servo case face around the spline (spli
 S6_COUPLER_REX_END = S6_FACE_Y + 0.1 - 1.32 + 10.32   # bottom of the coupler's REX socket
 S3_SHAFT_END = 59.3 + 1.32 - 10.32       # indexer shaft ends at the coupler's REX socket bottom
 S1_SHAFT_END = 184.94 + 1.32 - 10.32
-DS_STANDOFFS = {"left": [(-46.0, 330.0), (50.0, 262.0)], "right": [(-60.0, 240.0), (50.0, 262.0)]}
-SADDLE_SCREW_DX = 32.5                  # M5/M6 saddle: 8 mm base ears, 4x M4 x 12 into tapped deck holes
+# turret box fastening (explicit, probed): the acrylic side plates were held to nothing but the shear-plate standoffs.
+# Side plate -> foot leg: 3x M3 x 12 from inside the box into inserts in the leg (X, Z). Foot -> deck -> shroud flange: 2x
+# M3 x 20 per side from the top of the foot base, through the deck, into inserts in the shroud flange (X, |Y|).
+SIDE_FOOT_SCREWS = ((-150.0, 238.0), (-125.0, 238.0), (-90.0, 238.0))
+FOOT_DECK_SCREWS = ((-75.0, 75.2), (-47.0, 75.2))
+FOOT_BASE_TOP_Z = DECK_TOP_Z + 8.0      # 8 mm base (was 5.65) so the screw seat is solid
+DS_STANDOFFS = {"left": [(-46.0, 330.0), (48.0, 262.0)], "right": [(-60.0, 240.0), (48.0, 262.0)]}   # acrylic: X 50 -> 48 (5.75 mm to the edge)
+SADDLE_SCREW_DX = 32.5                  # M5/M6 saddle: 8 mm base ears, 4x M4 per saddle into the acrylic deck
+# acrylic deck: these saddle screws have no room for a nut under the deck (rear channel flange, servo power injector,
+# left tower top), so their deck holes are 3.3 mm and hand-tapped M4; the other 5 are 4.5 mm through-bolts + nylocks
+DECK_TAPPED_SADDLE_HOLES = ((-140.21, -109.0), (8.93, 104.0), (8.93, 168.0))
 STOP_PLATE_SCREWS = [(-16.0, -8.0), (16.0, -8.0)]   # intake stop plates -> upright web holes (offsets from the pivot)
 
 VENDOR_DEVICES = [

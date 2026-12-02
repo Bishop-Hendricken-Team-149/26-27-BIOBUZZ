@@ -1,16 +1,17 @@
 {
-  "mass_kg": 12.39,
-  "mass_lb": 27.3,
+  "mass_kg": 12.84,
+  "mass_lb": 28.3,
   "cg_mm": [
-    -10.3,
-    1.5,
-    128.1
+    -11.9,
+    1.2,
+    131.2
   ],
   "by_class_kg": {
     "cots_known": 5.5,
     "cots_alu": 2.48,
-    "custom_pulley_alu": 1.75,
-    "custom_printed": 1.26,
+    "custom_pulley_alu": 1.26,
+    "custom_acrylic_clear": 1.16,
+    "custom_printed": 1.04,
     "custom_silver": 0.82,
     "cots_steel": 0.35,
     "custom_bearing_steel": 0.09,
@@ -45,12 +46,12 @@
   "wheelbase_mm": 312.0,
   "track_mm": 400.0,
   "static_tip_angles_deg": {
-    "forward_deg": 54.3,
-    "backward_deg": 46.2,
-    "left_deg": 57.2,
-    "right_deg": 57.6
+    "forward_deg": 53.9,
+    "backward_deg": 45.2,
+    "left_deg": 56.6,
+    "right_deg": 56.9
   },
-  "accel_to_tip_g": 1.04,
-  "front_axle_load_fraction": 0.428,
-  "left_right_offset_mm": 1.5
+  "accel_to_tip_g": 1.01,
+  "front_axle_load_fraction": 0.423,
+  "left_right_offset_mm": 1.2
 }

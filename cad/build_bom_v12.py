@@ -57,7 +57,7 @@ def stock_status(have, need):
 
 
 C1, C2, C3, C4, C5 = ("1. Structural Channels & Mounts", "2. Motors, Servos & Electronics", "3. Motion Hardware (Wheels/Gears/Belts/Bearings)",
-                      "4. Custom 3D-Printed & CNC Parts", "5. BIOBUZZ Game Elements (CAD Ref)")
+                      "4. Custom 3D-Printed & Laser-cut Parts", "5. BIOBUZZ Game Elements (CAD Ref)")
 
 # ---------------------------------------------------------------- 1. structure
 add("To Order", C1, "Stage 1 - Drivetrain", "17-Hole U-Channel (432 mm)", "goBILDA", "1120-0017-0432", cots["gobilda_1120_17hole_left"], "gobilda_1120_17hole_left:1/:2", "Left & right side rails (left rail grounded in Fusion)")
@@ -198,26 +198,36 @@ for _n, _key, _r in _det:
             _fx["M4 insert"] += 1; _fx["M4x12"] += 1; _why["M4x12"].append("COTS->printed")
         elif _r == 2.0:
             _fx["M3 insert"] += 1; _fx["M3x10"] += 1
+        elif _r == 1.7 and ("rev_control_hub" in _k or "rev_expansion_hub" in _k):   # 9.6 mm hub flange + 2.8 plate + nylock
+            _fx["M3x16"] += 1; _fx["M3 nylock"] += 1; _why["M3x16"].append("REV hub corner -> plate")
         elif _r == 2.25:
-            _fx["M4x16"] += 1; _fx["M4 nylock"] += 1; _why["M4x16"].append("COTS->aluminium")
+            _fx["M4x16"] += 1; _fx["M4 nylock"] += 1; _why["M4x16"].append("COTS->plate")
+        elif _r == 1.65:      # no nut room above the plate: M4 x 8 from inside the channel into a hand-tapped acrylic hole
+            _fx["M4x8"] += 1; _why["M4x8"].append("COTS->tapped acrylic")
         elif _r == 1.7:
             _fx["M3x12"] += 1; _fx["M3 nylock"] += 1
     elif _key.startswith("joint:"):
         _g = float(_key.rsplit("|", 1)[1]) if "|" in _key else 6.0
+        if "j_chute_part4_front_hanger" in _n or "j_chute_part4_front_hanger" in _key:
+            _g = 6.0      # the driller's grip is the hanger's bbox (capped 8); the lap the screw passes is 6 mm
         if _r == 2.0:
             _fx["M3 insert"] += 1
         elif _r == 1.7:
             _fx[f"M3x{_m3_len(_g)}"] += 1
 EXPLICIT = [  # (fastener, qty, where) -- screws the builder models outside the drill pass
     ("M4x25", 8, "flywheel plate pairs through the 1313 hubs"), ("M4 nylock", 8, "flywheel plate pairs"),
-    ("M4x35", 2, "left DS plate standoffs (5 + 24 tube + 6 tapped side plate)"), ("M4x40", 2, "right DS plate standoffs (5 + 29 + 6)"),
-    ("M4x12", 8, "flywheel motor saddle ears into the tapped deck"),
+    ("M4x40", 2, "left shear-plate standoffs, through-bolted (6.35 plate + 22.3 tube + 6.35 side plate + nylock)"), ("M4x45", 2, "right shear-plate standoffs (6.35 + 27.3 + 6.35 + nylock)"), ("M4 nylock", 4, "shear-plate standoffs, inboard of the side plates"),
+    ("M4x20", 5, "flywheel motor saddle ears through the acrylic deck (8 ear + 6.35 deck + nylock)"), ("M4 nylock", 5, "saddle bolts under the deck"), ("M4x14", 3, "saddle ears into hand-tapped deck holes (no nut room under the deck there)"),
     ("M4x16", 2, "left intake stop plate to the upright web"), ("M4x60", 2, "right intake stop plate through its bosses to the web"), ("M4 nylock", 4, "stop plates"),
     ("M4x12", 4, "M7 sleeve into the gearbox's tapped side holes"), ("M4x10", 4, "M8 sleeve into the gearbox's tapped side holes"),
     ("M4x12", 8, "battery mount 1209 to the rear crossbar (its 4 included screws become spares)"), ("M4 nylock", 8, "battery mount"),
     ("M4x12", 5, "Pinpoint spacer: 3 into the channel + 2 overhang corners"), ("M4 nylock", 5, "Pinpoint"), ("M4x14", 2, "Pinpoint corners thread-formed into the PETG spacer"),
     ("M3x12", 2, "HuskyLens L-bracket flange through the DS plate"), ("M3 nylock", 2, "HuskyLens flange"),
+    ("M3x12", 6, "acrylic side plates -> foot legs (3 per side, from inside the box)"), ("M3 insert", 6, "foot legs"),
+    ("M3x20", 4, "foot base -> acrylic deck -> shroud flange (2 per side)"), ("M3 insert", 4, "shroud flanges"),
+    ("M4x10", 8, "flywheel motor saddles -> M5/M6 gearbox tapped holes (2 top + 2 front each)"),
     ("M3x10", 4, "S3 servo ears (S1/S6 ears are drilled holes, counted above)"), ("M3 insert", 4, "S3 servo ears"),
+    ("M3x12", 8, "J-chute seams (4 per seam, at |Y| 59.5)"), ("M3 insert", 8, "J-chute seams (part 1 splice + part 3 bosses)"),
     ("M3x10", 2, "HuskyLens ears (pitched 38 deg; the builder cuts these holes, the driller only transfers axis-aligned ones)"), ("M3 insert", 2, "HuskyLens ears"),
     ("M3x10", 3, "main switch plate"), ("M3 insert", 3, "main switch plate"),
     ("M3x8", 8, "Color V3 + 2m Distance sensors (2 each)"), ("M3 insert", 8, "sensor pads"),
@@ -229,19 +239,34 @@ for _f, _q, _w in EXPLICIT:
     _fx[_f] += _q
     _why[_f].append(f"{_q} {_w}")
 FAST_SKU = {"M4x8": "2800-0004-0008", "M4x10": "2800-0004-0010", "M4x12": "2800-0004-0012", "M4x14": "2800-0004-0014",
-            "M4x16": "2800-0004-0016", "M4x25": "2800-0004-0025", "M4x35": "2800-0004-0035", "M4x40": "2800-0004-0040",
+            "M4x16": "2800-0004-0016", "M4x20": "2800-0004-0020", "M4x25": "2800-0004-0025", "M4x35": "2800-0004-0035", "M4x40": "2800-0004-0040", "M4x45": "2800-0004-0045",
             "M4x60": "2800-0004-0060", "M4 nylock": "2812-0004-0007", "M3x8": "2800-0003-0008", "M3x10": "2800-0003-0010",
             "M3x12": "2800-0003-0012", "M3x16": "AMZ-B0FGV5FCBN", "M3x20": "AMZ-B0FGV5FCBN", "M3 nylock": "AMZ-B0CX16JZ6Z",
             "M4 insert": "AMZ-B07YSV66Y5", "M3 insert": "AMZ-B08K1BVGN9"}
+_PRF = {"__name__": "bom_prices", "__file__": os.path.join(HERE, "bom_prices.py")}
+exec(open(os.path.join(HERE, "bom_prices.py"), encoding="utf-8").read(), _PRF)
+
+
+def _spares(cad, sku):
+    """+30 % spares, but when that spills into one more whole pack while the packs already bought still leave
+    >= 20 % spares, stop at the pack boundary (e.g. 77 inserts: 100-insert box, not a second box for 1 more)."""
+    need = math.ceil(cad * 1.3)
+    e = _PRF["BY_SKU"].get(sku)
+    pack = e["pack"] if e and e.get("pack") else 1
+    if pack > 1 and math.ceil(need / pack) > math.ceil(math.ceil(cad * 1.2) / pack):
+        need = math.ceil(math.ceil(cad * 1.2) / pack) * pack
+    return need
+
+
 for _f in sorted(_fx, key=lambda k: (k[:2], len(k), k)):
-    _need = math.ceil(_fx[_f] * 1.3)
+    _need = _spares(_fx[_f], FAST_SKU[_f])
     _drill = _fx[_f] - sum(q for f, q, w in EXPLICIT if f == _f)
     _src = (f"{_drill} from drilled holes" if _drill else "") + ("; " if _drill and _why[_f] else "") + "; ".join(w for w in _why[_f] if not w.startswith("COTS"))
     _vend = "goBILDA" if FAST_SKU[_f][:4].isdigit() else ("Amazon" if FAST_SKU[_f].startswith("AMZ") else "Ruthex (Amazon)")
     _item = {"M4 insert": "M4 heat-set insert, 8.1 mm long (5.6 mm hole)", "M3 insert": "M3 heat-set insert, 5.7 mm long (4.0 mm hole)",
              "M4 nylock": "M4 nylon-insert lock nut", "M3 nylock": "M3 nylon-insert lock nut"}.get(_f, f"{_f.replace('x', ' x ')} mm socket head cap screw")
     add("To Order", C3, "Hardware", _item, _vend, FAST_SKU[_f], _need, "CAD-derived (cad/tmp/drill.json + EXPLICIT list in build_bom_v12.py)",
-        f"{_fx[_f]} in the CAD + 30 % spares. {_src}".strip())
+        f"{_fx[_f]} in the CAD + {round(100 * (_need / _fx[_f] - 1))} % spares. {_src}".strip())
 add("To Order", C3, "Hardware", "M3 x 4 cup-point set screws (printed HTD pulleys, 2 per pulley)", "Amazon", "AMZ-B012T9JTTW", 26, "cad/pulleys/README.md (13 pulleys)",
     "Grub screw on a REX flat through the captive-nut slot; M3 hex nuts from the M3 kit")
 
@@ -268,11 +293,14 @@ WIRE = [
 for _it, _v, _sku, _q, _w in WIRE:
     add("To Order", C6, "Wiring", _it, _v, _sku, _q, "docs/06_WIRING_PLAN.md", _w)
 add("Verify Owned", C6, "Driver Station", "REV Driver Hub + 2 gamepads (R7xx legal list)", "REV Robotics", "REV-31-1596", 1, "-", "Not priced: the team's existing driver station kit")
-add("Verify Owned", C6, "Tools", "Soldering iron with heat-set insert tips (M3 + M4), M3/M4 taps (JLCCNC taps the plate holes), 2.5/3 mm hex drivers", "-", "-", 1, "-", "Needed for the inserts and the PETG thread-forming pilots")
+add("Verify Owned", C6, "Tools", "Soldering iron with heat-set insert tips (M3 + M4), M4 x 0.7 tap + tap handle (hand-tap every 3.3 mm hole in the acrylic deck), 2.5/3 mm hex drivers", "-", "-", 1, "-", "Needed for the inserts and the PETG thread-forming pilots")
 
 # ---------------------------------------------------------------- 4. custom parts
 PRINT = {
-    "unified_continuous_j_chute": ("To Print (split)", "Bambu PETG-CF (amber)", "J-chute (ramp+bend+wall+curbs+4 mounting stations), 308.7 x 274.5 x 263.8 mm. Print it whole on an H2D, or on a 256 mm bed print the 4-piece kit in cad/3MF/v12/_chute_split/ (part1 upper wall, part2 bend+lower wall, part3L/R front ramp; every piece fits 250 mm flat). Each piece carries its own frame mounting station; seams are perpendicular or parallel to ball travel. Bond flush with epoxy, sand any lip >0.3 mm, then check a NECTAR rolls through"),
+    "j_chute_part1_upper_wall": ("To Print", "Bambu PETG-CF (amber)", "J-chute piece 1 (upper wall + rear collar, station 3). Carries the 7 mm splice for seam A (4x M3 inserts)"),
+    "j_chute_part2_bend_lower_ramp": ("To Print", "Bambu PETG-CF (amber)", "J-chute piece 2 (bend + lower ramp, stations 2 and 4, gate-finger slits). Carries the seam-B splice (4 clearance holes); 4x M3 x 12 into piece 1 at seam A"),
+    "j_chute_part3_front_ramp": ("To Print", "Bambu PETG-CF (amber)", "J-chute piece 3 (front ramp + lip, lip Color V3 pad). 4x M3 inserts in its side bosses, screwed from under piece 2's splice at seam B; hanger arms take the front hangers"),
+    "j_chute_part4_front_hanger_": ("To Print", "Bambu PETG-CF (amber)", "2 front hangers (station 1): lap onto the front ramp's arms (M3 + inserts) and bolt to the rail inner walls"),
     "sprung_magazine_shroud_": ("To Print", "Bambu PETG (violet)", "Concentric arc slots about J2/M8; left has 3 sensor windows"),
     "asymmetrical_funnel_wing_": ("To Print", "Bambu PETG/TPU", "X_max 228 (left) / 222 (right)"),
     "g409_sloped_deck_shed_shield_": ("To Print", "Bambu PETG (clear blue)", "40 deg hollow roofs (G409)"),
@@ -285,7 +313,7 @@ PRINT = {
     "g407_front_lip_blocker_gate": ("To Print", "Bambu PETG (crimson)", "Pivot (156,168) on the upright 14 mm hole"),
     "indexer_stopper_gate_3prong_fingers": ("To Print", "Bambu PETG (crimson)", "3 fingers through floor slits"),
     "intake_upright_bearing_and_stop_plate_": ("To Print", "Bambu PETG-CF", "Pivot bearing + upper stop pin; v12.6: 2x M4 to the upright web (right side through 2 printed bosses)"),
-    "turret_flywheel_motor_saddle_": ("To Print", "Bambu PETG-CF", "v12.6: 8 mm base ears, 4x M4 x 12 into tapped deck holes (it used to rest on the deck unscrewed)"),
+    "turret_flywheel_motor_saddle_": ("To Print", "Bambu PETG-CF", "motor mount: sleeve over the M5/M6 gearbox, 4x M4 x 10 into its tapped holes (2 top, 2 front); 8 mm base ears, 4x M4 into the acrylic deck (through-bolts + nylocks; 3 hand-tapped holes in total where no nut fits)"),
     "m7_intake_motor_clamp_saddle_left": ("To Print", "Bambu PETG-CF", "v12.6: cradle + sleeve over the M7 gearbox, 4x M4 x 12 into its tapped side holes (M7 was held by nothing)"), "m8_magazine_motor_clamp_saddle_right": ("To Print", "Bambu PETG-CF", ""),
     "odom_pod_": ("To Print", "Bambu PETG-CF", "Swingarm pod brackets: clamp both ends of each pod's 8 mm REX pivot shaft (REX holes); the pod body swings freely between them"), "pinpoint_v2_mount_plate": ("To Print", "Bambu PETG", "3.1 mm spacer under the Pinpoint: 100% infill around the holes (4 walls) so the M4 pilot holes thread-form cleanly"),
     "gobilda_12v_battery_": ("To Print", "Bambu PETG / TPU strap", ""), "rev_control_hub_mount_plate_right": ("To Print", "Bambu PETG", ""),
@@ -295,14 +323,14 @@ PRINT = {
     "robot_sign_": ("To Print", "Bambu AMS multi-colour (red or blue + white)", "174 x 78 mm plate: 7.25 mm visible border inside the 3 mm rail lips (R403), 57.5 mm numerals, slide rails (R401-R403); red & blue .3mf"),
     "turret_side_plate_foot_bracket_": ("To Print", "Bambu PETG-CF", "L-bracket side plate <-> deck (v12.6: replaces the machined foot so the plate stays a flat 2D part)"),
     "sign_rail_bolt_spacer_": ("To Print", "Bambu PETG-CF", "4 spacer tubes inside the left mid tower: the left sign rails bolt across the open channel to its far wall (M4 x 60)"),
-    "turret_ds_standoff_tube_": ("To Print", "Bambu PETG-CF", "11 mm OD standoff tubes DS plate -> side plate: M4 x 35 (left) / x 40 (right) through-bolts into tapped side-plate holes"),
-    "turret_side_plate_": ("To CNC", "5052-H32 Al 6 mm (JLCCNC)", "Flat 2D plate: bearing holes + concentric arc slot; M4 tapped holes for the DS standoffs. DXF in cad/CNC/"),
-    "turret_outboard_double_shear_plate_": ("To CNC", "5052-H32 Al 5 mm (JLCCNC)", "Flat 2D plate (bosses replaced by printed standoff tubes); clearance holes only. DXF in cad/CNC/"),
+    "turret_ds_standoff_tube_": ("To Print", "Bambu PETG-CF", "11 mm OD standoff tubes shear plate -> side plate: M4 x 40 (left) / x 45 (right) through-bolts, nylock inboard of the side plate"),
+    "turret_side_plate_": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Flat 2D plate: 14.1 mm slip-fit bearing bores + concentric arc slot; 4.5 mm holes for the shear-plate standoff bolts. DXF in cad/LASER/"),
+    "turret_outboard_double_shear_plate_": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Flat 2D plate (bosses replaced by printed standoff tubes); clearance holes only. DXF in cad/LASER/"),
     "magazine_outboard_double_shear_plate_right": ("To Print", "Bambu PETG-CF (or CNC from 6061 block)", "Plate + square sleeve over the M8 gearbox; 4x M4 x 10 SHCS into the gearbox's tapped side holes hold it"),
     "s1_servo_guard_cage": ("To Print", "Bambu PETG-CF", "S1 mount + impact guard: S1's ears screw into its ribs (4x M3 inserts); its tab bolts to the upright's front wall"),
     "drive_motor_quad_block_mount_": ("To Order", "goBILDA 1201-0043-0002 Quad Block Pattern Mount", "Holds each drive motor inside the 1120 rail (motor face: 4x M4 x 8; to the channel walls: M4 x 8). Modelled as a placeholder block"),
     "s3_indexer_servo_bracket": ("To Print", "Bambu PETG-CF", "S3 L-bracket: flange on the mid cross-channel, 4x M3 inserts for S3's ears, spline clearance hole"),
-    "cnc_turret_mounting_deck_plate_clean": ("To CNC", "5052-H32 Al 6 mm (JLCCNC)", "Throat cut-out |Y|<=55 + gecko-2 swing relief; M4 tapped holes for the flywheel motor saddles. DXF in cad/CNC/"),
+    "cnc_turret_mounting_deck_plate_clean": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Throat cut-out |Y|<=55 + gecko-2 swing relief; saddle bolts through (5) or into hand-tapped holes (3). DXF in cad/LASER/"),
 }
 hardware = set(brg) | set(n for n, _ in shafts) | set(having("pulley", "htd5m", "htd3m", "spring", "spacer", "collar", "coupler", "_pin", "sensor",
                                                                              "huskylens_pcb", "huskylens_front", "power_injector", "power_switch_panel", "staged_", excl=("sign_rail_bolt_spacer",)))
@@ -375,11 +403,14 @@ for r in rows:
             basis = f"filament only: ~{grams:.0f} g of {key} at ${f['per_kg']:.2f}/kg (est. {int(PR['FILL'] * 100)} % of solid volume)"
             if r[1].startswith("To CNC / Print"):
                 basis += f"; CNC option: quote at {PR['CNC']['url']}"
+    elif r[1].startswith("To Laser-cut"):
+        link, basis = "", ("quote from the team's laser cutter (cast acrylic 1/4 in; files + spec in cad/LASER/). "
+                            "Aluminium fallback: SendCutSend 0.250 in 5052 with the same DXFs")
     elif r[1].startswith("To CNC"):
         link, basis = PR["CNC"]["url"], PR["CNC"]["note"]
     if link and "amazon.com" in link and r[5] == "goBILDA":     # v12.6: bought on Amazon (e.g. the Goodyear 260-5M-9 belt)
         r[5] = "Amazon"
-    r += [link or "", price if price is not None else ("quote" if r[1].startswith("To CNC") else ""), pack or "", packs if packs is not None else "",
+    r += [link or "", price if price is not None else ("quote" if r[1].startswith(("To CNC", "To Laser-cut")) else ""), pack or "", packs if packs is not None else "",
           cost if cost is not None else "", basis + (f" [checked {PR['CHECKED']}]" if link else "")]
     if isinstance(cost, (int, float)):
         grand += cost
@@ -395,7 +426,7 @@ with open(csv_path, "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f)
     w.writerow(hdr)
     w.writerows(rows)
-    w.writerow([""] * 13 + ["TOTAL to buy", round(grand, 2), "excl. tax, shipping, CNC quotes"])
+    w.writerow([""] * 13 + ["TOTAL to buy", round(grand, 2), "excl. tax, shipping, laser-cut quote"])
 print("rows", len(rows), "custom bodies", len(names), "cots occ", sum(cots.values()), "uncovered", uncovered)
 print("total to buy $%.2f" % grand, "unpriced", unpriced)
 try:
@@ -407,7 +438,7 @@ try:
     ws.append(hdr)
     for r in rows:
         ws.append(r)
-    ws.append([""] * 13 + ["TOTAL to buy", round(grand, 2), "excl. tax, shipping, CNC quotes"])
+    ws.append([""] * 13 + ["TOTAL to buy", round(grand, 2), "excl. tax, shipping, laser-cut quote"])
     for row in ws.iter_rows(min_row=2):
         if row[10].value and str(row[10].value).startswith("http"):
             row[10].hyperlink = row[10].value
@@ -415,7 +446,7 @@ try:
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
         c.fill = PatternFill("solid", fgColor="1F2937")
-    fills = {"In Stock": "DCFCE7", "Partial": "FEF9C3", "To Order": "FEE2E2", "To Print": "E0E7FF", "To CNC": "E0F2FE", "Field": "F3F4F6"}
+    fills = {"In Stock": "DCFCE7", "Partial": "FEF9C3", "To Order": "FEE2E2", "To Print": "E0E7FF", "To CNC": "E0F2FE", "To Laser-cut": "E0F2FE", "Field": "F3F4F6"}
     for row in ws.iter_rows(min_row=2):
         for k, col in fills.items():
             if str(row[1].value).startswith(k):

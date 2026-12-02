@@ -12,8 +12,8 @@ import numpy as np
 import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = sorted(glob.glob(os.path.join(HERE, "3MF", "v12", "*.3mf")) + glob.glob(os.path.join(HERE, "3MF", "v12", "_chute_split", "*.3mf")) + glob.glob(os.path.join(HERE, "3MF", "v12", "pulleys", "*.3mf")))
-# the whole J-chute is documented as an H2D print (350 x 320 x 325); the _chute_split kit covers 256 mm plates
+FILES = sorted(glob.glob(os.path.join(HERE, "3MF", "v12", "*.3mf")) + glob.glob(os.path.join(HERE, "3MF", "v12", "pulleys", "*.3mf")))
+# v12.6: the J-chute is modelled as its print pieces (j_chute_part1..4), so every file must fit a 256 mm plate
 H2D = sorted((350.0, 320.0, 325.0))
 H2D_ONLY = ("unified_continuous_j_chute.3mf",)
 PLATE = 256.0

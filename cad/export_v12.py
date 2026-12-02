@@ -31,7 +31,7 @@ for i in range(root.occurrences.count):
         up = o.component
 
 PRINTABLE_PREFIXES = (
-    "unified_continuous_j_chute", "sprung_magazine_shroud_", "asymmetrical_funnel_wing_", "g409_sloped_deck_shed_shield_",
+    "j_chute_part", "sprung_magazine_shroud_", "asymmetrical_funnel_wing_", "g409_sloped_deck_shed_shield_",
     "floating_intake_swing_arm_", "floating_spoked_compliant_wheel_1", "gecko1_coaxial_swing_arm", "gecko2_coaxial_swing_arm_",
     "shooter_coaxial_swing_arm_", "variable_pitch_exit_hood_full", "g407_front_lip_blocker_gate", "indexer_stopper_gate_3prong_fingers",
     "turret_flywheel_motor_saddle_", "m7_intake_motor_clamp_saddle", "m8_magazine_motor_clamp_saddle", "odom_pod_", "pinpoint_v2_mount_plate",

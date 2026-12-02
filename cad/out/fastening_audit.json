@@ -17,7 +17,7 @@
     "variable_pitch_exit_hood_full"
   ],
   "bores_of_unfastened": {},
-  "checked": 63,
+  "checked": 67,
   "unfastened": [],
   "detail": {
     "floating_spoked_compliant_wheel_1": {
@@ -163,7 +163,7 @@
         5.5
       ]
     },
-    "turret_ds_standoff_tube_left_50": {
+    "turret_ds_standoff_tube_left_48": {
       "holes": 1,
       "paths": 1,
       "into": [
@@ -185,7 +185,7 @@
         5.5
       ]
     },
-    "turret_ds_standoff_tube_right_50": {
+    "turret_ds_standoff_tube_right_48": {
       "holes": 1,
       "paths": 1,
       "into": [
@@ -206,15 +206,6 @@
         4.02,
         7.0
       ]
-    },
-    "g409_sloped_deck_shed_shield_right": {
-      "holes": 1,
-      "paths": 1,
-      "into": [
-        "HIVE_QUEEN_v12_Remediation:1"
-      ],
-      "category": "check",
-      "bores": []
     },
     "sign_rail_bolt_spacer_left_-28_112": {
       "holes": 1,

@@ -38,7 +38,7 @@
   },
   {
    "name": "drive_motor_quad_block_mount_front_left",
-   "vol_cm3": 12.326,
+   "vol_cm3": 13.074,
    "bbox_mm": [
     138.25,
     134.5,
@@ -86,7 +86,7 @@
   },
   {
    "name": "drive_motor_quad_block_mount_front_right",
-   "vol_cm3": 12.326,
+   "vol_cm3": 13.074,
    "bbox_mm": [
     138.25,
     -177.5,
@@ -134,7 +134,7 @@
   },
   {
    "name": "drive_motor_quad_block_mount_rear_left",
-   "vol_cm3": 12.326,
+   "vol_cm3": 13.074,
    "bbox_mm": [
     -122.25,
     134.5,
@@ -182,7 +182,7 @@
   },
   {
    "name": "drive_motor_quad_block_mount_rear_right",
-   "vol_cm3": 12.326,
+   "vol_cm3": 13.074,
    "bbox_mm": [
     -122.25,
     -177.5,
@@ -398,7 +398,7 @@
   },
   {
    "name": "intake_upright_bearing_and_stop_plate_left",
-   "vol_cm3": 12.963,
+   "vol_cm3": 13.217,
    "bbox_mm": [
     131.0,
     124.0,
@@ -961,44 +961,92 @@
    ]
   },
   {
-   "name": "unified_continuous_j_chute",
-   "vol_cm3": 413.296,
+   "name": "j_chute_part1_upper_wall",
+   "vol_cm3": 104.701,
    "bbox_mm": [
     -119.95,
-    -131.9,
-    5.0,
-    188.71,
-    131.9,
+    -66.0,
+    156.22,
+    -96.08,
+    66.0,
     276.0
    ]
   },
   {
+   "name": "j_chute_part2_bend_lower_ramp",
+   "vol_cm3": 233.634,
+   "bbox_mm": [
+    -112.22,
+    -66.0,
+    48.94,
+    58.49,
+    66.0,
+    179.69
+   ]
+  },
+  {
+   "name": "j_chute_part3_front_ramp",
+   "vol_cm3": 117.373,
+   "bbox_mm": [
+    38.24,
+    -100.0,
+    5.0,
+    188.71,
+    100.0,
+    79.17
+   ]
+  },
+  {
+   "name": "j_chute_part4_front_hanger_left",
+   "vol_cm3": 11.131,
+   "bbox_mm": [
+    150.0,
+    85.0,
+    10.93,
+    170.0,
+    131.9,
+    62.0
+   ]
+  },
+  {
+   "name": "j_chute_part4_front_hanger_right",
+   "vol_cm3": 11.131,
+   "bbox_mm": [
+    150.0,
+    -131.9,
+    10.93,
+    170.0,
+    -85.0,
+    62.0
+   ]
+  },
+  {
    "name": "sprung_magazine_shroud_left",
-   "vol_cm3": 135.693,
+   "vol_cm3": 143.785,
    "bbox_mm": [
     -98.0,
     51.0,
     34.47,
     150.0,
-    63.0,
-    215.9
+    80.0,
+    221.0
    ]
   },
   {
    "name": "sprung_magazine_shroud_right",
-   "vol_cm3": 122.092,
+   "vol_cm3": 130.183,
    "bbox_mm": [
     -98.0,
-    -63.0,
+    -80.0,
     34.47,
     150.0,
     -51.0,
-    215.9
+    221.0
    ]
   },
   {
    "name": "s3_indexer_servo_bracket",
-   "vol_cm3": 10.303,
+   "vol_cm3": 10.446,
    "bbox_mm": [
     -96.0,
     55.0,
@@ -1118,37 +1166,37 @@
   },
   {
    "name": "shooter_side_plate_bearing_main_left",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     25.05,
     55.1,
     317.05,
     38.95,
-    60.9,
+    61.25,
     330.95
    ]
   },
   {
    "name": "shooter_side_plate_bearing_hood_hinge_left",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     -122.95,
     55.1,
     375.05,
     -109.05,
-    60.9,
+    61.25,
     388.95
    ]
   },
   {
    "name": "shooter_side_plate_bearing_pivot_left",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     -114.66,
     55.1,
     257.95,
     -100.76,
-    60.9,
+    61.25,
     271.85
    ]
   },
@@ -1202,10 +1250,10 @@
   },
   {
    "name": "shooter_spring_fixed_pin_left",
-   "vol_cm3": 0.382,
+   "vol_cm3": 0.372,
    "bbox_mm": [
     -83.0,
-    61.0,
+    61.35,
     297.0,
     -77.0,
     74.5,
@@ -1274,10 +1322,10 @@
   },
   {
    "name": "shooter_side_plate_bearing_main_right",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     25.05,
-    -60.9,
+    -61.25,
     317.05,
     38.95,
     -55.1,
@@ -1286,10 +1334,10 @@
   },
   {
    "name": "shooter_side_plate_bearing_hood_hinge_right",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     -122.95,
-    -60.9,
+    -61.25,
     375.05,
     -109.05,
     -55.1,
@@ -1298,10 +1346,10 @@
   },
   {
    "name": "shooter_side_plate_bearing_pivot_right",
-   "vol_cm3": 0.589,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     -114.66,
-    -60.9,
+    -61.25,
     257.95,
     -100.76,
     -55.1,
@@ -1358,13 +1406,13 @@
   },
   {
    "name": "shooter_spring_fixed_pin_right",
-   "vol_cm3": 0.382,
+   "vol_cm3": 0.372,
    "bbox_mm": [
     -83.0,
     -74.5,
     297.0,
     -77.0,
-    -61.0,
+    -61.35,
     303.0
    ]
   },
@@ -1394,34 +1442,34 @@
   },
   {
    "name": "shooter_main_shaft_outer_spacer_left_a",
-   "vol_cm3": 0.69,
+   "vol_cm3": 0.585,
    "bbox_mm": [
     26.0,
-    61.2,
+    61.55,
     318.0,
     38.0,
-    72.4,
+    71.05,
     330.0
    ]
   },
   {
    "name": "shooter_main_shaft_outer_spacer_right",
-   "vol_cm3": 1.761,
+   "vol_cm3": 1.656,
    "bbox_mm": [
     26.0,
-    -89.8,
+    -88.45,
     318.0,
     38.0,
-    -61.2,
+    -61.55,
     330.0
    ]
   },
   {
    "name": "shooter_ds_left_main_bearing",
-   "vol_cm3": 0.487,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     25.05,
-    85.1,
+    83.75,
     317.05,
     38.95,
     89.9,
@@ -1430,13 +1478,13 @@
   },
   {
    "name": "shooter_ds_right_main_bearing",
-   "vol_cm3": 0.487,
+   "vol_cm3": 0.624,
    "bbox_mm": [
     25.05,
     -94.9,
     317.05,
     38.95,
-    -90.1,
+    -88.75,
     330.95
    ]
   },
@@ -1445,10 +1493,10 @@
    "vol_cm3": 8.958,
    "bbox_mm": [
     -41.68,
-    72.6,
+    71.25,
     248.33,
     -5.45,
-    84.6,
+    83.25,
     284.56
    ]
   },
@@ -1457,10 +1505,10 @@
    "vol_cm3": 8.958,
    "bbox_mm": [
     13.88,
-    72.6,
+    71.25,
     305.88,
     50.12,
-    84.6,
+    83.25,
     342.12
    ]
   },
@@ -1469,10 +1517,10 @@
    "vol_cm3": 4.748,
    "bbox_mm": [
     -41.08,
-    74.1,
+    72.75,
     248.93,
     49.52,
-    83.1,
+    81.75,
     341.52
    ]
   },
@@ -1538,47 +1586,47 @@
   },
   {
    "name": "turret_side_plate_foot_bracket_left",
-   "vol_cm3": 33.538,
+   "vol_cm3": 40.915,
    "bbox_mm": [
     -160.0,
-    61.0,
-    222.0,
+    61.35,
+    222.35,
     -40.0,
-    72.0,
+    80.0,
     252.0
    ]
   },
   {
    "name": "turret_side_plate_left_clean",
-   "vol_cm3": 207.257,
+   "vol_cm3": 218.587,
    "bbox_mm": [
     -168.0,
     55.0,
-    222.0,
+    222.35,
     72.0,
-    61.0,
+    61.35,
     394.0
    ]
   },
   {
    "name": "turret_side_plate_foot_bracket_right",
-   "vol_cm3": 32.444,
+   "vol_cm3": 39.72,
    "bbox_mm": [
     -160.0,
-    -72.0,
-    222.0,
+    -80.0,
+    222.35,
     -40.0,
-    -61.0,
+    -61.35,
     252.0
    ]
   },
   {
    "name": "turret_side_plate_right_clean",
-   "vol_cm3": 204.225,
+   "vol_cm3": 215.381,
    "bbox_mm": [
     -168.0,
-    -61.0,
-    222.0,
+    -61.35,
+    222.35,
     72.0,
     -55.0,
     394.0
@@ -1586,35 +1634,35 @@
   },
   {
    "name": "turret_ds_standoff_tube_left_-46",
-   "vol_cm3": 1.899,
+   "vol_cm3": 1.765,
    "bbox_mm": [
     -51.5,
-    61.0,
+    61.35,
     324.5,
     -40.5,
-    85.0,
+    83.65,
     335.5
    ]
   },
   {
-   "name": "turret_ds_standoff_tube_left_50",
-   "vol_cm3": 1.899,
+   "name": "turret_ds_standoff_tube_left_48",
+   "vol_cm3": 1.765,
    "bbox_mm": [
-    44.5,
-    61.0,
+    42.5,
+    61.35,
     256.5,
-    55.5,
-    85.0,
+    53.5,
+    83.65,
     267.5
    ]
   },
   {
    "name": "turret_outboard_double_shear_plate_left",
-   "vol_cm3": 61.844,
+   "vol_cm3": 78.279,
    "bbox_mm": [
     -56.0,
-    85.0,
-    222.0,
+    83.65,
+    222.35,
     56.0,
     90.0,
     338.0
@@ -1622,79 +1670,79 @@
   },
   {
    "name": "turret_ds_standoff_tube_right_-60",
-   "vol_cm3": 2.295,
+   "vol_cm3": 2.16,
    "bbox_mm": [
     -65.5,
-    -90.0,
+    -88.65,
     234.5,
     -54.5,
-    -61.0,
+    -61.35,
     245.5
    ]
   },
   {
-   "name": "turret_ds_standoff_tube_right_50",
-   "vol_cm3": 2.295,
+   "name": "turret_ds_standoff_tube_right_48",
+   "vol_cm3": 2.16,
    "bbox_mm": [
-    44.5,
-    -90.0,
+    42.5,
+    -88.65,
     256.5,
-    55.5,
-    -61.0,
+    53.5,
+    -61.35,
     267.5
    ]
   },
   {
    "name": "turret_outboard_double_shear_plate_right",
-   "vol_cm3": 125.089,
+   "vol_cm3": 158.524,
    "bbox_mm": [
     -168.0,
     -95.0,
-    222.0,
+    222.35,
     56.0,
-    -90.0,
+    -88.65,
     338.0
    ]
   },
   {
    "name": "turret_flywheel_motor_saddle_left_m5",
-   "vol_cm3": 121.417,
+   "vol_cm3": 152.534,
    "bbox_mm": [
     -59.57,
-    94.0,
-    222.0,
+    91.0,
+    222.35,
     12.43,
     178.0,
-    256.0
+    288.65
    ]
   },
   {
    "name": "turret_flywheel_motor_saddle_right_m6",
-   "vol_cm3": 114.973,
+   "vol_cm3": 145.881,
    "bbox_mm": [
     -143.71,
     -183.0,
-    222.0,
+    222.35,
     -71.71,
-    -99.0,
-    256.0
+    -96.0,
+    287.1
    ]
   },
   {
    "name": "turret_servo_cradle_s6_hood",
-   "vol_cm3": 54.105,
+   "vol_cm3": 53.192,
    "bbox_mm": [
     -143.0,
     -118.3,
     340.0,
     -77.0,
-    -61.0,
+    -61.35,
     392.2
    ]
   },
   {
    "name": "dfrobot_huskylens_mount_block",
-   "vol_cm3": 9.361,
+   "vol_cm3": 9.55,
    "bbox_mm": [
     40.0,
     -102.5,
@@ -1706,38 +1754,38 @@
   },
   {
    "name": "cnc_turret_mounting_deck_plate_clean",
-   "vol_cm3": 284.459,
+   "vol_cm3": 303.8,
    "bbox_mm": [
     -168.0,
     -180.0,
     216.0,
-    12.0,
+    20.0,
     180.0,
-    222.0
+    222.35
    ]
   },
   {
    "name": "odom_pod_center_y_strafe_rear_cradle",
-   "vol_cm3": 10.148,
+   "vol_cm3": 15.657,
    "bbox_mm": [
     -168.0,
     -40.0,
     9.0,
     -120.55,
     -8.0,
-    46.0
+    68.0
    ]
   },
   {
    "name": "odom_pod_left_x_rail_cradle",
-   "vol_cm3": 6.932,
+   "vol_cm3": 12.094,
    "bbox_mm": [
-    -139.0,
+    -145.0,
     84.45,
     9.0,
     -121.0,
     132.0,
-    46.0
+    70.0
    ]
   },
   {
@@ -1754,10 +1802,10 @@
   },
   {
    "name": "rev_control_hub_mount_plate_right",
-   "vol_cm3": 39.758,
+   "vol_cm3": 92.765,
    "bbox_mm": [
-    -119.5,
-    -131.9,
+    -119.9,
+    -165.0,
     80.0,
     24.0,
     -129.1,
@@ -1766,23 +1814,23 @@
   },
   {
    "name": "rev_expansion_hub_mount_plate_left",
-   "vol_cm3": 39.505,
+   "vol_cm3": 81.286,
    "bbox_mm": [
-    -119.5,
-    129.1,
+    -160.0,
+    122.9,
     80.0,
     24.0,
     131.9,
-    179.3
+    213.0
    ]
   },
   {
    "name": "rev_main_power_switch_housing",
-   "vol_cm3": 27.395,
+   "vol_cm3": 27.088,
    "bbox_mm": [
     -137.0,
     129.5,
-    222.05,
+    222.35,
     -91.0,
     162.5,
     249.45
@@ -1790,11 +1838,11 @@
   },
   {
    "name": "main_power_switch_impact_guard_cage",
-   "vol_cm3": 48.711,
+   "vol_cm3": 48.329,
    "bbox_mm": [
     -146.0,
     115.0,
-    222.0,
+    222.35,
     -82.0,
     169.0,
     264.0
@@ -1862,7 +1910,7 @@
   },
   {
    "name": "asymmetrical_funnel_wing_left_long",
-   "vol_cm3": 62.947,
+   "vol_cm3": 63.043,
    "bbox_mm": [
     184.0,
     54.55,
@@ -1874,7 +1922,7 @@
   },
   {
    "name": "asymmetrical_funnel_wing_right_short",
-   "vol_cm3": 47.174,
+   "vol_cm3": 47.271,
    "bbox_mm": [
     184.0,
     -180.0,
@@ -1886,23 +1934,23 @@
   },
   {
    "name": "g409_sloped_deck_shed_shield_left",
-   "vol_cm3": 21.476,
+   "vol_cm3": 10.684,
    "bbox_mm": [
-    -165.0,
+    -80.0,
     127.0,
-    222.0,
+    222.35,
     -60.0,
-    180.0,
+    179.58,
     266.47
    ]
   },
   {
    "name": "g409_sloped_deck_shed_shield_right",
-   "vol_cm3": 35.634,
+   "vol_cm3": 34.295,
    "bbox_mm": [
     -60.0,
-    -180.0,
-    222.0,
+    -179.58,
+    222.35,
     10.0,
     -127.0,
     266.47
@@ -1910,7 +1958,7 @@
   },
   {
    "name": "s1_servo_guard_cage",
-   "vol_cm3": 42.889,
+   "vol_cm3": 43.232,
    "bbox_mm": [
     135.8,
     136.0,

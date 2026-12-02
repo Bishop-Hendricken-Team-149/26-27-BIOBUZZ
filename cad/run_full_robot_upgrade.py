@@ -285,7 +285,13 @@ bf.startEdit()
 body_colors = []
 
 
+DECK_SOLID = None   # set once the acrylic deck is built; parts resting on it are shaved by its volume in add()
+DECK_RESTING = ("rev_main_power_switch_housing", "main_power_switch_impact_guard_cage", "g409_sloped_deck_shed_shield_")
+
+
 def add(solid, name, color):
+    if DECK_SOLID is not None and name.startswith(DECK_RESTING):
+        S(solid, tb.copy(DECK_SOLID))
     b = up_comp.bRepBodies.add(solid, bf)
     b.name = name
     body_colors.append((name, color))
@@ -507,7 +513,106 @@ U(chute, box(141.6, 187.9, 55.0, 61.0, 15.0, 55.0))
 S(chute, box(LIPS_AP[0] - 6.0, LIPS_AP[0] + 6.0, 50.0, 62.0, LIPS_AP[1] - 6.0, LIPS_AP[1] + 6.0))
 for _ex in (-16.0, 16.0):
     S(chute, cyl(LIPS_AP[0] - L["REV_COLOR_AP_DX"] + _ex, 54.9, LIPS_AP[1], LIPS_AP[0] - L["REV_COLOR_AP_DX"] + _ex, 61.5, LIPS_AP[1], 2.0))
-add(chute, "unified_continuous_j_chute", "amber_chute")
+# ---- v12.6: the J-chute is modelled as its print pieces ------------------------------------------------------
+# The one-piece chute (309 x 275 x 264 mm) only fits an H2D. It used to be box-sliced at export time with butt seams
+# (one of them ran lengthwise down the middle of the ramp) and glued. Now the pieces are real bodies, every piece
+# fits a 256 mm bed, and each seam is a splice joint:
+#   part1 upper wall | part2 bend + lower ramp | part3 front ramp | part4 L/R front hangers (station 1)
+# - Seams are square to the floor: seam A is radial on the bend at 192 deg (clear of the gate-finger slits at
+#   204-242 deg and the gate hanger at 246 deg); seam B is square across the ramp at X = 40.
+# - The upstream piece carries a 7 mm splice plate on the OUTSIDE of the floor that reaches 20-22 mm under the next
+#   piece: both floors seat on one flat plate, so the seam is flush by construction (no sanding to line up).
+# - 4x M3 x 12 per seam into heat-set inserts, at |Y| 59.5 (outside the 102 mm ball corridor and clear of the shroud
+#   walls): seam A top-down through curb bosses into the splice, seam B up from underneath through the splice into
+#   bosses on part3. No fastener in the ball path; every screw can be driven with the shrouds fitted. Glue is optional.
+# - The downstream edge at each seam gets a 0.6 mm chamfer, so any residual step faces the ball as a ramp.
+# - The front hangers (the reason the front ramp was 264 mm wide) are separate brackets lapped on top of the ramp's
+#   hanger arms at |Y| 85-100 (the hole driller screws the horizontal lap: M3 + inserts).
+_R = L["BEND_R"]
+SEAM_A = 192.0
+_ua = (math.cos(math.radians(SEAM_A)), math.sin(math.radians(SEAM_A)))
+_ta = (-_ua[1], _ua[0])                       # tangent: + toward the ramp
+_pB = (40.0, L["ramp_z"](40.0))               # seam B, on the ramp's top surface
+
+
+def _ramp_pt(s, t):                           # s along the ramp (uphill = ball travel), t along its upward normal
+    return (_pB[0] + dX * s + nX * t, _pB[1] + dZ * s + nZ * t)
+
+
+def _ramp_box(s0, s1, t0, t1, y0, y1):
+    c = _ramp_pt((s0 + s1) / 2.0, (t0 + t1) / 2.0)
+    return obox(c[0], (y0 + y1) / 2.0, c[1], dX, dZ, s1 - s0, abs(y1 - y0), t1 - t0)
+
+
+def _radial_cyl(a_deg, r0, r1, y, rad):
+    u = (math.cos(math.radians(a_deg)), math.sin(math.radians(a_deg)))
+    return cyl(BC[0] + u[0] * r0, y, BC[1] + u[1] * r0, BC[0] + u[0] * r1, y, BC[1] + u[1] * r1, rad)
+
+
+def _normal_cyl(s, t0, t1, y, rad):
+    p0, p1 = _ramp_pt(s, t0), _ramp_pt(s, t1)
+    return cyl(p0[0], y, p0[1], p1[0], y, p1[1], rad)
+
+
+def _edge_chamfer(px, pz, a, b, y0, y1, size=0.85):
+    """Square prism along Y at (px, pz), diagonals along unit vectors a and b: cuts a ~0.6 mm chamfer."""
+    lx, lz = (a[0] + b[0]) / math.sqrt(2.0), (a[1] + b[1]) / math.sqrt(2.0)
+    return obox(px, (y0 + y1) / 2.0, pz, lx, lz, size, abs(y1 - y0), size)
+
+
+# the rear collar (station 3, X -119.95..-113.9, Z 168-215) straddles the radial seam: all of it belongs to part1
+_collar = lambda: box(-125.0, -113.5, -61.0, 61.0, 150.0, 230.0)   # collar ends at X -113.9; part2 floor stays >= -112.2
+ch_p1 = U(I(tb.copy(chute), halfplane(BC[0], BC[1], -_ta[0], -_ta[1], -300, 300)), I(tb.copy(chute), _collar()))
+ch_rest = S(tb.copy(chute), halfplane(BC[0], BC[1], -_ta[0], -_ta[1], -300, 300), _collar())
+ch_p3 = I(tb.copy(ch_rest), halfplane(_pB[0], _pB[1], -dX, -dZ, -300, 300))
+ch_p2 = S(ch_rest, halfplane(_pB[0], _pB[1], -dX, -dZ, -300, 300))
+ch_hangers = {}
+for sy, sl in ((1, "left"), (-1, "right")):
+    _hy0, _hy1 = sorted((sy * 100.0, sy * 140.0))
+    hg = I(tb.copy(ch_p3), box(140.0, 180.0, _hy0, _hy1, -20.0, 100.0))
+    S(ch_p3, box(140.0, 180.0, _hy0, _hy1, -20.0, 100.0))
+    _ly0, _ly1 = sorted((sy * 85.0, sy * 100.0))
+    _sy0, _sy1 = sorted((sy * 100.0, sy * 106.0))
+    U(hg, box(150.0, 170.0, _ly0, _ly1, hz0 + 6.0, hz0 + 12.0), box(150.0, 170.0, _sy0, _sy1, hz0, hz0 + 12.0))
+    ch_hangers[sl] = hg
+
+# seam A (bend): splice on part1, bosses + screws on part2
+# trimmed at the upper rear crossbar face (X -119.95); the collar carries on behind it
+# Seam screws sit at |Y| 59.5: the purple shroud walls stand on the curbs at |Y| 51-55, so a Y 56 counterbore (6.5 mm)
+# ran 2.25 mm under the wall and the screws could not be driven with the shrouds on. At 59.5 the counterbore clears
+# the wall by 1.25 mm (bosses out to |Y| 66, 3.25 mm outer wall); driver paths probed clear for 77+ mm.
+SEAM_SCREW_Y = 59.5
+SEAM_BOSS_Y = 66.0
+U(ch_p1, S(sector(BC, _R + FT, _R + FT + 7.0, SEAM_A - 10.0, SEAM_A + 10.0, -SEAM_BOSS_Y, SEAM_BOSS_Y), box(-200.0, -119.95, -70.0, 70.0, 100.0, 260.0)))
+for sy in (-1, 1):
+    _by0, _by1 = sorted((sy * 51.0, sy * SEAM_BOSS_Y))
+    U(ch_p2, sector(BC, _R - CH, _R + FT, SEAM_A, SEAM_A + 11.0, _by0, _by1))
+for _a in (SEAM_A + 3.0, SEAM_A + 8.0):
+    for _y in (-SEAM_SCREW_Y, SEAM_SCREW_Y):
+        S(ch_p2, _radial_cyl(_a, _R - CH - 1.0, _R - CH + 9.5, _y, 3.25),     # counterbore: head 7 mm above the splice
+          _radial_cyl(_a, _R - CH - 1.0, _R + FT + 0.01, _y, 1.7))
+        S(ch_p1, _radial_cyl(_a, _R + FT - 0.01, _R + FT + 6.0, _y, 2.0))     # M3 heat-set insert, blind
+_ca = (BC[0] + _ua[0] * _R, BC[1] + _ua[1] * _R)
+S(ch_p1, _edge_chamfer(_ca[0], _ca[1], _ua, _ta, -55.0, 55.0))
+
+# seam B (ramp): splice on part2 (15 mm under itself, 22 mm under part3). The screws go in from UNDERNEATH (up through
+# the splice into inserts in part3's side bosses): from the top the left pair would sit under the ball-count sensor 1
+# pad on the left shroud (X 32-80, Z 89-110). Below the splice is clear for 80 mm on both sides; heads sit proud 3 mm.
+U(ch_p2, _ramp_box(-22.0, 15.0, -FT - 7.0, -FT, -SEAM_BOSS_Y, SEAM_BOSS_Y))
+for sy in (-1, 1):
+    _fy0, _fy1 = sorted((sy * 55.0, sy * SEAM_BOSS_Y))
+    U(ch_p3, _ramp_box(-21.0, 0.0, -FT, 6.0, _fy0, _fy1))
+for _s in (-5.5, -15.5):
+    for _y in (-SEAM_SCREW_Y, SEAM_SCREW_Y):
+        S(ch_p2, _normal_cyl(_s, -FT - 7.0 - 1.0, -FT + 0.01, _y, 1.7))       # clearance through the splice
+        S(ch_p3, _normal_cyl(_s, -FT - 0.01, -FT + 6.0, _y, 2.0))             # M3 heat-set insert from below, blind
+S(ch_p2, _edge_chamfer(_pB[0], _pB[1], (dX, dZ), (nX, nZ), -55.0, 55.0))
+
+add(ch_p1, "j_chute_part1_upper_wall", "amber_chute")
+add(ch_p2, "j_chute_part2_bend_lower_ramp", "amber_chute")
+add(ch_p3, "j_chute_part3_front_ramp", "amber_chute")
+for sl, hg in ch_hangers.items():
+    add(hg, f"j_chute_part4_front_hanger_{sl}", "amber_chute")
 
 # ---- 1F. SPRUNG MAGAZINE SHROUDS with concentric arc slots --------------------------------------
 x_front = 150.0
@@ -542,8 +647,15 @@ for sy, sl in ((1, "left"), (-1, "right")):
     # v12.2 buildability: the shroud only rested on the 4 mm chute curb and sat 0.1 mm under the deck.
     # An 8 mm-deep outboard flange along its top screws up into the aluminium deck (M3 inserts in the
     # flange, clearance holes in the deck). Kept at X <= -42 and |Y| <= 63, clear of gecko 2 and its belts.
-    fy0, fy1 = sorted((sy * 55.0, sy * 63.0))
+    # acrylic deck: flange out to |Y| 67 so its joint screws sit at |Y| >= 61, >= 4 mm from the deck's throat cut-out (|Y| 55);
+    # at 8 mm wide every screw landed 2.3 mm from that edge (probed clear to 67)
+    fy0, fy1 = sorted((sy * 55.0, sy * 80.0))      # to |Y| 80: under the foot base, which clamps it through the deck
     U(sh, box(-98.0, -42.0, fy0, fy1, 207.9, 215.9))
+    for _fx, _fy in L["FOOT_DECK_SCREWS"]:           # M3 inserts for the foot -> deck -> flange screws
+        S(sh, cyl(_fx, sy * _fy, 209.9, _fx, sy * _fy, 216.5, 2.0))
+    # the gecko-2 slot's top edge reached the shroud top (Z 215.9): a zero-thickness top. A 5 mm bridge above it sits in
+    # the deck's throat cut-out (probed clear), so the slot is closed and the shroud stays one stiff piece
+    U(sh, box(3.0, 19.0, y0, y1, 215.9, 221.0))
     add(sh, f"sprung_magazine_shroud_{sl}", "shroud_violet")
 # v12.2 buildability: S3 (indexer gate) hung on its own output spline. L-bracket: base flange on the mid
 # cross-channel's top web (Z 72, X -48..0, holes along Z), a vertical plate beside the left curb with
@@ -615,7 +727,8 @@ for sy, sl in ((1, "left"), (-1, "right")):
     add(cy(fixed_pin[0], fixed_pin[1], *yy(SPY1, 74.5), 3.0), f"shooter_spring_fixed_pin_{sl}", "silver")
     add(spring(arm_pin, fixed_pin, sy * 71.5, pins=((arm_pin, 3.0), (fixed_pin, 3.0))), f"shooter_return_extension_spring_{sl}", "spring_steel")
 add(tube_y(M6[0], M6[1], -74.5, -68.6, 6.5, 4.05), "shooter_m6_stub_shaft_coupler", "pulley_alu")
-yl, yr = 78.6, -81.2      # v12.6: shooter belt lanes (12.0 mm pulleys): left pulley seats on the DS bearing, right clears the return spring (|Y| <= 75)
+yl, yr = 77.25, -81.2     # v12.6: shooter belt lanes (12.0 mm pulleys): left pulley seats on the DS bearing, right clears the return spring (|Y| <= 75)
+                          # acrylic: yl 78.6 -> 77.25 because the left shear plate grew 1.35 mm inward (6.35 mm sheet)
 add(tube_y(FW[0], FW[1], SPY1 + 0.2, yl - 6.2, 6.0, 4.05), "shooter_main_shaft_outer_spacer_left_a", "pulley_alu")
 add(tube_y(FW[0], FW[1], -(L["DS_RIGHT_Y"][0] - 0.2), -(SPY1 + 0.2), 6.0, 4.05), "shooter_main_shaft_outer_spacer_right", "pulley_alu")
 add(bearing(FW, L["DS_LEFT_Y"][0] + 0.1, L["DS_LEFT_Y"][1] - 0.1), "shooter_ds_left_main_bearing", "bearing_steel")
@@ -639,50 +752,76 @@ add(S(hood, rex_bore_y(HH[0], HH[1], -60, 60)), "variable_pitch_exit_hood_full",
 # side plates: bearing pockets + TRUE concentric arc slot (no keyhole)
 for sy, sl in ((1, "left"), (-1, "right")):
     y0, y1 = sorted((sy * SPY0, sy * SPY1))
-    f0, f1 = sorted((sy * SPY1, sy * 72.0))
-    pl = U(box(-168.0, 72.0, y0, y1, 222.0, 388.0), cy(HH[0], HH[1], y0, y1, 12.0))   # v12.6: flat 6 mm plate (2D-cuttable)
+    f0, f1 = sorted((sy * SPY1, sy * 80.0))      # base out to |Y| 80 for the foot -> deck screws
+    pl = U(box(-168.0, 72.0, y0, y1, L["DECK_TOP_Z"], 388.0), cy(HH[0], HH[1], y0, y1, 12.0))   # v12.6: flat 1/4 in acrylic plate (2D laser cut)
     # 9 mm leg: the drill puts an 8 mm deep M3 insert hole into it from the (aluminium, clearance-side) side plate, so the
     # hole must end inside the leg; a 5-6 mm leg let it break out and graze the foot top tangentially (torn 3MF mesh)
-    _ft = U(box(-160.0, -40.0, f0, f1, 222.0, 228.0), box(-160.0, -40.0, *sorted((sy * SPY1, sy * (SPY1 + 9.0))), 222.0, 252.0))
+    _ft = U(box(-160.0, -40.0, f0, f1, L["DECK_TOP_Z"], L["FOOT_BASE_TOP_Z"]), box(-160.0, -40.0, *sorted((sy * SPY1, sy * (SPY1 + 9.0))), L["DECK_TOP_Z"], 252.0))
+    for _fx, _fz in L["SIDE_FOOT_SCREWS"]:          # side plate -> leg: clearance in the acrylic, M3 insert (6 deep) in the leg
+        S(pl, cy(_fx, _fz, y0 - 1, y1 + 1, 1.7))
+        S(_ft, cy(_fx, _fz, *sorted((sy * (SPY1 - 0.5), sy * (SPY1 + 6.0))), 2.0))
+    for _fx, _fy in L["FOOT_DECK_SCREWS"]:          # foot base -> deck -> flange: clearance through the base
+        S(_ft, cyl(_fx, sy * _fy, L["DECK_TOP_Z"] - 1.0, _fx, sy * _fy, L["FOOT_BASE_TOP_Z"] + 1.0, 1.7))
     for _sx, _sz in L["DS_STANDOFFS"][sl]:
         S(_ft, cy(_sx, _sz, -100.0, 100.0, 6.5))
-        S(pl, cy(_sx, _sz, y0 - 1, y1 + 1, 1.65))          # M4 tapped (through-bolt from the DS plate)
+        S(pl, cy(_sx, _sz, y0 - 1, y1 + 1, 2.25))          # acrylic: M4 clearance, through-bolt from the DS plate + nylock inboard
     add(_ft, f"turret_side_plate_foot_bracket_{sl}", "mount_slate")
     S(pl, box(-78.0, 14.0, y0 - 1, y1 + 1, 338.0, 400.0))
+    for _rx, _dx in ((-78.0, 1.0), (14.0, -1.0)):           # acrylic: 3 mm fillets in the notch's inside corners
+        _ox = _rx + _dx * 3.0
+        U(pl, S(box(*sorted((_rx, _ox)), y0, y1, 338.0, 341.0), cy(_ox, 341.0, y0 - 1, y1 + 1, 3.0)))
     S(pl, arc_slot(M6, L["COUNTER_ARM_R"], L["COUNTER_A_REST"], L["COUNTER_A_MAX"], L["COUNTER_SLOT_R"], y0 - 1, y1 + 1))
     for bc in (FW, HH, M6):
-        S(pl, cy(bc[0], bc[1], y0 - 1, y1 + 1, 7.0))
+        S(pl, cy(bc[0], bc[1], y0 - 1, y1 + 1, 7.05))     # acrylic: 14.1 mm slip fit (a press fit cracks acrylic)
     if sy < 0:   # v12.1: relief for the gecko-2 pulley/belt (plane A right) as gecko 2 lifts for a NECTAR
         S(pl, sector(J2, L["G2_R"] - 22.0, L["G2_R"] + 22.0, L["G2_A_LIFT"] - 24.0, L["G2_A_REST"] + 24.0, y0 - 1, y1 + 1))
-    add(pl, f"turret_side_plate_{sl}_clean", "amber_chute")
+        # acrylic: 3 mm fillet where the relief's radial edge meets its outer arc (the one inside corner within the plate)
+        _a0, _ro = L["G2_A_LIFT"] - 24.0, L["G2_R"] + 22.0
+        _ac = _a0 + math.degrees(math.asin(3.0 / (_ro - 3.0)))
+        _O = (J2[0] + (_ro - 3.0) * math.cos(math.radians(_ac)), J2[1] + (_ro - 3.0) * math.sin(math.radians(_ac)))
+        _Cc = (J2[0] + _ro * math.cos(math.radians(_a0)), J2[1] + _ro * math.sin(math.radians(_a0)))
+        U(pl, S(box(min(_O[0], _Cc[0]) - 0.15, max(_O[0], _Cc[0]) + 0.15, y0, y1, min(_O[1], _Cc[1]), max(_O[1], _Cc[1]) + 0.1),
+                cy(_O[0], _O[1], y0 - 1, y1 + 1, 3.0)))
+    add(pl, f"turret_side_plate_{sl}_clean", "acrylic_clear")
 dl0, dl1 = L["DS_LEFT_Y"]
-dsl = box(-56.0, 56.0, dl0, dl1, 222.0, 338.0)
+dsl = box(-56.0, 56.0, dl0, dl1, L["DECK_TOP_Z"], 338.0)
 for px, pz in L["DS_STANDOFFS"]["left"]:          # v12.6: bosses -> printed standoff tubes (flat 5 mm plate)
     S(dsl, cy(px, pz, dl0 - 1, dl1 + 1, 2.25))
     add(tube_y(px, pz, SPY1, dl0, 5.5, 2.25), f"turret_ds_standoff_tube_left_{int(px)}", "mount_slate")
-add(S(dsl, cy(M5[0], M5[1], dl0 - 1, dl1 + 1, 11.8), cy(FW[0], FW[1], dl0 - 1, dl1 + 1, 7.0)), "turret_outboard_double_shear_plate_left", "pulley_alu")
+add(S(dsl, cy(M5[0], M5[1], dl0 - 1, dl1 + 1, 11.8), cy(FW[0], FW[1], dl0 - 1, dl1 + 1, 7.05)), "turret_outboard_double_shear_plate_left", "acrylic_clear")
 dr0, dr1 = -L["DS_RIGHT_Y"][1], -L["DS_RIGHT_Y"][0]
-dsr = box(-168.0, 56.0, dr0, dr1, 222.0, 338.0)
+dsr = box(-168.0, 56.0, dr0, dr1, L["DECK_TOP_Z"], 338.0)
 for px, pz in L["DS_STANDOFFS"]["right"]:
     S(dsr, cy(px, pz, dr0 - 1, dr1 + 1, 2.25))
     add(tube_y(px, pz, dr1, -SPY1, 5.5, 2.25), f"turret_ds_standoff_tube_right_{int(px)}", "mount_slate")
-S(dsr, cy(M6[0], M6[1], dr0 - 1, dr1 + 1, 11.8), cy(FW[0], FW[1], dr0 - 1, dr1 + 1, 7.0))
+S(dsr, cy(M6[0], M6[1], dr0 - 1, dr1 + 1, 11.8), cy(FW[0], FW[1], dr0 - 1, dr1 + 1, 7.05))
 S(dsr, arc_slot(M6, L["COUNTER_ARM_R"], L["COUNTER_A_REST"], L["COUNTER_A_MAX"], L["COUNTER_SLOT_R"], dr0 - 1, dr1 + 1))
 for _sx, _sz in L["HUSKY_PLATE_SCREWS"]:          # v12.6: HuskyLens L-bracket screws (M3 clearance)
     S(dsr, tb.createCylinderOrCone(P(_sx, -101.0, _sz), 0.17, P(_sx, -84.0, _sz), 0.17))
-add(dsr, "turret_outboard_double_shear_plate_right", "pulley_alu")
+add(dsr, "turret_outboard_double_shear_plate_right", "acrylic_clear")
 SADDLE_SCREWS = []
 for mc, sy, ml in ((M5, 1, "left_m5"), (M6, -1, "right_m6")):
     yo = 0.0 if sy > 0 else L["M6_DY_OUT"]
     y0, y1 = sorted((sy * (94.0 + yo), sy * (178.0 + yo)))
-    _sd = S(box(mc[0] - 29.0, mc[0] + 29.0, y0, y1, 222.0, 256.0), cy(mc[0], mc[1], y0 - 1, y1 + 1, 26.6))
+    _sd = S(box(mc[0] - 29.0, mc[0] + 29.0, y0, y1, L["DECK_TOP_Z"], 256.0), cy(mc[0], mc[1], y0 - 1, y1 + 1, 26.6))
     for _e in (-1, 1):                                            # v12.6: it used to rest on the deck unscrewed
         for _ya, _yb in ((y0, y0 + 20.0), (y1 - 20.0, y1)):
-            U(_sd, box(*sorted((mc[0] + _e * 28.9, mc[0] + _e * 36.0)), _ya, _yb, 222.0, 230.0))   # 36.0: clear of the left G409 shield
+            U(_sd, box(*sorted((mc[0] + _e * 28.9, mc[0] + _e * 36.0)), _ya, _yb, L["DECK_TOP_Z"], 230.0))   # 36.0: clear of the left G409 shield
     for _sx in (-L["SADDLE_SCREW_DX"], L["SADDLE_SCREW_DX"]):
         for _syy in (y0 + 10.0, y1 - 10.0):
             S(_sd, cyl(mc[0] + _sx, _syy, 221.0, mc[0] + _sx, _syy, 231.0, 2.25))
             SADDLE_SCREWS.append((mc[0] + _sx, _syy))
+    # v12.6 acrylic: the saddle sat 7.85 mm under the motor and the shear plate's 23.6 mm boss hole swallows the gearbox
+    # face screws, so M5/M6 were held by nothing. Sleeve over the 36 mm gearbox square (0.2 mm clearance, 3.3 mm wall),
+    # solid underneath, 4x M4 x 10 into the gearbox's tapped holes (2 top, 2 front) 15.1 / 38.1 mm from its face.
+    _gf = sy * (90.0 + yo)                                    # gearbox face (on the shear plate's outer face)
+    _ga, _gb = sorted((_gf + sy * 1.0, _gf + sy * 45.0))      # to 45: the rear screws keep 6.9 mm to the sleeve end
+    U(_sd, S(box(mc[0] - 22.2, mc[0] + 22.2, _ga, _gb, L["DECK_TOP_Z"], mc[1] + 22.2),        # 4 mm walls
+             box(mc[0] - 18.2, mc[0] + 18.2, _ga - 1.0, _gb + 1.0, mc[1] - 18.2, mc[1] + 18.2)))
+    for _go in (15.1, 38.1):
+        _gy = _gf + sy * _go
+        S(_sd, cyl(mc[0], _gy, mc[1] + 17.5, mc[0], _gy, mc[1] + 23.0, 2.15))                  # top
+        S(_sd, tb.createCylinderOrCone(P(mc[0] + 17.5, _gy, mc[1]), 0.215, P(mc[0] + 23.0, _gy, mc[1]), 0.215))   # front (+X)
     add(_sd, f"turret_flywheel_motor_saddle_{ml}", "pulley_alu")
 _d6 = L["S6_SHIFT"]
 s6c = U(box(HH[0] - 27.0, HH[0] + 39.0, -112.0 - _d6, -68.2, 362.0, 371.8), box(HH[0] - 27.0, HH[0] + 39.0, -68.2, -SPY1, 340.0, 371.8))
@@ -722,16 +861,36 @@ for _hy in L["HUSKY_EAR_YS"]:
     _e0, _e1 = _hp((66.0, _hy, L["HUSKY_EAR_Z"])), _hp((75.6, _hy, L["HUSKY_EAR_Z"]))
     S(hk, cyl(_e0[0], _e0[1], _e0[2], _e1[0], _e1[1], _e1[2], 2.0))
 add(hk, "dfrobot_huskylens_mount_block", "mount_slate")
-deck = box(-168.0, 12.0, -180.0, 180.0, 216.0, 222.0)
+_DT = L["DECK_TOP_Z"]
+deck = box(-168.0, 12.0, -180.0, 180.0, 216.0, _DT)
+# acrylic: front tabs to X 20 under the left saddle's front ears, so their holes (X 8.93) keep 9 mm of acrylic to the
+# edge instead of 1.4 mm; 3 mm fillets where each tab meets the deck edge
+for _ty0, _ty1, _fil in ((94.0, 114.0, ((94.0, -1.0), (114.0, 1.0))), (158.0, 180.0, ((158.0, -1.0),))):   # 2nd tab runs to the deck corner
+    U(deck, box(12.0, 20.0, _ty0, _ty1, 216.0, _DT))
+    for _fy, _sg in _fil:
+        U(deck, S(box(12.0, 15.0, *sorted((_fy, _fy + _sg * 3.0)), 216.0, _DT), cyl(15.0, _fy + _sg * 3.0, 214.0, 15.0, _fy + _sg * 3.0, _DT + 2.0, 3.0)))
 S(deck, box(-124.0, 13.0, -SH_OUT, SH_OUT, 210.0, 230.0), box(-32.0, 13.0, -76.0, 76.0, 210.0, 230.0))
+for _sg in (-1.0, 1.0):   # acrylic: 3 mm fillets in the gecko-2 relief cut-out's inside corners (X -32, |Y| 76)
+    U(deck, S(box(-32.0, -29.0, *sorted((_sg * 73.0, _sg * 76.0)), 216.0, _DT), cyl(-29.0, _sg * 73.0, 214.0, -29.0, _sg * 73.0, _DT + 2.0, 3.0)))
+for _fx, _fy in L["FOOT_DECK_SCREWS"]:   # foot -> deck -> shroud flange screws: clearance through the deck
+    for _sg in (-1.0, 1.0):
+        S(deck, cyl(_fx, _sg * _fy, 214.0, _fx, _sg * _fy, _DT + 1.0, 1.7))
+for _sg in (-1.0, 1.0):   # throat's rear corners: 3 mm fillets (a relief notch there came within 1 mm of the chassis bolt at X -127)
+    U(deck, S(box(-124.0, -121.0, *sorted((_sg * (SH_OUT - 3.0), _sg * SH_OUT)), 216.0, _DT), cyl(-121.0, _sg * (SH_OUT - 3.0), 214.0, -121.0, _sg * (SH_OUT - 3.0), _DT + 2.0, 3.0)))
 # v12.5: 4x M4 tapped holes for the servo power injector's base (goBILDA 32 mm grid), hung under the deck,
 # and a wire hole under the main-switch housing (free space below the deck at X > -120).
 for _ix, _iy in L["INJECTOR_HOLES"]:
-    S(deck, cyl(_ix, _iy, 214.0, _ix, _iy, 223.0, 1.65))
-S(deck, box(-118.0, -100.0, 146.0, 157.0, 214.0, 223.0))
-for _sx, _sy in SADDLE_SCREWS:                     # v12.6: M4 tapped holes for the flywheel motor saddles
-    S(deck, cyl(_sx, _sy, 214.0, _sx, _sy, 223.0, 1.65))
-add(deck, "cnc_turret_mounting_deck_plate_clean", "pulley_alu")
+    S(deck, cyl(_ix, _iy, 214.0, _ix, _iy, _DT + 1.0, 1.65))   # 3.3 mm: hand-tap M4 in the acrylic
+# wire hole with 2.5 mm corner radii (a rectangular hole has 4 sharp inside corners in acrylic)
+S(deck, box(-115.5, -102.5, 146.0, 157.0, 214.0, _DT + 1.0), box(-118.0, -100.0, 148.5, 154.5, 214.0, _DT + 1.0))
+for _wx in (-115.5, -102.5):
+    for _wy in (148.5, 154.5):
+        S(deck, cyl(_wx, _wy, 214.0, _wx, _wy, _DT + 1.0, 2.5))
+for _sx, _sy in SADDLE_SCREWS:                     # acrylic: 4.5 mm through-bolt + nylock, or 3.3 mm hand-tapped where no nut fits
+    _tap = any(abs(_sx - _qx) < 0.5 and abs(_sy - _qy) < 0.5 for _qx, _qy in L["DECK_TAPPED_SADDLE_HOLES"])
+    S(deck, cyl(_sx, _sy, 214.0, _sx, _sy, _DT + 1.0, 1.65 if _tap else 2.25))
+add(deck, "cnc_turret_mounting_deck_plate_clean", "acrylic_clear")
+DECK_SOLID = tb.copy(deck)
 
 # ---- 1H. ODOMETRY, ELECTRONICS & POWER (B7, G419/R606, R502/R505, R603) ------------------------
 # v12.3: the old cradles sat at Z 60.5+, ~18 mm above the pods' real bodies, so they held nothing.
@@ -745,12 +904,15 @@ add(deck, "cnc_turret_mounting_deck_plate_clean", "pulley_alu")
 POD_PIVOT_Z, REX_R = 23.9, 4.1
 pc2 = U(box(-124.65, -120.55, -40.0, -8.0, 9.0, 46.0),          # front plate past the 4 mm spacer (ends X -124.7)
         box(-168.0, -120.55, -40.0, -18.0, 42.0, 46.0),        # arm over the pod (wheel starts at Y -16.75)
-        box(-168.0, -164.55, -40.0, -18.0, 14.0, 46.0))        # tab on the rear crossbar wall; shaft end X -167.7, spring to -164.4
+        box(-168.0, -164.55, -40.0, -18.0, 14.0, 46.0),        # tab on the rear crossbar wall; shaft end X -167.7, spring to -164.4
+        box(-168.0, -158.5, -40.0, -12.0, 46.0, 68.0))         # v111426x (to Y -12 in z: insert wall): 9.5 mm tab above the arm (probed clear) for M4 inserts;
+                                                               # the 3.45 mm tab had 8 mm inserts and the pod fills its far side
 S(pc2, cyl(-126.0, -24.0, POD_PIVOT_Z, -119.5, -24.0, POD_PIVOT_Z, REX_R), cyl(-169.0, -24.0, POD_PIVOT_Z, -163.5, -24.0, POD_PIVOT_Z, REX_R))
 add(pc2, "odom_pod_center_y_strafe_rear_cradle", "pulley_alu")
 pc1 = U(box(-139.0, -121.0, 84.45, 88.45, 9.0, 46.0),          # inboard plate past the spacer (ends Y 88.5)
         box(-139.0, -121.0, 84.45, 132.0, 42.0, 46.0),         # arm over the pod to the left rail
-        box(-139.0, -121.0, 128.4, 132.0, 14.0, 46.0))         # tab on the rail inner wall; shaft end at Y 131.5
+        box(-139.0, -121.0, 128.4, 132.0, 14.0, 46.0),         # tab on the rail inner wall; shaft end at Y 131.5
+        box(-145.0, -121.0, 122.5, 132.0, 46.0, 70.0))         # v111426x (to X -145 in z: insert wall): 9.5 mm tab above the arm (probed clear) for M4 inserts
 S(pc1, cyl(-133.0, 83.5, POD_PIVOT_Z, -133.0, 90.0, POD_PIVOT_Z, REX_R), cyl(-133.0, 127.5, POD_PIVOT_Z, -133.0, 133.0, POD_PIVOT_Z, REX_R))
 add(pc1, "odom_pod_left_x_rail_cradle", "pulley_alu")          # pod outboard face Y 124 <-> left rail inner wall Y 132
 # v12.6: the plate used to sit on the mid cross-channel with no screws. The Pinpoint can't move (chute wall at Y -55.0,
@@ -767,7 +929,20 @@ add(_ppl, "pinpoint_v2_mount_plate", "pulley_alu")
 # v12.6: the battery rides in goBILDA's 1209-0001-0001 Battery Mount (vendor STEP, see VENDOR_DEVICES): no printed tray/strap.
 for sy, nm in ((-1, "rev_control_hub_mount_plate_right"), (1, "rev_expansion_hub_mount_plate_left")):
     y0, y1 = sorted((sy * 129.1, sy * 131.9))
-    add(box(-119.5, 24.0, y0, y1, 80.0, 179.3), nm, "pulley_alu")
+    yt0, yt1 = sorted((sy * 122.9, sy * 131.9))
+    # v111426x: the 2.8 mm plate (all the room between the hub and the towers) had M3/M4 heat-set inserts cut into it,
+    # and the Control Hub's plate had no chassis screws at all. Now: hub corners -> M3 x 16 through hub + plate with
+    # nylocks behind the plate (probed clear); 9 mm tabs where the plate reaches past the hub onto both towers carry
+    # the M4 inserts for screws from inside the tower channels (above the hub on the front tower, beside it on the rear).
+    if sy > 0:   # left towers: web (with the hole pattern) faces the plate -> tabs on it
+        _hp = U(box(-119.5, 24.0, y0, y1, 80.0, 179.3),
+                box(-34.0, 10.0, y0, y1, 179.0, 213.0), box(-34.0, 10.0, yt0, yt1, 179.8, 213.0),
+                box(-160.0, -119.0, y0, y1, 82.0, 166.0), box(-160.0, -121.0, yt0, yt1, 82.0, 166.0))
+    else:        # right towers are the same channels shifted, not mirrored: their OPEN side faces the plate (web at Y -180),
+                 # so 9.5 mm flanges wrap out along the towers' side walls (X -120 and X -36 faces, probed clear)
+        _hp = U(box(-119.5, 24.0, y0, y1, 80.0, 179.3),
+                box(-119.9, -110.4, -165.0, -131.0, 85.0, 165.0), box(-45.5, -36.1, -165.0, -131.0, 85.0, 179.3))
+    add(_hp, nm, "pulley_alu")
 # v12.5: the real REV-31-1387 switch (vendor STEP, placed at the end) sits face-up on this printed housing:
 # plate on top (3x M3 inserts), switch body inside the open cavity, leads down through the deck wire hole.
 swh = box(-137.0, -91.0, 129.5, 162.5, 222.05, 249.45)
@@ -836,7 +1011,10 @@ for sy, sl, xa, xb in ((1, "left", -165.0, -60.0), (-1, "right", -60.0, 10.0)):
     inner = S(box(xa + 3.0, xb - 3.0, yi0, yi1, 225.0, 222.0 + hpk), halfspace(pr_in, nrm))
     S(wedge, inner)
     if sy > 0:
-        S(wedge, box(-148.0, -80.0, 120.0, 175.0, 200.0, 300.0))
+        # switch + guard cage opening. Everything behind it (X < -80) is removed too: the rear strip was a 17 mm hollow
+        # wedge hanging on a thin edge strip with no screw (chassis channel under it), and a ball cannot rest on the
+        # 22 mm of deck behind the cage anyway (its centre would sit past the deck edge)
+        S(wedge, box(-170.0, -80.0, 120.0, 185.0, 200.0, 300.0))
     add(wedge, f"g409_sloped_deck_shed_shield_{sl}", "shield_petg")
 
 # ---- 1M. (v12.2) FLOWER capper removed: endgame time goes to HIVE tips, never NECTAR into FLOWERS (G410 moot)
@@ -936,7 +1114,7 @@ def get_or_make_color(name, r, g, b):
 
 palette = {
     "emerald": (16, 185, 129), "teal_dark": (13, 148, 136), "compliant_teal": (20, 184, 166), "silver": (226, 232, 240),
-    "comb_dark": (30, 41, 59), "belt_black": (15, 23, 42), "pulley_alu": (203, 213, 225), "amber_chute": (245, 158, 11),
+    "comb_dark": (30, 41, 59), "belt_black": (15, 23, 42), "pulley_alu": (203, 213, 225), "acrylic_clear": (186, 230, 253), "amber_chute": (245, 158, 11),
     "nectar_orange": (249, 115, 22), "pollen_yellow": (250, 204, 21), "shroud_violet": (167, 139, 250), "mount_slate": (71, 85, 105),
     "gate_crimson": (239, 68, 68), "hood_cyan": (14, 165, 233), "bearing_steel": (100, 116, 139), "brass": (202, 138, 4),
     "stop_alu": (148, 163, 184), "spring_steel": (56, 189, 248), "shield_petg": (125, 211, 252), "carbon": (38, 38, 38),

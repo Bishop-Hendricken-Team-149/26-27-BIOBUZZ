@@ -2,17 +2,17 @@
  "step": [
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/STEP/project_hive_queen_robot_v12.step",
-   161791690
+   162077242
   ],
   [
    "C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/out/HIVE_QUEEN_149_FUSION360.step",
-   161791686
+   162077238
   ]
  ],
  "3mf": [
   [
    "floating_spoked_compliant_wheel_1",
-   33274
+   33273
   ],
   [
    "floating_intake_swing_arm_left",
@@ -20,175 +20,191 @@
   ],
   [
    "intake_upright_bearing_and_stop_plate_left",
-   20610
+   20295
   ],
   [
    "floating_intake_swing_arm_right",
-   10700
+   10705
   ],
   [
    "intake_upright_bearing_and_stop_plate_right",
-   29033
+   29041
   ],
   [
    "gecko1_coaxial_swing_arm_on_m8",
-   16998
+   17002
   ],
   [
    "gecko2_coaxial_swing_arm_left",
-   11852
+   11858
   ],
   [
    "gecko2_coaxial_swing_arm_right",
-   11852
+   11849
   ],
   [
    "indexer_stopper_gate_3prong_fingers",
-   16084
+   16083
   ],
   [
-   "unified_continuous_j_chute",
-   29405
+   "j_chute_part1_upper_wall",
+   13824
+  ],
+  [
+   "j_chute_part2_bend_lower_ramp",
+   36074
+  ],
+  [
+   "j_chute_part3_front_ramp",
+   17642
+  ],
+  [
+   "j_chute_part4_front_hanger_left",
+   12127
+  ],
+  [
+   "j_chute_part4_front_hanger_right",
+   12090
   ],
   [
    "sprung_magazine_shroud_left",
-   17914
+   16941
   ],
   [
    "sprung_magazine_shroud_right",
-   10864
+   9855
   ],
   [
    "s3_indexer_servo_bracket",
-   16571
+   15951
   ],
   [
    "magazine_outboard_double_shear_plate_right",
-   16544
+   16550
   ],
   [
    "m7_intake_motor_clamp_saddle_left",
-   12418
+   12265
   ],
   [
    "m8_magazine_motor_clamp_saddle_right",
-   9358
+   9114
   ],
   [
    "shooter_coaxial_swing_arm_left",
-   15617
+   15612
   ],
   [
    "shooter_coaxial_swing_arm_right",
-   15648
+   15641
   ],
   [
    "variable_pitch_exit_hood_full",
-   8789
+   8810
   ],
   [
    "turret_side_plate_foot_bracket_left",
-   5145
+   7447
   ],
   [
    "turret_side_plate_foot_bracket_right",
-   6143
+   9661
   ],
   [
    "turret_ds_standoff_tube_left_-46",
-   14938
+   15381
   ],
   [
-   "turret_ds_standoff_tube_left_50",
-   14994
+   "turret_ds_standoff_tube_left_48",
+   15387
   ],
   [
    "turret_ds_standoff_tube_right_-60",
-   15579
+   15472
   ],
   [
-   "turret_ds_standoff_tube_right_50",
-   15559
+   "turret_ds_standoff_tube_right_48",
+   15373
   ],
   [
    "turret_flywheel_motor_saddle_left_m5",
-   13066
+   14211
   ],
   [
    "turret_flywheel_motor_saddle_right_m6",
-   13345
+   14559
   ],
   [
    "turret_servo_cradle_s6_hood",
-   10968
+   10637
   ],
   [
    "dfrobot_huskylens_mount_block",
-   18415
+   13157
   ],
   [
    "odom_pod_center_y_strafe_rear_cradle",
-   11117
+   10760
   ],
   [
    "odom_pod_left_x_rail_cradle",
-   12103
+   10938
   ],
   [
    "pinpoint_v2_mount_plate",
-   11089
+   11082
   ],
   [
    "rev_control_hub_mount_plate_right",
-   6204
+   16117
   ],
   [
    "rev_expansion_hub_mount_plate_left",
-   10686
+   15972
   ],
   [
    "rev_main_power_switch_housing",
-   10761
+   10742
   ],
   [
    "main_power_switch_impact_guard_cage",
-   4567
+   4559
   ],
   [
    "g407_front_lip_blocker_gate",
-   13074
+   13104
   ],
   [
    "asymmetrical_funnel_wing_left_long",
-   6999
+   6961
   ],
   [
    "asymmetrical_funnel_wing_right_short",
-   7050
+   7063
   ],
   [
    "g409_sloped_deck_shed_shield_left",
-   5974
+   4787
   ],
   [
    "g409_sloped_deck_shed_shield_right",
-   3354
+   4688
   ],
   [
    "s1_servo_guard_cage",
-   12810
+   7444
   ],
   [
    "sign_rail_bolt_spacer_left_-28_112",
-   15071
+   15083
   ],
   [
    "sign_rail_bolt_spacer_left_-28_208",
-   15066
+   15063
   ],
   [
    "sign_rail_bolt_spacer_left_4_112",
-   14953
+   14951
   ],
   [
    "sign_rail_bolt_spacer_left_4_208",
@@ -196,19 +212,19 @@
   ],
   [
    "robot_sign_left_slide_rail_bottom",
-   4225
+   4227
   ],
   [
    "robot_sign_left_slide_rail_top",
-   4267
+   4270
   ],
   [
    "robot_sign_right_slide_rail_bottom",
-   4221
+   4223
   ],
   [
    "robot_sign_right_slide_rail_top",
-   4263
+   4258
   ]
  ],
  "stl": [
@@ -226,7 +242,7 @@
   ],
   [
    "robot_sign_left_numeral_9_white",
-   15284
+   16084
   ]
  ],
  "errors": []

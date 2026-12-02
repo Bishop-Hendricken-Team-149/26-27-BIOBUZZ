@@ -13,7 +13,8 @@ P = lambda x, y, z: core.Point3D.create(x / 10.0, y / 10.0, z / 10.0)
 
 DEVICES = ("official_rev_control_hub", "official_rev_expansion_hub", "servo_s1", "servo_s3", "servo_s6",
            "gobilda_nested_battery_mount", "official_gobilda_pinpoint", "rev_color_sensor", "rev_2m_distance",
-           "rev_main_power_switch", "gobilda_servo_power_injector", "dfrobot_huskylens")
+           "rev_main_power_switch", "gobilda_servo_power_injector", "dfrobot_huskylens",
+           "gobilda_5203_motor_m5", "gobilda_5203_motor_m6")   # flywheel motors: were held by nothing until v111426v
 
 occs = [root.allOccurrences.item(i) for i in range(root.allOccurrences.count)]
 targets = {}
@@ -74,6 +75,10 @@ for path, o in targets.items():
                 lo = (fb.minPoint.x * 10, fb.minPoint.y * 10, fb.minPoint.z * 10)
                 hi = (fb.maxPoint.x * 10, fb.maxPoint.y * 10, fb.maxPoint.z * 10)
                 c = tuple((lo[i] + hi[i]) / 2 for i in range(3))
+                # v111426z: project onto the cylinder's axis (a half-cylinder face's bbox centre is r/2 off it)
+                _o = (g.origin.x * 10, g.origin.y * 10, g.origin.z * 10)
+                _t = sum((c[i] - _o[i]) * ax[i] for i in range(3))
+                c = tuple(_o[i] + _t * ax[i] for i in range(3))
                 L_ = abs(sum((hi[i] - lo[i]) * ax[i] for i in range(3)))
                 key = tuple(round(c[i] - ax[i] * sum(c[j] * ax[j] for j in range(3)), 0) for i in range(3))
                 if key not in holes or holes[key][2] < L_:
