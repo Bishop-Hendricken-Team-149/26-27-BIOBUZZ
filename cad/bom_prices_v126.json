@@ -686,5 +686,141 @@
   "name": "Dianrui 133 PCS Extension Spring Assortment Kit 18 Different Sizes",
   "note": "includes 0.22\"x1.0\" and 0.18\"x1.18\" springs; live page 2026-11-16",
   "checked": "2026-11-16"
+ },
+ "2801-0004-0008": {
+  "url": "https://www.gobilda.com/2801-series-zinc-plated-steel-washer-4mm-id-x-8mm-od/",
+  "price": 1.99,
+  "pack": 25,
+  "name": "2801 Series Zinc-Plated Steel Washer (4mm ID x 8mm OD) - 25 Pack",
+  "note": "load-spreading washers for cast acrylic joints + left sign-rail shims; live page 2026-12-02",
+  "checked": "2026-12-02"
+ },
+ "2802-0004-0010": {
+  "url": "https://www.gobilda.com/2802-series-zinc-plated-steel-button-head-screw-m4-x-0-7mm-10mm-length-25-pack/",
+  "price": 3.39,
+  "pack": 25,
+  "name": "2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 10mm Length) - 25 Pack",
+  "note": "low-profile 2.2 mm head clears drive motor cans on M7/M8 rail bolts; live page 2026-12-02",
+  "checked": "2026-12-02"
+ },
+ "2802-0004-0045": {
+  "url": "https://www.gobilda.com/2802-series-zinc-plated-steel-button-head-screw-m4-x-0-7mm-45mm-length-25-pack/",
+  "price": 4.89,
+  "pack": 25,
+  "name": "2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 45mm Length) - 25 Pack",
+  "note": "flipped left shear-plate standoffs (button head inboard clears ball corridor); live page 2026-12-02",
+  "checked": "2026-12-02"
+ },
+ "2802-0004-0050": {
+  "url": "https://www.gobilda.com/2802-series-zinc-plated-steel-button-head-screw-m4-x-0-7mm-50mm-length-25-pack/",
+  "price": 5.19,
+  "pack": 25,
+  "name": "2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 50mm Length) - 25 Pack",
+  "note": "flipped right shear-plate standoffs (button head inboard clears ball corridor); live page 2026-12-02",
+  "checked": "2026-12-02"
+ },
+ "2803-0007-0007": {
+  "url": "https://www.gobilda.com/m4-x-0-7mm-square-nut-25-pack/",
+  "price": 4.99,
+  "pack": 25,
+  "name": "2803 Series M4 x 0.7mm Square Nut (7mm x 7mm) - 25 Pack",
+  "note": "captive pockets in Expansion Hub plate for lower left sign rail (sand 0.2 mm to 2.8 mm); live page 2026-12-02",
+  "checked": "2026-12-02"
+ },
+ "5203-2402-0003": {
+  "url": "https://www.gobilda.com/5203-series-yellow-jacket-planetary-gear-motor-3-7-1-ratio-1620-rpm-3-3-5v-encoder/",
+  "price": 54.99,
+  "pack": 1,
+  "name": "5203 Series Yellow Jacket Planetary Gear Motor (3.7:1 Ratio, 24mm Length 8mm REX Shaft, 1620 RPM, 103.8 PPR)",
+  "note": "v111426ze shooter M5/M6 upgrade (exact same price & 36x32.7 mm gearbox as 5203-2402-0005); live page 2026-12-03",
+  "checked": "2026-12-03"
+ },
+ "2802-0004-0012": {
+  "url": "https://www.gobilda.com/m4-button-head-screws",
+  "price": 3.59,
+  "pack": 25,
+  "name": "2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 12mm Length) - 25 Pack",
+  "note": "shooter spring fixed standoff inboard bolt through 6.35 mm acrylic side plate; live page 2026-12-03",
+  "checked": "2026-12-03"
+ },
+ "1501-0006-0120": {
+  "url": "https://www.gobilda.com/1501-series-m4-x-0-7mm-standoff-6mm-od-12mm-length-4-pack/",
+  "price": 2.89,
+  "pack": 4,
+  "name": "1501 Series M4 x 0.7mm Standoff (6mm OD, 12mm Length) - 4 Pack",
+  "note": "anchored shooter return spring fixed pins bolted through 4.5 mm acrylic side-plate holes; live page 2026-12-03",
+  "checked": "2026-12-03"
+ },
+ "1516-4008-0240": {
+  "url": "https://www.gobilda.com/1516-series-8mm-rex-standoff-m4-x-0-7mm-threads-24mm-length-4-pack/",
+  "price": 4.09,
+  "pack": 4,
+  "name": "1516 Series 8mm REX Standoff (M4 x 0.7mm Threads, 24mm Length) - 4 Pack",
+  "note": "anchored intake upper hard-stop standoffs at (140,136); goBILDA STEP verified blind-tapped 9.0 mm full thread / 10.5 mm bottom each end; live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "1516-4008-0320": {
+  "url": "https://www.gobilda.com/1516-series-8mm-rex-standoff-m4-x-0-7mm-threads-32mm-length-4-pack/",
+  "price": 4.69,
+  "pack": 4,
+  "name": "1516 Series 8mm REX Standoff (M4 x 0.7mm Threads, 32mm Length) - 4 Pack",
+  "note": "anchored intake lower hard-stop standoffs at (164,104); goBILDA STEP verified blind-tapped 9.0 mm full thread / 10.5 mm bottom each end; live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "1516-4008-0430": {
+  "url": "https://www.gobilda.com/1516-series-8mm-rex-standoff-m4-x-0-7mm-threads-43mm-length-4-pack/",
+  "price": 5.49,
+  "pack": 4,
+  "name": "1516 Series 8mm REX Standoff (M4 x 0.7mm Threads, 43mm Length) - 4 Pack",
+  "note": "bridges open right intake upright interior at (164,104); goBILDA STEP verified blind-tapped 9.0 mm full thread / 10.5 mm bottom each end; live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "2802-0004-0006": {
+  "url": "https://www.gobilda.com/2802-series-zinc-plated-steel-button-head-screw-m4-x-0-7mm-6mm-length-25-pack/",
+  "price": 2.99,
+  "pack": 25,
+  "name": "2802 Series Zinc-Plated Steel Button Head Screw (M4 x 0.7mm, 6mm Length) - 25 Pack",
+  "note": "v111426zf: shooter spring fixed 1501-0120 standoff outboard keeper (+ washer -> 5.20 mm in + 4.85 mm inboard = 10.05 < 12 mm); live page 2026-12-03",
+  "checked": "2026-12-03"
+ },
+ "2800-0004-0075": {
+  "url": "https://www.gobilda.com/2800-series-zinc-plated-steel-socket-head-screw-m4-x-0-7mm-75mm-length-10-pack/",
+  "price": 3.59,
+  "pack": 10,
+  "name": "2800 Series Zinc-Plated Steel Socket Head Screw (M4 x 0.7mm, 75mm Length) - 10 Pack",
+  "note": "v111426zf final review: right intake stop plate through 56 mm upright+boss stack using 10 mm 1502-0006-0100 head spacers on BOTH bolts (front -> 9.0 mm for nylock; rear + 1x M4 washer -> 8.2 mm into 9.0 mm blind-tapped 1516-4008-0240); live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "2808-0004-0020": {
+  "url": "https://www.gobilda.com/2808-series-stainless-steel-threaded-rod-m4-x-0-7mm-20mm-length-2-pack/",
+  "price": 1.39,
+  "pack": 2,
+  "name": "2808 Series Stainless Steel Threaded Rod (M4 x 0.7mm, 20mm Length) - 2 Pack",
+  "note": "v111426zf final review: TRIM 4 mm to 16 mm length before assembly so engagement into blind-tapped 1516-4008-0430 + 1516-4008-0320 (9.0 mm thread depth each) is 8.0 mm per side + blue Loctite with zero gap; live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "1502-0006-0100": {
+  "url": "https://www.gobilda.com/1502-series-4mm-id-spacer-6mm-od-10mm-length-4-pack/",
+  "price": 2.29,
+  "pack": 4,
+  "name": "1502 Series 4mm ID Spacer (6mm OD, 10mm Length) - 4 Pack",
+  "note": "v111426zf final review: external head spacers on BOTH right intake stop-plate M4x75 bolts (front -> 9.0 mm for nylock, 7 mm clear of intake arm; rear + M4 washer -> 8.2 mm into 9.0 mm blind-tapped 1516-4008-0240); uses 2 of 4 in pack; live page 2026-12-04",
+  "checked": "2026-12-04"
+ },
+ "1502-0006-0180": {
+  "url": "https://www.gobilda.com/1502-series-4mm-id-spacer-6mm-od-18mm-length-4-pack/",
+  "price": 2.84,
+  "pack": 4,
+  "name": "1502 Series 4mm ID Spacer (6mm OD, 18mm Length) - 4 Pack",
+  "note": "v111426zf: anchored gecko1_spring_fixed_pin aluminum spacer on M3x25 + washer into 8 mm deep blind M3 insert on sprung_magazine_shroud_right; live page 2026-12-03",
+  "checked": "2026-12-03"
+ },
+ "AMZ-B09NM4FPPT": {
+  "url": "https://www.amazon.com/dp/B09NM4FPPT",
+  "price": 9.99,
+  "pack": 100,
+  "name": "Dopro 100pcs Metric M3 x 6mm 304 Stainless Steel Cup-Point Hex Socket Set Grub Screws",
+  "note": "v111426zf final review: replaces M3x4 (too short for r=5.4..8.0 mm captive nut pocket); M3x6 fully engages captive nut (r=3.5..9.5 mm) and stays below every tooth root including 16T backup pulley (r_root=9.69 mm); live page 2026-12-04",
+  "checked": "2026-12-04"
  }
 }

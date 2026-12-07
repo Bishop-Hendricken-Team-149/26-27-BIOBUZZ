@@ -1,4 +1,4 @@
-# 06 — HIVE-QUEEN v12.6 Wiring Plan (CAD v111426r)
+# 06 — HIVE-QUEEN v12.6 Wiring Plan (CAD v111426ze)
 
 All positions come from the CAD (`cad/buildability_probe.py` → `cad/out/v12_buildability_probe.json`). Cable lengths are estimated as routed (Manhattan) length × 1.15 + an 80 mm service loop, then rounded up to the next standard cable.
 
@@ -7,7 +7,7 @@ All positions come from the CAD (`cad/buildability_probe.py` → `cad/out/v12_bu
 ## 1. Power (R601, R603, R605, R608, R609, R610)
 | Run | From → to | Cable |
 |---|---|---|
-| Main | Battery (rear bay, goBILDA 12V NiMH Nested Battery 3100-0012-0020, XT30, 20 A fuse; plugs straight into the switch cable, no Tamiya adapter) → **REV-31-1387 main switch** (deck, rear-left cage) | REV switch cable, 500 mm, ≥ 18 AWG |
+| Main | Battery (rear bay, goBILDA 12V NiMH Nested Battery 3100-0012-0020, 300 mm XT30 lead, 20 A fuse; plugs straight into the switch cable, no Tamiya adapter) → **REV-31-1387 main switch** (deck, rear-left cage) | Battery 300 mm XT30 lead + REV-31-1387 switch cable (~120 mm leads, ≥ 18 AWG; 420 mm combined reach vs 180 mm straight / 372 mm Manhattan; spare 50 cm XT30 extension in BOM if extra slack desired) |
 | Hub 1 | Switch → **Expansion Hub** XT30 #1 | XT30 50 cm (REV-31-1394-PK2) |
 | Hub 2 | Expansion Hub XT30 #2 → **Control Hub** XT30 #1 | XT30 50 cm (REV-31-1394-PK2) |
 | Servo power | Control Hub XT30 #2 → **goBILDA 3125 servo injector** XT30 | XT30 50 cm (REV-31-1394-PK2). The injector may only be powered from the battery via XT30 (R608); the hub's XT30 pass-through qualifies |

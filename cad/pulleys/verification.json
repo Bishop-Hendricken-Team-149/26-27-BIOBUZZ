@@ -199,6 +199,49 @@
         "shooter_right_m6_pulley_32t"
       ],
       "PASS": true
+    },
+    {
+      "file_3mf": "C:\\Users\\danu0\\Downloads\\26-27-BIOBUZZ\\cad\\3MF\\v12\\pulleys\\htd5m_16t_9mm_rex8.3mf",
+      "file_stl": "C:\\Users\\danu0\\Downloads\\26-27-BIOBUZZ\\cad\\STL\\v12\\pulleys\\htd5m_16t_9mm_rex8.stl",
+      "watertight": true,
+      "stl_watertight": true,
+      "bodies": 1,
+      "volume_mm3": 4010.0,
+      "mass_g_petgcf_1.30": 5.2,
+      "bbox_mm": [
+        28.722,
+        28.722,
+        12.0
+      ],
+      "tooth_count_slice_z": 9.0,
+      "tooth_count": 16,
+      "od_measured": 24.322,
+      "root_d_measured": 19.39,
+      "flange_od_measured": 28.722,
+      "bore_af_measured": 7.3,
+      "bore_corner_d_measured": 8.3,
+      "width_measured": 12.0,
+      "fits_256_plate": true,
+      "qty_fit_one_plate": true,
+      "nominal": {
+        "pd": 25.465,
+        "od": 24.322,
+        "flange_d": 28.722,
+        "root_d": 19.388,
+        "bore_af": 7.3,
+        "bore_corner_d": 8.3,
+        "width": 12.0
+      },
+      "midwidth_slice_regions": 2,
+      "name": "htd5m_16t_9mm_rex8",
+      "qty": 1,
+      "teeth": 16,
+      "profile": "5M",
+      "belt_width": 9.0,
+      "replaces": [
+        "shooter_right_counter_pulley_16t"
+      ],
+      "PASS": true
     }
   ]
 }

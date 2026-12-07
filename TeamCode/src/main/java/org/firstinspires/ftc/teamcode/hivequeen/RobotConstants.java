@@ -29,10 +29,10 @@ public final class RobotConstants {
     public static final String HUSKYLENS    = "huskylens";
     public static final String WEBCAM       = "Webcam 1";
 
-    // Shooter
-    public static final String SHOOTER_FRONT = "shooterFront"; // M5, 1150 RPM, front dia 96 mm wheel 1:1
-    public static final String SHOOTER_REAR  = "shooterRear";  // M6, 1150 RPM, rear dia 72 mm wheel 2:1 overdrive
-    public static final String HOOD_PITCH    = "hoodPitch";    // S6
+    // Shooter (v111426ze: 1620 RPM 5203-2402-0003 for real headroom after hood bounce loss + Magnus lift)
+    public static final String SHOOTER_FRONT = "shooterFront"; // M5, 1620 RPM (5203-2402-0003), front dia 96 mm wheel 1:1
+    public static final String SHOOTER_REAR  = "shooterRear";  // M6, 1620 RPM (5203-2402-0003), rear dia 72 mm wheel 2:1 overdrive
+    public static final String HOOD_PITCH    = "hoodPitch";    // S6 (24 deg stow -> 62-80 deg match shoot)
 
     // Intake / magazine
     public static final String INTAKE        = "intake";       // M7, 1150 RPM (5203-2402-0005), 20T:20T x2 (1:1:1) -> 47 mm compliant wheels, 2.83 m/s
@@ -165,10 +165,10 @@ public final class RobotConstants {
     public static final long   VISION_STALE_MS       = 300;
 
     // =========================================================================================
-    // Shooter (dual flywheel, vertical nip, topspin)
+    // Shooter (dual flywheel, vertical nip, topspin -- CAD v111426ze: 1620 RPM 5203-2402-0003)
     // =========================================================================================
-    public static final double SHOOTER_TICKS_PER_REV   = 145.1;   // 5203-2402-0005 1150 RPM output
-    public static final double SHOOTER_MOTOR_FREE_RPM  = 1150.0;
+    public static final double SHOOTER_TICKS_PER_REV   = 103.8;   // 5203-2402-0003 1620 RPM (3.7:1, (1+46/17)*28)
+    public static final double SHOOTER_MOTOR_FREE_RPM  = 1620.0;
     public static final double FRONT_WHEEL_DIAMETER_MM = 96.0;    // Rhino wheel, 20T->20T HTD-5M 1:1
     public static final double FRONT_WHEEL_RATIO       = 1.0;
     public static final double REAR_WHEEL_DIAMETER_MM  = 72.0;    // counter-wheel, 32T->16T = 2:1 overdrive
@@ -179,17 +179,17 @@ public final class RobotConstants {
     /** Feedforward: power = (kS + kV*rpm) * 12/Vbatt. kV ~ 1/free-speed. TUNE */
     public static final double FLYWHEEL_KS             = 0.04;
     public static final double FLYWHEEL_KV             = 1.0 / SHOOTER_MOTOR_FREE_RPM;
-    public static final double FLYWHEEL_KP             = 0.0012;  // power per RPM of error. TUNE
+    public static final double FLYWHEEL_KP             = 0.0010;  // power per RPM of error. TUNE
     /** At-speed window (motor RPM) and dwell time before feeding is allowed. */
-    public static final double FLYWHEEL_TOLERANCE_RPM  = 30.0;
+    public static final double FLYWHEEL_TOLERANCE_RPM  = 35.0;
     public static final long   FLYWHEEL_SETTLE_MS      = 80;
-    /** Highest RPM we ever command, leaving voltage headroom for recovery between shots. */
-    public static final double FLYWHEEL_MAX_SETPOINT_RPM = 1050.0;
+    /** Highest RPM we ever command on 1620 RPM motors (~10.5% voltage/recovery headroom). */
+    public static final double FLYWHEEL_MAX_SETPOINT_RPM = 1450.0;
     /**
      * Missing-encoder detection (game/FlywheelWatchdog): power >= MIN_POWER for longer than FAULT_MS
      * while the encoder reads below MAX_RPM -> encoder FAULT. The controller then runs feedforward
      * only and "at speed" becomes time-based (FALLBACK_SPINUP_MS after the wheel was commanded) so
-     * the robot can still shoot. TUNE the spin-up time on the robot (time 0 -> 1050 RPM, add margin).
+     * the robot can still shoot. TUNE the spin-up time on the robot (time 0 -> 1450 RPM, add margin).
      */
     public static final double FLYWHEEL_ENC_FAULT_MIN_POWER = 0.5;
     public static final double FLYWHEEL_ENC_FAULT_MAX_RPM   = 30.0;
@@ -199,35 +199,42 @@ public final class RobotConstants {
     public static final double FLYWHEEL_SPINUP_SLEW_PER_S = 2.5;
 
     /**
-     * Hood mechanical range (CAD v12 / docs/05): 62-72 deg exit elevation. Every shot-table
-     * elevation is clamped into this range before it becomes a servo position.
+     * Hood mechanical range (CAD v111426zd/ze, Gate 9 & Gate 12 verified):
+     *   - Stowed for R102 match start: 24.0 deg (Z_max = 441.3 mm, size_Z = 447.6 < 457.2 mm).
+     *   - Active shooting plate angle: 62.0-80.0 deg (steeper plate angles compensate for hard-PETG-CF
+     *     bounce restitution e~0.55 and NECTAR's -2.34 deg rearward nip tilt to yield 61-73 deg true arcs).
      */
-    public static final double HOOD_MIN_DEG = 62.0;
-    public static final double HOOD_MAX_DEG = 72.0;
+    public static final double HOOD_STOW_DEG = 24.0;
+    public static final double HOOD_MIN_DEG  = 62.0;
+    public static final double HOOD_MAX_DEG  = 80.0;
     /**
-     * Two-point hood calibration: exit elevation (deg) -> S6 servo position. S6 drives the hood
-     * COAXIALLY (hood_servo_shaft_coupler on the hinge, docs/02 Sec. 8; no linkage), so 1 deg of hood
-     * = 1 deg of servo = 1/SERVO_RANGE_DEG of the position range: the 10 deg hood range is only
-     * 0.033 of servo travel. HOOD_CAL_LOW_POS and the sign (HOOD_DIR) are TUNE on the bench with
-     * HiveQueenHardwareTest + a protractor; keep the span = 10/300 unless a linkage is added.
+     * Two-point hood calibration: plate angle (deg) -> S6 servo position. S6 drives the hood
+     * COAXIALLY (4001-0025-4008 coupler on (-116, 382), no linkage), so 1 deg of hood = 1/SERVO_RANGE_DEG
+     * of servo travel. Total stow-to-max travel is 56 deg (0.187 of servo range). Calibrate
+     * HOOD_CAL_LOW_POS (at 62 deg) and HOOD_DIR on the bench with HiveQueenHardwareTest + protractor.
      */
-    public static final double HOOD_DIR          = 1.0;     // +1: position increases with elevation. TUNE
+    public static final double HOOD_DIR          = 1.0;     // +1: position increases with plate angle. TUNE
     public static final double HOOD_CAL_LOW_DEG  = HOOD_MIN_DEG;
-    public static final double HOOD_CAL_LOW_POS  = 0.50;    // TUNE (bench, protractor)
+    public static final double HOOD_CAL_LOW_POS  = 0.50;    // TUNE (bench, protractor at 62 deg)
     public static final double HOOD_CAL_HIGH_DEG = HOOD_MAX_DEG;
     public static final double HOOD_CAL_HIGH_POS = HOOD_CAL_LOW_POS
-            + HOOD_DIR * (HOOD_CAL_HIGH_DEG - HOOD_CAL_LOW_DEG) / RobotConstants.SERVO_RANGE_DEG;   // 0.533
-    /** S6 software stops = exactly the 62-72 deg calibration points (never drive into the hard stops). */
-    public static final double HOOD_MIN_POS = Math.min(HOOD_CAL_LOW_POS, HOOD_CAL_HIGH_POS);
-    public static final double HOOD_MAX_POS = Math.max(HOOD_CAL_LOW_POS, HOOD_CAL_HIGH_POS);
+            + HOOD_DIR * (HOOD_CAL_HIGH_DEG - HOOD_CAL_LOW_DEG) / RobotConstants.SERVO_RANGE_DEG;   // 0.560
+    /** R102 start/stow servo position (24 deg plate angle, 38 deg below HOOD_MIN_DEG). */
+    public static final double HOOD_STOW_POS     = HOOD_CAL_LOW_POS
+            + HOOD_DIR * (HOOD_STOW_DEG - HOOD_CAL_LOW_DEG) / RobotConstants.SERVO_RANGE_DEG;       // 0.373
+    /** S6 active-shooting software stops (62-80 deg). */
+    public static final double HOOD_MIN_POS      = Math.min(HOOD_CAL_LOW_POS, HOOD_CAL_HIGH_POS);
+    public static final double HOOD_MAX_POS      = Math.max(HOOD_CAL_LOW_POS, HOOD_CAL_HIGH_POS);
+    /** S6 full mechanical software stops (24 deg stow through 80 deg max shoot, 56 deg span, Gate 9 verified). */
+    public static final double HOOD_SERVO_MIN_POS = Math.min(HOOD_STOW_POS, HOOD_MIN_POS);
+    public static final double HOOD_SERVO_MAX_POS = Math.max(HOOD_STOW_POS, HOOD_MAX_POS);
     /**
-     * Reliable launch window D (shooter exit -> CELL lip). Re-checked with the hood clamped to 62 deg
-     * (see ShotTable: RK4 drag model fitted to the parent 0.75/1.00 m rows): 1.25 m needs 5.28 m/s =
-     * the 1050 RPM cap (no margin), so the window stays 0.75-1.25 m. NECTAR (+3 % RPM) is already at
-     * the cap from ~1.2 m.
+     * Reliable launch window D (shooter exit -> CELL lip) with 1620 RPM motors (v111426ze full
+     * end-to-end hood bounce + drag + Magnus simulation): both POLLEN and NECTAR pass 18/18 scatter
+     * corners (e=0.45..0.65, mu=0.15..0.28, D+-1 mm) across D = 0.75-1.50 m with 15-33% RPM headroom.
      */
     public static final double SHOT_RELIABLE_MIN_D_MM = 750.0;
-    public static final double SHOT_RELIABLE_MAX_D_MM = 1250.0;
+    public static final double SHOT_RELIABLE_MAX_D_MM = 1500.0;
     /** Driver OUT-OF-RANGE warning band = the reliable window. */
     public static final double SHOT_WARN_MIN_D_MM = SHOT_RELIABLE_MIN_D_MM;
     public static final double SHOT_WARN_MAX_D_MM = SHOT_RELIABLE_MAX_D_MM;
@@ -412,10 +419,10 @@ public final class RobotConstants {
      * Aim heading is computed at run time from the CELL position, not stored.
      */
     /*
-     * Ballistics (parent analysis, with drag): reliable exit-speed window at the 1050 RPM cap is
-     * launch distance D = 0.75-1.25 m (shooter exit -> CELL lower lip). Robot CENTRE therefore
-     * 1.3-1.8 m from the HIVE pivot line (sweet spot ~1.55 m); -1450 keeps the back 120 mm off the
-     * audience wall. At (-1450, 650) aimed at the CELL: D ~= 1.07 m. TUNE
+     * Ballistics (with drag + Magnus, 1620 RPM motors): reliable launch window is
+     * D = 0.75-1.50 m (shooter exit -> CELL lower lip). Robot CENTRE therefore 1.3-2.05 m from the
+     * HIVE pivot line (sweet spot ~1.55 m); -1450 keeps the back 120 mm off the audience wall.
+     * At (-1450, 650) aimed at the CELL: D ~= 1.07 m. TUNE
      */
     public static final double AUTO_SHOT_X_MM         = -1450.0;
     public static final double AUTO_SHOT_Y_MM         = 650.0;

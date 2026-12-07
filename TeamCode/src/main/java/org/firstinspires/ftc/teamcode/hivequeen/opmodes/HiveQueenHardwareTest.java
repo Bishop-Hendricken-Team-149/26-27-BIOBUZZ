@@ -26,7 +26,7 @@ import java.util.Locale;
  * SERVO END-STOPS are set HERE, on the bench, with the mechanism free: creep toward each end with
  * A held, stop just before the printed part touches its hard stop, and write the base position
  * into RobotConstants (LIP_GATE_OPEN, INDEXER_CLOSED, HOOD_CAL_LOW_POS + directions). The match
- * code then limits each servo to its CAD span (S1 122 deg, S3 60 deg, S6 10 deg of 300 deg).
+ * code then limits each servo to its CAD span (S1 122 deg, S3 60 deg, S6 56 deg [24-80 deg] of 300 deg).
  * This screen is NOT span-limited -- watch the mechanism.
  */
 @TeleOp(name = "HIVE-QUEEN Hardware Test", group = "HIVE-QUEEN Test")
@@ -88,7 +88,7 @@ public class HiveQueenHardwareTest extends OpMode {
             double[][] ends = {
                     {RobotConstants.LIP_GATE_OPEN, RobotConstants.LIP_GATE_BLOCKED},
                     {RobotConstants.INDEXER_CLOSED, RobotConstants.INDEXER_OPEN},
-                    {RobotConstants.HOOD_MIN_POS, RobotConstants.HOOD_MAX_POS}};
+                    {RobotConstants.HOOD_SERVO_MIN_POS, RobotConstants.HOOD_SERVO_MAX_POS}};
             sel = String.format(Locale.US, "SERVO %s target %.3f (hold A to move) | match limits %.3f..%.3f",
                     servoNames[s], pos, ends[s][0], ends[s][1]);
         }

@@ -47,7 +47,7 @@ BY_SKU = {
     "2100-0008 series": dict(url=GB + "8mm-rex-shaft-with-e-clip-stainless-steel-624mm-length/", price=17.99, pack=1, sku="2106-4008-6240 (624 mm stock)",
                              note="REX shaft is the 2106 series (2100 is round shaft). 624 mm is the longest stock; 432 mm is 2106-4008-4320, $13.49"),
     "3412-0008-0016 (HTD-5M 16T)": dict(url=GB + "3417-series-5mm-htd-pitch-set-screw-pinion-timing-belt-pulley-8mm-rex-bore-16-tooth/", price=9.99, pack=1,
-                                        sku="3417-4008-0016", note="SKU fixed (3412 is goBILDA's belt prefix; 3414 16T is discontinued)"),
+                                        sku="3417-4008-0016", note="SKU fixed (3412 is belt prefix; 3414 discontinued). NOTE: SOLD OUT at goBILDA & ServoCity on 2026-12-04 — verified drop-in PETG-CF backup ready to print at cad/3MF/v12/pulleys/htd5m_16t_9mm_rex8.3mf until restocked"),
     "3412-0008-0020 (HTD-5M 20T)": dict(url="https://www.amazon.com/dp/B0FNQTJZMX", price=9.99, pack=1, sku="Amazon B0FNQTJZMX (20-5M-15, 8 mm bore)",
                                         note="goBILDA sells NO 20T HTD-5M pulley (REX pinions are 16T/24T only). This aluminium 20T has an 8 mm round bore with 2x M5 set screws "
                                              "(seat them on REX flats). It is cut for 15 mm belts, so it is WIDER than the modelled 9 mm-belt pulley: check clearance, "

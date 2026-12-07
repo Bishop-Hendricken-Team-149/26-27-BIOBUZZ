@@ -106,6 +106,9 @@ PV = L["INTAKE_PIVOT"]
 d_int = L["ang"](PV, L["INTAKE_SHAFT_HIGH"]) - L["ang"](PV, L["INTAKE_SHAFT_LOW"])
 INTAKE_MOVERS = ("floating_intake_swing_arm", "intake_floating_front_rex_shaft", "floating_spoked_compliant_wheel", "intake_arm_front_bearing",
                  "intake_stage2_floating_pulley", "intake_stage2_htd5m")
+# v111426zd: expanded pose also pitches the stowed hood (24 deg) up to its steepest match angle (80 deg = +56 deg)
+d_hood_max = L["HOOD_SHOOT_MAX_ELEV_DEG"] - L["HOOD_STOW_ELEV_DEG"]
+HOOD_MOVERS = ("variable_pitch_exit_hood_full", "hood_hinge_stub_shaft_left", "hood_hinge_stub_shaft_right")
 expanded = []
 for p, n, b, bb in bodies:
     if n.startswith("staged_"):
@@ -113,6 +116,8 @@ for p, n, b, bb in bodies:
     rot = None
     if n.startswith(INTAKE_MOVERS) or "star_roller_sleeve" in p:
         rot = (PV, d_int)
+    elif n in HOOD_MOVERS or "gobilda_servo_rex_coupler_s6" in p:
+        rot = (L["HOOD_HINGE"], d_hood_max)
     if rot is None:
         expanded.append(bb)
         continue
@@ -148,7 +153,7 @@ MOVING = ("staged_", "floating_", "intake_floating_", "intake_arm_front_bearing"
 MOVING_COTS = ("gobilda_gecko", "star_roller", "gobilda_rhino", "gobilda_steel_flywheel", "gobilda_counter_wheel",
                "gobilda_flywheel_plate", "gobilda_1313_flywheel_hub")   # v12.6: real flywheel plates on 1313 hubs
 HH = L["HOOD_HINGE"]
-hinge_zone = tb.createCylinderOrCone(P(HH[0], -70, HH[1]), 1.2, P(HH[0], 70, HH[1]), 1.2)
+hinge_zone = tb.createCylinderOrCone(P(HH[0], -70, HH[1]), 0.75, P(HH[0], 70, HH[1]), 0.75)   # exact R=7.5 hinge boss cylinder
 gate5 = {}
 for sname, c in stations.items():
     sph = tb.createSphere(P(c[0], 0.0, c[1]), R / 10.0)
@@ -162,7 +167,11 @@ for sname, c in stations.items():
         if not bb_hit(sbb, bb):
             continue
         if n == "variable_pitch_exit_hood_full":
+            # v111426zd: hood is built in stowed pose (24 deg); rotate to nominal shooting pose (72 deg) before checking hinge zone
             hz = tb.copy(b)
+            _mh = core.Matrix3D.create()
+            _mh.setToRotation(math.radians(72.0 - L["HOOD_STOW_ELEV_DEG"]), core.Vector3D.create(0, -1, 0), P(HH[0], 0.0, HH[1]))
+            tb.transform(hz, _mh)
             tb.booleanOperation(hz, tb.copy(hinge_zone), INTER)
             v = ivol(sph, hz) if hz.volume > 0 else 0.0
         else:
@@ -249,7 +258,8 @@ missing_bearings = [n for v in ARM_BEARINGS.values() for n in v if up_comp.bRepB
 gate7 = not keyholes and not missing_bearings
 
 # ---------------------------------------------------------------- Gate 8: topspin
-gate8 = L["V_REAR"] > L["V_FRONT"] and 6.8 <= L["V_EXIT"] <= 8.5
+# v111426ze: 1620 RPM (5203-2402-0003) -> v_front 8.14, v_rear 12.22, v_exit 10.18 m/s (free speed)
+gate8 = L["V_REAR"] > L["V_FRONT"] and 6.8 <= L["V_EXIT"] <= 11.5
 
 # ---------------------------------------------------------------- Gate 9: mechanism sweeps (v12.1)
 # Every moving mechanism is rotated through its full travel in steps; the moving set may not hit
@@ -277,6 +287,9 @@ MECHS = [
      lambda p, n: n in ("indexer_stopper_gate_3prong_fingers", "indexer_gate_rex_shaft") or "gobilda_servo_rex_coupler_s3" in p or ("servo_s3_magazine_stopper" in p and "H25T Spline" in p), ()),   # v12.6: gate, REX shaft and coupler turn together
     ("g407_blocker_stowed_to_deployed", L["BLOCKER_PIVOT"], L["BLOCKER_A_DEPLOYED"] - L["BLOCKER_A_STOWED"],
      lambda p, n: n in ("g407_front_lip_blocker_gate", "g407_blocker_pivot_stub_left_servo") or "gobilda_servo_rex_coupler_s1" in p or ("servo_s1_g407_lip_gate" in p and "H25T Spline" in p), ()),
+    # v111426zd: full hood sweep from stowed (24 deg) through shooting range up to 80 deg (+56 deg)
+    ("hood_stow_to_shoot_max_56", L["HOOD_HINGE"], L["HOOD_SHOOT_MAX_ELEV_DEG"] - L["HOOD_STOW_ELEV_DEG"],
+     lambda p, n: n in ("variable_pitch_exit_hood_full", "hood_hinge_stub_shaft_left", "hood_hinge_stub_shaft_right") or "gobilda_servo_rex_coupler_s6" in p or ("servo_s6_pitch_adjust" in p and "H25T Spline" in p), ()),
 ]
 gate9 = {}
 for mname, piv, total, pred, excl in MECHS:
@@ -451,6 +464,95 @@ for (na, nb), need in JOINT_SPECS.items():
     gate11_joints[f"{na} -> {nb}"] = {"holes_in_a": len(holes), "screwed_into_b": ok_n, "need": need}
 gate11_pass = all(v["fastened"] >= v["need"] for v in gate11.values()) and all(v["screwed_into_b"] >= v["need"] for v in gate11_joints.values())
 
+# ---------------------------------------------------------------- Gate 12: hood ball contact & counter-wheel clearance (v111426zd)
+_fw_b = next((b for p, n, b, _ in bodies if "gobilda_rhino_wheel_96mm" in p.lower()), None)
+_cw_b = next((b for p, n, b, _ in bodies if "gobilda_counter_wheel_72mm" in p.lower()), None)
+_hood_b = up_comp.bRepBodies.itemByName("variable_pitch_exit_hood_full")
+_nip_gap = round(_mm.measureMinimumDistance(_fw_b, _cw_b).value * 10.0, 2) if (_fw_b and _cw_b) else -1.0
+
+# Moving hood vs moving counter-wheel across full travel
+_hw_min_clr = 1e9
+_hw_hits = []
+if _hood_b and _cw_b:
+    _m6 = L["M6_SHAFT"]
+    for _pe in (L["HOOD_STOW_ELEV_DEG"], 62.0, 72.0, L["HOOD_SHOOT_MAX_ELEV_DEG"]):
+        _hc = tb.copy(_hood_b)
+        _mh = core.Matrix3D.create()
+        _mh.setToRotation(math.radians(_pe - L["HOOD_STOW_ELEV_DEG"]), core.Vector3D.create(0, -1, 0), P(HH[0], 0.0, HH[1]))
+        tb.transform(_hc, _mh)
+        for _ca in (L["COUNTER_A_REST"], 110.0, 120.0, L["COUNTER_A_MAX"]):
+            _cc = tb.copy(_cw_b)
+            _mc = core.Matrix3D.create()
+            _mc.setToRotation(math.radians(_ca - L["COUNTER_A_REST"]), core.Vector3D.create(0, -1, 0), P(_m6[0], 0.0, _m6[1]))
+            tb.transform(_cc, _mc)
+            _d = _mm.measureMinimumDistance(_hc, _cc).value * 10.0
+            _hw_min_clr = min(_hw_min_clr, _d)
+            if _d < 3.0:
+                _hw_hits.append([round(_pe, 1), round(_ca, 1), round(_d, 2)])
+
+# Ball-to-hood face contact across geometric (62..72) and realistic-bounce (72..79/80) plate angles
+_T_H = 5.5
+_dn_h, _s0_h, _s1_h = L["HOOD_OFFSET_N"], L["HOOD_S0"], L["HOOD_S1"]
+_fs_x = L["FRONT_WHEEL"][0] - L["FRONT_WHEEL_D"] / 2.0
+
+
+def _face_touch(x0, z0, R_b, tilt_deg, pe_deg):
+    """Exact first-touch station s along the flat hood face for a ball rising from (x0,z0) at tilt_deg."""
+    th = math.radians(90.0 - pe_deg)
+    ux, uz = math.sin(th), math.cos(th)
+    nx, nz = uz, -ux
+    vx, vz = math.sin(math.radians(tilt_deg)), math.cos(math.radians(tilt_deg))
+    # Ball center touches inner face when ((x0+t*vx - Hx)*nx + (z0+t*vz - Hz)*nz) == dn + T/2 + R_b
+    n0 = (x0 - HH[0]) * nx + (z0 - HH[1]) * nz
+    vn = vx * nx + vz * nz
+    t_hit = ((_dn_h + _T_H / 2.0 + R_b) - n0) / vn
+    xh, zh = x0 + t_hit * vx, z0 + t_hit * vz
+    s_hit = (xh - HH[0]) * ux + (zh - HH[1]) * uz
+    return s_hit, (xh, zh)
+
+
+_min_p_tip, _min_n_root = 1e9, 1e9
+_contact_bad = []
+for _pe in (62.0, 67.0, 72.0, 76.0, 79.0):
+    for _pd in (70.12, 71.12, 72.12):
+        _sh, _ = _face_touch(_fs_x - _pd / 2.0 + 0.5, 324.2, _pd / 2.0, +0.18, _pe)
+        _tip_m, _root_m = _s1_h - _sh, _sh - _s0_h
+        _min_p_tip = min(_min_p_tip, _tip_m)
+        if _tip_m < 12.0 or _root_m < 5.0:
+            _contact_bad.append(["POLLEN", _pd, _pe, round(_root_m, 1), round(_tip_m, 1)])
+for _pe in (62.0, 67.0, 72.0, 76.0, 80.0):
+    for _nd in (90.95, 91.95, 92.95):
+        _sh, _ = _face_touch(_fs_x - _nd / 2.0, 320.2, _nd / 2.0, -2.34, _pe)
+        _tip_m, _root_m = _s1_h - _sh, _sh - _s0_h
+        _min_n_root = min(_min_n_root, _root_m)
+        if _root_m < 5.0 or _tip_m < 12.0:
+            _contact_bad.append(["NECTAR", _nd, _pe, round(_root_m, 1), round(_tip_m, 1)])
+
+# Live B-Rep sanity check: sphere at first-touch + 3 mm intersects rotated hood body for both balls at 76 deg
+_brep_touch_ok = True
+if _hood_b:
+    _h76 = tb.copy(_hood_b)
+    _m76 = core.Matrix3D.create()
+    _m76.setToRotation(math.radians(76.0 - L["HOOD_STOW_ELEV_DEG"]), core.Vector3D.create(0, -1, 0), P(HH[0], 0.0, HH[1]))
+    tb.transform(_h76, _m76)
+    for _nm, _d_b, _x0, _z0, _tl in (("POLLEN", 71.12, _fs_x - 35.56 + 0.5, 324.2, +0.18),
+                                     ("NECTAR", 91.95, _fs_x - 45.975, 320.2, -2.34)):
+        _, (_xh, _zh) = _face_touch(_x0, _z0, _d_b / 2.0, _tl, 76.0)
+        _sp = tb.createSphere(P(_xh, 0.0, _zh + 10.0), _d_b / 20.0)
+        if ivol(_sp, _h76) <= 1.0:
+            _brep_touch_ok = False
+
+gate12 = {
+    "rest_nip_gap_mm": _nip_gap,
+    "hood_vs_counter_wheel_min_clr_mm": round(_hw_min_clr, 2),
+    "hood_vs_counter_wheel_bad": _hw_hits,
+    "min_pollen_tip_margin_mm": round(_min_p_tip, 1),
+    "min_nectar_root_margin_mm": round(_min_n_root, 1),
+    "contact_bad": _contact_bad,
+    "live_brep_touch_76deg": _brep_touch_ok,
+}
+gate12_pass = (66.5 <= _nip_gap <= 68.0) and (not _hw_hits) and (not _contact_bad) and _brep_touch_ok
+
 # ---------------------------------------------------------------- extras
 belts = L["belt_ledger"]()
 belt_ok = all(abs(v["err_mm"]) < 0.25 for v in belts.values())
@@ -471,11 +573,12 @@ report = {
     "gate9_mechanism_sweeps": gate9, "gate9_pass": gate9_pass,
     "gate10_unsupported_custom_bodies": unsupported, "gate10_pass": gate10_pass,
     "gate11_device_screw_paths": gate11, "gate11_custom_joints": gate11_joints, "gate11_pass": gate11_pass,
+    "gate12_hood_ball_contact": gate12, "gate12_pass": gate12_pass,
     "last_ball_handoff": {"g2_top_contact_z": round(L["G2_TOP_CONTACT_Z"], 1), "counter_grab_z": round(L["COUNTER_GRAB_Z"], 1),
                           "unpowered_gap_mm": round(L["UNPOWERED_GAP_MM"], 1), "coast_mm_at_M8_rpm": round(L["LAST_BALL_COAST_MM"], 1), "m8_rpm": L["M8_RPM"]},
     "belts": belts, "belts_pass": belt_ok, "motors": motors, "servos_visible": servos, "rigid_groups": rigid,
     "secs": round(time.time() - t0, 1),
 }
-report["all_quantitative_pass"] = all(report[k] for k in ("gate1_pass", "gate2_pass", "gate3_pass", "gate4_pass", "gate5_pass", "gate6_pass", "gate7_pass", "gate8_pass", "gate9_pass", "gate10_pass", "gate11_pass", "belts_pass")) and L["LAST_BALL_COAST_MM"] > 2.0 * L["UNPOWERED_GAP_MM"]
+report["all_quantitative_pass"] = all(report[k] for k in ("gate1_pass", "gate2_pass", "gate3_pass", "gate4_pass", "gate5_pass", "gate6_pass", "gate7_pass", "gate8_pass", "gate9_pass", "gate10_pass", "gate11_pass", "gate12_pass", "belts_pass")) and L["LAST_BALL_COAST_MM"] > 2.0 * L["UNPOWERED_GAP_MM"]
 open("C:/Users/danu0/Downloads/26-27-BIOBUZZ/cad/out/v12_gate_report.json", "w").write(json.dumps(report, indent=1))
 result = {k: v for k, v in report.items() if k.endswith("_pass") or k in ("secs", "n_bodies", "all_quantitative_pass")}

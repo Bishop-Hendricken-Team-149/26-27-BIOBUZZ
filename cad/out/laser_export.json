@@ -15,10 +15,10 @@
   ],
   "dxf": true,
   "step": true,
-  "holes": 29,
+  "holes": 32,
   "by_kind": {
    "3.3 mm - hand-tap M4 x 0.7 after cutting": 9,
-   "3.4 mm clearance (M3)": 13,
+   "3.4 mm clearance (M3)": 16,
    "4.5 mm clearance (M4)": 7
   }
  },
@@ -38,11 +38,11 @@
   ],
   "dxf": true,
   "step": true,
-  "holes": 8,
+  "holes": 9,
   "by_kind": {
    "14.1 mm bearing bore (flanged bearing, slip fit)": 3,
    "3.4 mm clearance (M3)": 3,
-   "4.5 mm clearance (M4)": 2
+   "4.5 mm clearance (M4)": 3
   }
  },
  "turret_side_plate_right_clean": {
@@ -61,11 +61,11 @@
   ],
   "dxf": true,
   "step": true,
-  "holes": 11,
+  "holes": 12,
   "by_kind": {
    "14.1 mm bearing bore (flanged bearing, slip fit)": 3,
    "3.4 mm clearance (M3)": 6,
-   "4.5 mm clearance (M4)": 2
+   "4.5 mm clearance (M4)": 3
   }
  },
  "turret_outboard_double_shear_plate_left": {

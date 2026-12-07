@@ -13,12 +13,12 @@
   "max": [
    228.0,
    229.0,
-   439.32
+   441.48
   ],
   "size": [
    444.0,
    447.63,
-   445.64
+   447.8
   ],
   "limit": [
    448.0,
@@ -34,14 +34,14 @@
    -6.32
   ],
   "max": [
-   248.78,
+   254.62,
    229.0,
-   439.32
+   524.58
   ],
   "size": [
-   464.78,
+   470.62,
    447.63,
-   445.64
+   530.9
   ],
   "limit": [
    609.6,
@@ -145,9 +145,9 @@
  "gate7_missing_arm_bearings": [],
  "gate7_pass": true,
  "gate8_topspin": {
-  "v_front": 5.781,
-  "v_rear": 8.671,
-  "v_exit": 7.226
+  "v_front": 8.143,
+  "v_rear": 12.215,
+  "v_exit": 10.179
  },
  "gate8_pass": true,
  "gate9_mechanism_sweeps": {
@@ -156,7 +156,7 @@
     156.0,
     144.0
    ],
-   "travel_deg": 27.54,
+   "travel_deg": 37.43,
    "n_moving": 14,
    "hits": {}
   },
@@ -183,7 +183,7 @@
     -107.71,
     264.9
    ],
-   "travel_deg": 23.54,
+   "travel_deg": 27.39,
    "n_moving": 15,
    "hits": {}
   },
@@ -203,6 +203,15 @@
    ],
    "travel_deg": -121.76,
    "n_moving": 4,
+   "hits": {}
+  },
+  "hood_stow_to_shoot_max_56": {
+   "pivot": [
+    -116.0,
+    382.0
+   ],
+   "travel_deg": 56.0,
+   "n_moving": 5,
    "hits": {}
   }
  },
@@ -282,10 +291,20 @@
   }
  },
  "gate11_pass": true,
+ "gate12_hood_ball_contact": {
+  "rest_nip_gap_mm": 67.5,
+  "hood_vs_counter_wheel_min_clr_mm": 5.64,
+  "hood_vs_counter_wheel_bad": [],
+  "min_pollen_tip_margin_mm": 14.2,
+  "min_nectar_root_margin_mm": 9.1,
+  "contact_bad": [],
+  "live_brep_touch_76deg": true
+ },
+ "gate12_pass": true,
  "last_ball_handoff": {
   "g2_top_contact_z": 222.9,
-  "counter_grab_z": 271.9,
-  "unpowered_gap_mm": 49.0,
+  "counter_grab_z": 269.3,
+  "unpowered_gap_mm": 46.5,
   "coast_mm_at_M8_rpm": 239.5,
   "m8_rpm": 1150.0
  },
@@ -371,6 +390,6 @@
   "servo_s6_pitch_adjust:1"
  ],
  "rigid_groups": [],
- "secs": 107.7,
+ "secs": 96.1,
  "all_quantitative_pass": true
 }

@@ -38,6 +38,6 @@ public final class ServoLimits {
     }
 
     public static double hood(double pos) {
-        return clampBetween(pos, RobotConstants.HOOD_MIN_POS, RobotConstants.HOOD_MAX_POS);
+        return clampBetween(pos, RobotConstants.HOOD_SERVO_MIN_POS, RobotConstants.HOOD_SERVO_MAX_POS);
     }
 }

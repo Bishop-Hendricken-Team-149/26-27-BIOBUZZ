@@ -260,36 +260,38 @@ public final class HiveQueenLogicSelfTest {
         }
         check(mono, "rpm non-decreasing and hood (elevation) non-increasing with distance");
         check(capOk, "never above FLYWHEEL_MAX_SETPOINT_RPM, hood within stops");
-        check(RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM <= 1100, "RPM cap not raised above 1100");
+        check(RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM <= 1450, "RPM cap leaves >=10% headroom on 1620 RPM motors");
         check(nectarMore, "NECTAR setpoint >= POLLEN setpoint");
         check(equalWheels, "M5/M6 equal motor RPM (2:1 overdrive gives the topspin)");
-        near(ShotTable.surfaceSpeedMps(1150, RobotConstants.FRONT_WHEEL_DIAMETER_MM, RobotConstants.FRONT_WHEEL_RATIO),
-                5.78, 0.01, "front 96 mm @1:1, 1150 rpm = 5.78 m/s");
-        near(ShotTable.surfaceSpeedMps(1150, RobotConstants.REAR_WHEEL_DIAMETER_MM, RobotConstants.REAR_WHEEL_RATIO),
-                8.67, 0.01, "counter-wheel 72 mm @2:1, 1150 rpm = 8.67 m/s");
+        near(ShotTable.surfaceSpeedMps(1620, RobotConstants.FRONT_WHEEL_DIAMETER_MM, RobotConstants.FRONT_WHEEL_RATIO),
+                8.14, 0.01, "front 96 mm @1:1, 1620 rpm = 8.14 m/s");
+        near(ShotTable.surfaceSpeedMps(1620, RobotConstants.REAR_WHEEL_DIAMETER_MM, RobotConstants.REAR_WHEEL_RATIO),
+                12.22, 0.01, "counter-wheel 72 mm @2:1, 1620 rpm = 12.22 m/s");
         double rpm = ShotTable.rpmForExitSpeed(5.05);
         double vExit = ShotTable.TRANSFER_EFFICIENCY * 0.5 * (
                 ShotTable.surfaceSpeedMps(rpm, 96, 1) + ShotTable.surfaceSpeedMps(rpm, 72, 2));
         near(vExit, 5.05, 1e-9, "rpmForExitSpeed inverts the wheel-speed model");
-        check(ShotTable.outOfRange(749) && !ShotTable.outOfRange(750) && !ShotTable.outOfRange(1250)
-                && ShotTable.outOfRange(1251) && ShotTable.outOfRange(Double.NaN), "OUT-OF-RANGE band = reliable window 0.75-1.25 m");
-        // Hood clamp: every table elevation inside the 62-72 deg mechanical range.
-        boolean elevOk = true;
+        check(ShotTable.outOfRange(749) && !ShotTable.outOfRange(750) && !ShotTable.outOfRange(1500)
+                && ShotTable.outOfRange(1501) && ShotTable.outOfRange(Double.NaN), "OUT-OF-RANGE band = reliable window 0.75-1.50 m");
+        // Hood clamp: every table elevation inside the 62-80 deg active shooting range, and NECTAR steeper than POLLEN.
+        boolean elevOk = true, nectarSteeper = true;
         for (double d = 0; d <= 2500; d += 10) {
-            double e = ShotTable.lookup(BallType.POLLEN, d).elevationDeg;
-            if (!(e >= RobotConstants.HOOD_MIN_DEG - 1e-9 && e <= RobotConstants.HOOD_MAX_DEG + 1e-9)) elevOk = false;
+            double ep = ShotTable.lookup(BallType.POLLEN, d).elevationDeg;
+            double en = ShotTable.lookup(BallType.RED_NECTAR, d).elevationDeg;
+            if (!(ep >= RobotConstants.HOOD_MIN_DEG - 1e-9 && ep <= RobotConstants.HOOD_MAX_DEG + 1e-9)) elevOk = false;
+            if (!(en >= RobotConstants.HOOD_MIN_DEG - 1e-9 && en <= RobotConstants.HOOD_MAX_DEG + 1e-9)) elevOk = false;
+            if (en < ep - 1e-9) nectarSteeper = false;
         }
-        check(elevOk, "shot-table elevation always within the hood range 62-72 deg");
-        near(ShotTable.lookup(BallType.POLLEN, 1500).elevationDeg, 62.0, 1e-9, "long shots clamped to the 62 deg hood minimum");
+        check(elevOk, "shot-table elevation always within the hood range 62-80 deg");
+        check(nectarSteeper, "NECTAR hood plate angle >= POLLEN plate angle (compensates -2.34 deg nip tilt)");
         check(ShotTable.hoodPositionForDeg(50) == ShotTable.hoodPositionForDeg(62)
-                && ShotTable.hoodPositionForDeg(85) == ShotTable.hoodPositionForDeg(72), "hood position clamps elevation to 62-72");
+                && ShotTable.hoodPositionForDeg(85) == ShotTable.hoodPositionForDeg(80), "hood position clamps elevation to 62-80");
         near(ShotTable.hoodPositionForDeg(62), RobotConstants.HOOD_CAL_LOW_POS, 1e-12, "62 deg -> low calibration point");
-        near(ShotTable.clampElevationDeg(57), 62, 1e-12, "57 deg (old table) -> 62");
-        // window edge: 1.25 m at 62 deg needs ~the 1050 RPM cap (drag-model row)
-        near(ShotTable.lookup(BallType.POLLEN, 1250).frontRpm, RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM, 1.0,
-                "1.25 m (window edge) runs at the RPM cap");
-        check(ShotTable.lookup(BallType.POLLEN, 1200).frontRpm < RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM,
-                "inside the window POLLEN is below the cap");
+        near(ShotTable.clampElevationDeg(57), 62, 1e-12, "57 deg -> 62");
+        // Reliable window 0.75-1.50 m runs below the 1450 RPM cap with headroom for both balls
+        check(ShotTable.lookup(BallType.POLLEN, 1500).frontRpm < RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM
+                && ShotTable.lookup(BallType.RED_NECTAR, 1500).frontRpm < RobotConstants.FLYWHEEL_MAX_SETPOINT_RPM,
+                "reliable window 0.75-1.50 m stays below 1450 RPM cap for both POLLEN and NECTAR");
         near(ShotTable.slantToHorizontalMm(1000, 600), 800, 1e-9, "slant 1000 / dz 600 -> 800 horizontal");
         check(ShotTable.slantToHorizontalMm(500, 600) == 0.0, "slant shorter than dz -> 0");
         // Auto launch pose is inside the reliable window D = 0.75-1.25 m and 1.3-1.8 m from the pivot line.
@@ -722,10 +724,12 @@ public final class HiveQueenLogicSelfTest {
         check(ServoLimits.spanDeg(RobotConstants.INDEXER_CLOSED, RobotConstants.INDEXER_OPEN)
                 <= RobotConstants.INDEXER_TRAVEL_DEG + tol, "S3 indexer span <= 60 deg finger travel");
         check(ServoLimits.spanDeg(RobotConstants.HOOD_MIN_POS, RobotConstants.HOOD_MAX_POS)
-                <= RobotConstants.HOOD_MAX_DEG - RobotConstants.HOOD_MIN_DEG + tol, "S6 hood span <= 10 deg (62-72, coaxial)");
+                <= RobotConstants.HOOD_MAX_DEG - RobotConstants.HOOD_MIN_DEG + tol, "S6 hood active span <= 18 deg (62-80, coaxial)");
+        check(ServoLimits.spanDeg(RobotConstants.HOOD_SERVO_MIN_POS, RobotConstants.HOOD_SERVO_MAX_POS)
+                <= RobotConstants.HOOD_MAX_DEG - RobotConstants.HOOD_STOW_DEG + tol, "S6 hood full stow->max span <= 56 deg (24-80)");
         near(ServoLimits.spanDeg(RobotConstants.INDEXER_CLOSED, RobotConstants.INDEXER_OPEN), 60.0, 1e-6, "S3 opens the full 60 deg");
         double[] all = {RobotConstants.LIP_GATE_OPEN, RobotConstants.LIP_GATE_BLOCKED, RobotConstants.INDEXER_CLOSED,
-                RobotConstants.INDEXER_OPEN, RobotConstants.HOOD_MIN_POS, RobotConstants.HOOD_MAX_POS};
+                RobotConstants.INDEXER_OPEN, RobotConstants.HOOD_STOW_POS, RobotConstants.HOOD_MIN_POS, RobotConstants.HOOD_MAX_POS};
         boolean inRange = true;
         for (double v : all) if (v < 0 || v > 1) inRange = false;
         check(inRange, "all end positions inside 0..1");
@@ -733,8 +737,9 @@ public final class HiveQueenLogicSelfTest {
                 && ServoLimits.lipGate(0.0) == Math.min(RobotConstants.LIP_GATE_OPEN, RobotConstants.LIP_GATE_BLOCKED),
                 "lip gate command clamped to its span");
         check(ServoLimits.indexer(0.95) <= Math.max(RobotConstants.INDEXER_CLOSED, RobotConstants.INDEXER_OPEN) + 1e-12
-                && ServoLimits.hood(0.0) == RobotConstants.HOOD_MIN_POS && ServoLimits.hood(1.0) == RobotConstants.HOOD_MAX_POS
-                && ServoLimits.hood(Double.NaN) == RobotConstants.HOOD_MIN_POS, "indexer / hood commands clamped");
+                && ServoLimits.hood(0.0) == RobotConstants.HOOD_SERVO_MIN_POS && ServoLimits.hood(1.0) == RobotConstants.HOOD_SERVO_MAX_POS
+                && ServoLimits.hood(Double.NaN) == RobotConstants.HOOD_SERVO_MIN_POS
+                && ServoLimits.hood(RobotConstants.HOOD_STOW_POS) == RobotConstants.HOOD_STOW_POS, "indexer / hood commands clamped (incl. 24 deg stow)");
         near(ServoLimits.positionAt(0.2, 30, -1), 0.1, 1e-12, "positionAt: 30 deg = 0.1 of travel");
     }
 

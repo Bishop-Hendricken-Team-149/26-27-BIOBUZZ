@@ -157,7 +157,7 @@ public class HiveQueenRobot {
             hw.stopAllMotors();
         } else if (!startPositionsApplied) {
             intake.applyStartPositions();
-            shooter.applyStartPositions();
+            shooter.applyActiveStartPositions();
             startPositionsApplied = true;
         }
         return motionAllowed;

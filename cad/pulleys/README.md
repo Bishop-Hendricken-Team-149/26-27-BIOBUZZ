@@ -15,6 +15,7 @@ Each 3MF holds one object. It lies on a flange face (Z = pulley axis), with the 
 | HTD-3M 33T | `.../htd3m_33t_6mm_rex8.3mf` / `.stl` | 4 | HTD 3M, 6 mm wide | magazine_b1_m8_pulley_33t, magazine_b1_gecko1_pulley_33t, magazine_b3_j2_pulley_33t, magazine_b3_gecko2_pulley_33t |
 | HTD-5M 20T | `.../htd5m_20t_9mm_rex8.3mf` / `.stl` | 6 | HTD 5M, 9 mm wide | intake_stage1_m7_pulley_20t, intake_stage1_pivot_pulley_20t, intake_stage2_pivot_pulley_20t, intake_stage2_floating_pulley_20t, shooter_left_m5_pulley_20t, shooter_left_front_wheel_pulley_20t |
 | HTD-5M 32T | `.../htd5m_32t_9mm_rex8.3mf` / `.stl` | 1 | HTD 5M, 9 mm wide | shooter_right_m6_pulley_32t |
+| HTD-5M 16T (backup for OOS COTS `3417-4008-0016`) | `.../htd5m_16t_9mm_rex8.3mf` / `.stl` | 1 | HTD 5M, 9 mm wide | shooter_right_counter_pulley_16t |
 
 ## Geometry (nominal, as built)
 
@@ -36,7 +37,7 @@ Each 3MF holds one object. It lies on a flange face (Z = pulley axis), with the 
 - **Screw hole diameter:** with a captive nut, the radial hole is 3.2 mm clearance (`SET_SCREW_CLEAR_D`), not a 2.5 mm pilot.
   - Reason: a 2.5 mm pilot in series with a nut would cut plastic threads out of phase with the nut, and the screw would bind.
   - For a nut-less, thread-forming variant, set `USE_CAPTIVE_NUT = False`. The hole then becomes a 2.5 mm pilot (`SET_SCREW_PILOT_D`).
-- **Screw:** M3 × 8 cup-point grub screw, driven with a 1.5 mm hex key through the radial hole. When tight it sits below the tooth root.
+- **Screw:** M3 × 6 cup-point grub screw (`AMZ-B09NM4FPPT`), driven with a 1.5 mm hex key through the radial hole. Engages 100% of the captive nut (`r = 5.4..7.8 mm`) and sits below every tooth root (`r = 3.5 + 6.0 = 9.50 mm < 9.69 mm` even on the 16T backup pulley; M3 × 8 also fits the 4 larger pulleys `< 12.91 mm`).
 
 ## Print settings
 

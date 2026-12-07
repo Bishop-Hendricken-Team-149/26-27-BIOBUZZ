@@ -38,7 +38,7 @@ Every situation the robot meets in a BIOBUZZ match, what the robot does about it
 ## C. Shooting and tipping
 | # | Scenario | What the robot does | Verified | Still to test |
 |---|---|---|---|---|
-| C1 | Distance window | **Reliable 0.75–1.25 m from the CELL lip**; telemetry warns OUT-OF-RANGE outside 0.6–1.3 m. The hood's CAD range (62–72°) caps long shots | SIM, TEST | Shot table at 0.75 / 1.0 / 1.25 m |
+| C1 | Distance window (`v111426ze`) | **Reliable 0.75–1.50 m from the CELL lip** with 1620 RPM M5/M6 & steep hood (`79.0°` POLLEN, `80.0°` NECTAR; `11–33%` RPM headroom); telemetry warns OUT-OF-RANGE outside `0.75–1.50 m` | SIM, TEST | Shot table at 0.75 / 1.0 / 1.25 / 1.50 m |
 | C2 | POLLEN vs NECTAR | Throat classifier picks the setpoint before the gate opens | CODE | Tune each ball type |
 | C3 | Burst | Gate latches open while fire is held; full feed sends balls about 35 ms apart | CODE | If late shots drop, lower feed power (≥ 0.6) |
 | C4 | Flywheel spin-up while driving | **Power ramp below half speed** (0 → 1 in ~0.4 s) to avoid brownouts | TEST (slew) | Watch battery voltage on telemetry |

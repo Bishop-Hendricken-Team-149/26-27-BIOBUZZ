@@ -139,6 +139,8 @@ PULLEYS = [
                 "shooter_left_m5_pulley_20t", "shooter_left_front_wheel_pulley_20t")),
     PulleySpec("htd5m_32t_9mm_rex8", "5M", 32, 9.0, 12.0, 1.0, 2.2, 1,
                ("shooter_right_m6_pulley_32t",)),
+    PulleySpec("htd5m_16t_9mm_rex8", "5M", 16, 9.0, 12.0, 1.0, 2.2, 1,
+               ("shooter_right_counter_pulley_16t",)),
 ]
 
 

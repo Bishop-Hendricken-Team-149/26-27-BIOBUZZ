@@ -103,6 +103,13 @@ for b in up.bRepBodies:
             paths += 1
             into.add(hit.split("/")[0][-40:] if not hit.startswith("UP/") else hit[3:])
     bores_ = sorted({round(f.geometry.radius * 10, 2) for f in b.faces if f.geometry.surfaceType == 1 and 3.9 < f.geometry.radius * 10 < 8.0})
+    # v111426ze: split-clamp motor collars (36.4 mm bore + >=2 pinch-clamp M4 bolt holes across the split)
+    if paths == 0:
+        has_clamp_bore = any(f.geometry.surfaceType == 1 and 18.0 <= f.geometry.radius * 10 <= 18.6 for f in b.faces)
+        pinch_holes = [h for h in holes.values() if 2.0 <= h[3] <= 2.5 and abs(h[1][0]) > 0.95]
+        if has_clamp_bore and len(pinch_holes) >= 2:
+            paths = len(pinch_holes)
+            into.add("5203_gearbox_36mm_split_clamp")
     out[n] = {"holes": len(holes), "paths": paths, "into": sorted(into)[:4], "category": cat, "bores": bores_}
     if paths == 0 and not (cat == "moving" and bores_):
         unfastened.append(n)

@@ -7,8 +7,8 @@ import org.firstinspires.ftc.teamcode.hivequeen.game.FlywheelWatchdog;
 import org.firstinspires.ftc.teamcode.hivequeen.util.MathUtil;
 
 /**
- * Voltage-compensated velocity controller for ONE flywheel motor (goBILDA 5203-2402-0005,
- * 1150 RPM, 145.1 ticks/rev at the output shaft).
+ * Voltage-compensated velocity controller for ONE flywheel motor (goBILDA 5203-2402-0003,
+ * 1620 RPM, 103.8 ticks/rev at the output shaft).
  *
  *   power = (kS*sign(target) + kV*targetRpm) * (12.0 / Vbattery)  +  kP*(targetRpm - measuredRpm)
  *
@@ -59,7 +59,7 @@ public class FlywheelController {
         boolean encFault = watchdog.isFault();
         // Encoder FAULT: feedforward only (measured RPM is meaningless).
         double want = computePower(targetRpm, encFault ? targetRpm : measuredRpm, batteryVoltage, kS, kV, encFault ? 0.0 : kP);
-        // Spin-up current limit: two 1150 RPM motors starting at full power while the robot drives
+        // Spin-up current limit: two 1620 RPM motors starting at full power while the robot drives
         // can sag the battery into a hub brownout. Below half speed, ramp the power instead.
         long dt = lastUpdateMs < 0 ? 0 : nowMs - lastUpdateMs;
         lastUpdateMs = nowMs;

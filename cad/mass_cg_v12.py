@@ -12,15 +12,20 @@ KNOWN_KG = [  # (path keyword, kg per occurrence)
     ("gobilda_5203_motor", 0.330), ("5203_motor", 0.330), ("mecanum", 0.270), ("battery_mount", 0.045), ("battery", 0.620),
     ("control_hub", 0.200), ("expansion_hub", 0.180), ("servo_s", 0.070), ("pinpoint", 0.020),
     ("odometry_pod", 0.050), ("huskylens", 0.050), ("gecko_wheel", 0.030), ("rhino", 0.110),
-    ("counter_wheel", 0.080), ("color_sensor", 0.010), ("power_switch", 0.050), ("servo_power_injector", 0.040),
+    ("counter_wheel", 0.080), ("color_sensor", 0.010), ("2m_distance", 0.010), ("power_switch", 0.050),
+    ("servo_power_injector", 0.040), ("gobilda_flywheel_plate", 0.152), ("gobilda_1313_flywheel_hub", 0.032),
 ]
 PRINT_EFF = 0.55
 CUSTOM_DENSITY = {  # g/cm3 by appearance name (builder palette)
-    "silver": 7.85, "bearing_steel": 7.85 * 0.55, "spring_steel": 7.85 * 0.25, "stop_alu": 2.70,
+    "silver": 7.85, "bearing_steel": 7.85 * 0.55, "spring_steel": 7.85 * 0.25, "stop_alu": 7.85,
     "belt_black": 1.20, "rubber": 1.20, "brass": 8.50, "pulley_alu": 2.70 * 0.6, "acrylic_clear": 1.19,
     "compliant_teal": 1.20 * 0.5,
 }
 PRINTED = 1.25 * PRINT_EFF
+# v111426zc: printed structural parts & pulleys that carry metal appearances ("pulley_alu"/"silver") in CAD
+PRINTED_BY_NAME = ("turret_flywheel_motor_saddle_", "rev_control_hub_mount_plate_", "rev_expansion_hub_mount_plate_",
+                   "main_power_switch_impact_guard_cage", "magazine_outboard_double_shear_plate_right",
+                   "odom_pod_", "pinpoint_v2_mount_plate", "floating_intake_swing_arm_")
 
 
 def occ_mass_kw(path):
@@ -64,8 +69,13 @@ for p, b in bodies:
         continue
     if is_custom:
         ap = (b.appearance.name if b.appearance else "").replace("Hermes_v12_", "")
-        rho = CUSTOM_DENSITY.get(ap, PRINTED)
-        cls = "custom_" + ("printed" if ap not in CUSTOM_DENSITY else ap)
+        if b.name.startswith(PRINTED_BY_NAME):
+            rho, cls = PRINTED, "custom_printed"
+        elif "pulley" in b.name and b.name != "shooter_right_counter_pulley_16t":
+            rho, cls = 1.25, "custom_printed"      # 100% infill PETG-CF printed pulleys
+        else:
+            rho = CUSTOM_DENSITY.get(ap, PRINTED)
+            cls = "custom_" + ("printed" if ap not in CUSTOM_DENSITY else ap)
     else:
         nm = (p + "/" + b.name).lower()
         steel = any(k in nm for k in ("shaft", "bearing", "screw", "bolt", "nut", "collar", "spacer", "gear", "axle", "hub_"))

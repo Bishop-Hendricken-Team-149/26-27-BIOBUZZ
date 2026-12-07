@@ -1,6 +1,6 @@
 # 05 — HIVE-QUEEN v12.2 Competition Readiness Checklist
 
-**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426r` (v12.6 production pass) · **Manual:** BIOBUZZ TU07
+**CAD:** Fusion 360 `BHHS FTC 149 / Default Project / FTC 26-27 / HIVE QUEEN v111426ze` (final full-robot & shooter sign-off pass) · **Manual:** BIOBUZZ TU07
 
 This file separates **what has been verified in CAD/analysis** (done, with numbers) from **what can only be verified on the real robot** (checklist for the build/pit crew). CAD can prove geometry, not friction, wiring, or tuning.
 
@@ -13,19 +13,19 @@ See also [`06_WIRING_PLAN.md`](06_WIRING_PLAN.md) (every cable, port and length)
 ### 1.1 Geometry gates (`cad/verify_v12_gates.py` → `cad/out/v12_gate_report.json`, re-run on the saved document)
 | Gate | Result |
 |---|---|
-| 1 Unfiltered B-Rep overlaps | **0** across 1,808 visible bodies (no masking cutters) |
-| 2 Single-piece custom bodies | 175/175 single lump, none < 0.25 cm³ |
-| 3 R102 starting cube (18 in = 457 mm) | **444.0 × 443.7 × 439.5 mm** |
-| 4 R105 expansion (18 × 24 × 29 in) | **464.8 × 443.7 × 439.5 mm** (intake on its upper hard stop) |
+| 1 Unfiltered B-Rep overlaps | **0** across 1,812 visible bodies (no masking cutters) |
+| 2 Single-piece custom bodies | 183/183 single lump, none < 0.25 cm³ |
+| 3 R102 starting cube (18 in = 457 mm) | **444.0 × 447.63 × 447.8 mm** (S6 hood stowed at 24°; `Z_max = 441.5 mm`) |
+| 4 R105 expansion (18 × 24 × 29 in) | **470.62 × 447.63 × 530.9 mm** (intake on anchored upper hard stop `Z_high = 116.5 mm`; hood at `80°`) |
 | 5 NECTAR path | Ø91.95 mm sphere clears all 10 path stations |
-| 6 Floor contact | 4 wheels + 2 odometry-pod **tyres** touch the tiles, measured with tight (oriented) bounding boxes; intake wheels reach Z 53 mm. Before v12.4 this gate used loose boxes and passed pods that were 6 mm up. |
+| 6 Floor contact | 4 wheels + 2 odometry-pod **tyres** touch the tiles, measured with tight (oriented) bounding boxes; intake wheels reach Z 53 mm. |
 | 7 Keyholes / arm bearings | pass |
-| 8 Topspin | rear 8.67 m/s > front 5.78 m/s |
-| 9 Mechanism sweeps | **6 mechanisms swept through full travel, 0 collisions**: intake low→high, gecko 1/2 lift, counter-wheel, indexer gate 0→60°, G407 blocker |
+| 8 Topspin (`v111426ze`, 1620 RPM) | rear **12.22 m/s** > front **8.14 m/s** (`v_exit = 10.18 m/s` free) |
+| 9 Mechanism sweeps | **7 full-travel sweeps, 0 collisions**: intake low→high (`37.43°`), gecko 1/2 lift, counter-wheel `101.11°→128.5°`, indexer gate 0→60°, G407 blocker, twin-ribbed hood `24°` stow→`80°` shoot (`+56°`). Both odometry pods live-verified clear around their REX pivot shafts |
 | 10 Support chain | every custom part connects to the chassis through ≤ 0.15 mm contacts |
-| 11 Device screw paths (v12.5) | every sensor, the main switch, the servo injector and the HuskyLens: each mounting hole has a matching hole with material around it in a printed part or a laser-cut plate (2/2, 2/2, 2/2, 2/2, 3/3, 4/4, 2/2) |
-| Fastening audit (v12.6, `cad/fastening_audit.py`) | every non-moving custom part has a real screw path into another part; contact alone never counts. **v111426r: 63 parts checked, 0 unfastened; 48 have real screw paths and 15 are moving parts (swing arms, gates, hood, compliant wheels) that ride bearings or REX shafts.** Whole-token classification (the old substring skip list hid 4 unscrewed parts, and the sign slide rails were only resting on the mid towers - now 2x M4 each). Custom-to-custom joints are now also part of Gate 11 (HuskyLens bracket → turret plate 5/2) |
-| Production pass (v111426r) | Flywheel saddles, intake stop plates and the M7 cradle are screwed down; S1/S3/S6 drive their mechanisms through goBILDA 4001 servo-to-REX couplers; the 5 laser-cut acrylic plates are flat 2D (`cad/CNC/`, verified by `cad/export_cnc.py`); `cad/cots_mount_audit.py`: every COTS device has screw paths |
+| 11 Device screw paths | every sensor, the main switch, the servo injector and the HuskyLens: each mounting hole has a matching hole with material around it in a printed part or a laser-cut plate (2/2, 2/2, 2/2, 2/2, 3/3, 4/4, 2/2) |
+| 12 Hood ball contact & rest grip | rest nip gap `67.50 mm` (3.62 mm grip on POLLEN); moving hood vs moving counter-wheel min clearance `5.64 mm`; POLLEN (`70.12–72.12 mm`) tip margin `≥ 14.2 mm` and NECTAR (`90.95–92.95 mm`) root margin `≥ 9.1 mm` across `62–80°`; live B-Rep sphere touch verified |
+| Fastening & COTS audits (`v111426ze`) | `cad/fastening_audit.py`: **67 checked, 0 unfastened, 15 pivoting** (including Ø36.4 mm cylindrical split-clamp collars + twin M4 pinch bolts on M5–M8). `cad/cots_mount_audit.py`: **0 COTS devices without paths** (all 8 motors + all sensors/switch/injector/camera verified). All 4 previously unanchored pin families now mechanically bolted with COTS standoffs (`1501-0006-0120`, `1516-4008-0240/0320/0430`) and M3 boss. Laser zip (`cad/LASER/FTC149_laser_cut_acrylic_plates.zip`): 5/5 flat 2D DXFs, 0 sharp inside corners, 60/60 print files pass `print_audit.py` |
 | Belts | 7 belts (4 HTD-5M 9 mm, 3 HTD-3M 6 mm in the magazine), all exact (0.000 mm) |
 
 Every mechanism also stays inside R105 at its **mechanical** extreme, not just its software limit (R105.B). That includes the G407 blocker at any angle: X ≤ 291.5 mm, well inside 610 mm.
@@ -34,7 +34,7 @@ Every mechanism also stays inside R105 at its **mechanical** extreme, not just i
 | Rule | Status |
 |---|---|
 | R102 / R105 | ✅ see above |
-| R104 weight | no limit. Estimate **12.39 kg (27.3 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426r): CG 128 mm high, 43/57 front/rear axle load, 1.04 g needed to tip (more than the tyres can grip); 46 deg to tip backward |
+| R104 weight | no limit. Estimate **12.44 kg (27.4 lb)** before fasteners and wiring (`cad/mass_cg_v12.py`, v111426ze): CG `(-10.7, +0.7, 134.1)` mm, 42.7/57.3 front/rear axle load, 0.99 g needed to tip (beyond mecanum traction); 44.8 deg to tip backward |
 | R203 / R204 | ✅ backdrivable 312 RPM drive (pushable unpowered); no floor-grabbing |
 | R401–R403 signs | ✅ 174 × 78 mm plates (min 165 × 64) with 57.5 mm white numerals (≈ 2.25 in) and a 7.25 mm border visible inside the rail lips (min 6). One on each side, 180° apart. Red/blue plates swap on slide rails, so the opposite colour is never visible |
 | R501 motors | ✅ 8 × goBILDA 5203 (Yellow Jacket 5203 series is listed) |
@@ -57,7 +57,7 @@ Every mechanism also stays inside R105 at its **mechanical** extreme, not just i
 | Ball path, lone ball from the intake | Whole-path simulation. A pinched ball moves at half the gecko speed. At **435 RPM a lone POLLEN stalled at Z ≈ 253, 19 mm short of the shooter**, and staging at 0.5 power couldn't even reach the gate. **M8 changed to 1150 RPM**: a lone POLLEN reaches the nip at 1.91 m/s (4.45× energy margin), and staging power is 0.6 (needs ≥ 0.37) | fixed |
 | CG / stability | CG (−15.8, 1.3, **115.8**) mm; static tip angles 48–60°; it takes **1.11 g** to tip, beyond mecanum traction | ok |
 | Axle loads | 44.5% front / 55.5% rear | ok for mecanum |
-| Shooter reach | Exit speed needed (drag model): 4.8 m/s at 0.75 m, 5.0 at 1.0 m, 5.3 at 1.25 m, 5.5 at 1.5 m, 5.7 at 1.75 m (shooter exit to CELL lip). Available at the 1050 RPM cap is about 4.95–5.6 m/s | **reliable window 0.75–1.25 m** from the lip (hood range 62–72° also caps long shots). The robot centre should be about **1.3–1.8 m from the HIVE pivot line (sweet spot ≈ 1.55 m / 61 in)**. Auto launches from D ≈ 1.07 m |
+| Shooter reach (`v111426ze`) | **1620 RPM M5/M6 (`5203-2402-0003`)** + steep hood (`79.0°` POLLEN, `80.0°` NECTAR → `72–73°` launch, `55–69°` drop-in entry, `91–93%` speed retention): 1085–1400 RPM POLLEN, 1150–1435 RPM NECTAR across `D = 0.75–1.50 m` | **reliable window 0.75–1.50 m** from the CELL lip with **11–33% RPM headroom**, 18/18 scatter pass across `e=0.45..0.65, mu=0.15..0.28, D±1 mm` (POLLEN 0.75–1.50 m, NECTAR 0.75–1.25 m; 16/18 NECTAR at 1.50 m). Auto launches from D ≈ 1.07 m |
 | Printability | 60 print files (one .3mf per printed part, the 4 HTD pulleys in `pulleys/`, red + blue multi-colour signs), all watertight and single-body (`cad/print_audit.py`). **All fit a 256 mm bed**, including the J-chute, which is modelled as 5 pieces (`j_chute_part1..4`, largest 200 x 150 x 74 mm) joined by screwed splice plates (4x M3 x 12 per seam into inserts, no fastener in the ball path). Each piece carries its own frame mounting station | fixed |
 
 ### 1.4 Starting configuration (G304 / §10.3.4)
@@ -95,7 +95,7 @@ Gates 1–10 re-pass with the holes in.
 | `s1_servo_guard_cage` | 8 | **S1's mount**: S1 ears into the cage ribs (M3 inserts); the tab bolts through the upright's front wall (M4) |
 | `turret_side_plate_left_clean` | 5 | M4 to the deck + double-shear plate joints |
 | `turret_servo_cradle_s6_hood` | 5 | M3 to the right side plate; **S6 ears screw into its two posts** (M3 inserts) |
-| `magazine_outboard_double_shear_plate_right` | 4 | Square sleeve over the M8 gearbox, 4× M4 SHCS into the gearbox's tapped side holes |
+| `magazine_outboard_double_shear_plate_right` | 2 pinch | True Ø36.4 mm cylindrical split-clamp collar (`6..31 mm` from face) + `2× M4×16 + nylock` pinch bolts clamping real M8 gearbox |
 | `m7_intake_motor_clamp_saddle_left` | 4 | M4 to the rail top web |
 | `m8_magazine_motor_clamp_saddle_right` | 4 | M4 to the rail top web |
 | `odom_pod_center_y_strafe_rear_cradle` | 4 | M4 to the rear crossbar. Clamps both ends of the swingarm pod's 8 mm REX pivot shaft; the pod swings freely |
@@ -108,7 +108,7 @@ Gates 1–10 re-pass with the holes in.
 | `dfrobot_huskylens_mount_block` | 2 + joints | 2× M3 inserts for the HuskyLens ears; M3 joints to the turret double-shear plate |
 | `rev_main_power_switch_housing` | 3 + joints | 3× M3 inserts for the switch plate; M3 joints to the deck |
 | Shroud / chute sensor pads | 2 per sensor | 2× M3 inserts per sensor, stopping at the wall (built into `sprung_magazine_shroud_left` and `j_chute_part3_front_ramp`) |
-| Deck (servo injector) | 4 | 4× **tapped M4** in the aluminium deck for the injector base |
+| Deck (servo injector) | 4 | 4× **hand-tapped M4** in the 1/4 in cast acrylic deck for the injector base (`M4×14 + M4 flat washers`, dry) |
 | `main_power_switch_impact_guard_cage` | 3 | Inboard ear, M3 into the deck (the far side is captured under the G409 roof) |
 | `g409_sloped_deck_shed_shield_left` | 3 | M3 joints along its base rails into the deck |
 | `g409_sloped_deck_shed_shield_right` | 3 | M3 joints along its base rails into the deck |
@@ -167,12 +167,12 @@ Gates 1–10 re-pass with the holes in.
 |---|---|---|
 | `fl` | goBILDA 5202/3/4 series motor | Expansion Hub motor 0 |
 | `bl` | goBILDA 5202/3/4 series motor | Expansion Hub motor 1 |
-| `shooterFront` | goBILDA 5202/3/4 (1150) | Expansion Hub motor 2 |
-| `intake` | goBILDA 5202/3/4 (1150) | Expansion Hub motor 3 |
+| `shooterFront` | goBILDA 5202/3/4 (1620, 5203-2402-0003) | Expansion Hub motor 2 |
+| `intake` | goBILDA 5202/3/4 (1150, 5203-2402-0005) | Expansion Hub motor 3 |
 | `fr` | goBILDA 5202/3/4 series motor | Control Hub motor 0 |
 | `br` | goBILDA 5202/3/4 series motor | Control Hub motor 1 |
-| `shooterRear` | goBILDA 5202/3/4 (1150) | Control Hub motor 2 |
-| `magazine` | goBILDA 5202/3/4 (1150) | Control Hub motor 3 |
+| `shooterRear` | goBILDA 5202/3/4 (1620, 5203-2402-0003) | Control Hub motor 2 |
+| `magazine` | goBILDA 5202/3/4 (1150, 5203-2402-0005) | Control Hub motor 3 |
 | `lipGate` | Servo | Expansion Hub servo 0 (power via the 6 V injector) |
 | `indexerGate` | Servo | Expansion Hub servo 1 (power via the 6 V injector) |
 | `hoodPitch` | Servo | Expansion Hub servo 2 (power via the 6 V injector) |
@@ -188,7 +188,7 @@ Ports follow the **side-by-side wiring plan** in [`06_WIRING_PLAN.md`](06_WIRING
 
 The two Color V3s and the two 2m Distance sensors each have a fixed I2C address, so **each one must be on its own I2C bus** (as above). Names are case-sensitive.
 
-**Offline logic self-test** (no robot needed): see the header of `TeamCode/src/test/java/org/firstinspires/ftc/teamcode/hivequeen/HiveQueenLogicSelfTest.java`. Result: **267 passed, 0 failed**. It covers match-clock lockouts, the 4-ball/opponent-NECTAR guard, shot-table clamping, wheel speeds, ball classification, the auto park deadline, heading wrap and the Blue 180° rotation. `assembleDebug` builds clean.
+**Offline logic self-test** (no robot needed): see the header of `TeamCode/src/test/java/org/firstinspires/ftc/teamcode/hivequeen/HiveQueenLogicSelfTest.java`. Result: **273 passed, 0 failed**. It covers match-clock lockouts, the 4-ball/opponent-NECTAR guard, 1620 RPM steep-arc shot-table clamping & separate POLLEN/NECTAR curves, 24° R102 hood stow + 62–80° shooting limits, wheel speeds, ball classification, the auto park deadline, heading wrap and the Blue 180° rotation.
 
 ---
 
@@ -198,7 +198,7 @@ The two Color V3s and the two 2m Distance sensors each have a fixed I2C address,
    * **Test:** intake 4 balls at full speed 20 times; the count must be exact.
    * If it misses, move the entry counter to a REV Color Sensor V3 (fast proximity read) or slow the magazine while intaking.
    * Touching balls with no gap between them can also merge into one count; the 4th-slot sensor corrects the count upward to 4.
-2. **Long shots.** The hood's CAD range is about 62–72° elevation, and shots beyond ≈ 1.25 m need 56–60°. The driver warning therefore shows **OUT-OF-RANGE outside D = 0.6–1.3 m**. Shoot from the 0.75–1.25 m window.
+2. **Long shots.** With 1620 RPM M5/M6 and the stowable 159 mm hood (`62–80°` active range), the reliable window is **`D = 0.75–1.50 m`** from the CELL lip (`11–33%` RPM headroom; steep `55–69°` drop-in entry). The driver warning shows **OUT-OF-RANGE outside `D = 0.75–1.50 m`**.
 3. **Tip tracking is an estimate.** It counts launched mass and doesn't see misses. Vision prefers the up CELL's tag cluster to avoid shooting a downward CELL (G417). Watch for this in practice.
 4. **Lip colour UNKNOWN is let in.** In bad lighting an opponent NECTAR could be pulled in (G408). Tune the hue windows under the event lighting, and check the throat classifier rejects it.
 5. **Field coordinates are from the manual's figures, not measured.** Every auto pose is a TUNE value; drive the routine on a real field before the event.

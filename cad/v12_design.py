@@ -144,8 +144,13 @@ MITER_UNDERCUT = 0.5
 # ----------------------------------------------------------------------------
 INTAKE_PIVOT = (156.0, 144.0)
 INTAKE_ARM_R = 80.0                  # = 260 mm HTD-5M belt with 20T/20T (exact)
+# v111426ze: both intake hard stops bolt directly into real goBILDA upright M4 holes via 1516 8mm REX standoffs:
+# lower stop at (164, 104) w/ 10mm OD sleeve -> arm rests cleanly (~75.7 mm, 0.7 mm below nominal 76.5 mm pose, zero arm reprint);
+# upper stop at (140, 136) w/ 8mm REX standoff -> Z_high = 116.5 mm (X_max = 254.7 << 609.6 R105)
+INTAKE_LOWER_STOP = (164.0, 104.0)
+INTAKE_UPPER_STOP = (140.0, 136.0)
 INTAKE_SHAFT_Z_LOW = 76.5
-INTAKE_SHAFT_Z_HIGH = 104.0
+INTAKE_SHAFT_Z_HIGH = 116.5
 INTAKE_SHAFT_LOW = (INTAKE_PIVOT[0] + math.sqrt(INTAKE_ARM_R ** 2 - (INTAKE_PIVOT[1] - INTAKE_SHAFT_Z_LOW) ** 2), INTAKE_SHAFT_Z_LOW)
 INTAKE_SHAFT_HIGH = (INTAKE_PIVOT[0] + math.sqrt(INTAKE_ARM_R ** 2 - (INTAKE_PIVOT[1] - INTAKE_SHAFT_Z_HIGH) ** 2), INTAKE_SHAFT_Z_HIGH)
 INTAKE_WHEEL_R = 23.5
@@ -224,9 +229,13 @@ GATE_RETRACT_DEG = 60.0     # +rotation (CCW in XZ, away from the held ball) tha
 # ----------------------------------------------------------------------------
 FRONT_WHEEL = (32.0, 324.0)       # gobilda Rhino 96 mm + 2x steel 82 mm inertia discs
 FRONT_WHEEL_D = 96.0
-REAR_WHEEL_REST = (-123.5, 324.0) # 72 mm counter-wheel
+_REAR_WHEEL_REF = (-123.5, 324.0) # reference pose used only to keep M6_SHAFT fixed at (-107.71, 264.90)
 REAR_WHEEL_D = 72.0
-MOTOR_FREE_RPM = 1150.0           # 5203-2402-0005 (M5, M6)
+# v111426ze: upgraded M5/M6 from 1150 RPM (5203-2402-0005) to 1620 RPM (5203-2402-0003, 3.7:1, 103.8 PPR, same $54.99 price):
+# full ballistics with flat-hood bounce loss + downward Magnus lift proved 1150 RPM cannot clear the 53.5" lip with NECTAR.
+MOTOR_FREE_RPM = 1620.0           # 5203-2402-0003 (M5, M6)
+SHOOTER_SPRING_FIXED_PIN = (-76.0, 300.0)
+HOOD_RIB_H = 6.0                  # v111426ze: twin 4.5x6 mm rear stiffening ribs at |Y|=49.5..54 (4.7x stiffer w/ PETG-CF)
 FRONT_T_MOTOR, FRONT_T_WHEEL = 20, 20   # 1:1
 REAR_T_MOTOR, REAR_T_WHEEL = 32, 16     # 2:1 overdrive -> topspin (v_rear > v_front)
 _c5 = None
@@ -249,14 +258,38 @@ def _solve_c(L, t1, t2, c0=60.0):
 M6_C = _solve_c(245.0, REAR_T_MOTOR, REAR_T_WHEEL)     # 49T exact
 _d6 = (15.5, -58.0)
 _l6 = math.hypot(*_d6)
-M6_SHAFT = (REAR_WHEEL_REST[0] + M6_C * _d6[0] / _l6, REAR_WHEEL_REST[1] + M6_C * _d6[1] / _l6)
+M6_SHAFT = (_REAR_WHEEL_REF[0] + M6_C * _d6[0] / _l6, _REAR_WHEEL_REF[1] + M6_C * _d6[1] / _l6)
 COUNTER_ARM_R = M6_C
-COUNTER_A_REST = ang(M6_SHAFT, REAR_WHEEL_REST)
+# v111426zd: close counter-wheel rest nip gap from 71.50 mm (0.38 mm air gap on POLLEN) to 67.50 mm (3.62 mm grip)
+# by extending the concentric arc slot 3.85 deg forward around the unchanged M6_SHAFT (belt stays 0.000 mm exact)
+def _solve_counter_rest_deg(target_gap=67.5):
+    lo, hi = 88.0, 108.0
+    for _ in range(60):
+        m = (lo + hi) / 2.0
+        p = polar(M6_SHAFT, COUNTER_ARM_R, m)
+        g = dist2(FRONT_WHEEL, p) - FRONT_WHEEL_D / 2.0 - REAR_WHEEL_D / 2.0
+        if g > target_gap:
+            hi = m
+        else:
+            lo = m
+    return (lo + hi) / 2.0
+
+COUNTER_A_REST = _solve_counter_rest_deg(67.5)         # 101.11 deg -> gap = 67.50 mm
+REAR_WHEEL_REST = polar(M6_SHAFT, COUNTER_ARM_R, COUNTER_A_REST)   # (-119.50, 324.93)
 COUNTER_A_MAX = 128.5
 COUNTER_SLOT_R = 4.6              # 9.2 mm wide arc slot
-HOOD_HINGE = (-116.0, 382.0)      # moved 20 mm rearward, clear of the Nectar exit column
-HOOD_DEG_FROM_VERTICAL = 20.0
-HOOD_LEN = 60.0
+# v111426zd: keep existing HOOD_HINGE (-116, 382) so S6, S6 cradle, coupler & hinge bores do not move.
+# Stowable offset flat hood (dn=+4.0 mm forward, s=[-14, +145] mm): stows at 24 deg (Z=439.8 < 457.2 R102),
+# pitches to 62-80 deg in-match (Z<=525 << 736.6 R105) so both POLLEN & NECTAR hit the face across e=0.0..0.70.
+HOOD_HINGE = (-116.0, 382.0)
+HOOD_OFFSET_N = 4.0
+HOOD_S0 = -14.0
+HOOD_S1 = 145.0
+HOOD_STOW_ELEV_DEG = 24.0
+HOOD_DEG_FROM_VERTICAL = 90.0 - HOOD_STOW_ELEV_DEG     # 66.0 deg forward of vertical (stowed CAD starting pose)
+HOOD_LEN = HOOD_S1 - HOOD_S0                           # 159.0 mm
+HOOD_SHOOT_MIN_ELEV_DEG = 62.0
+HOOD_SHOOT_MAX_ELEV_DEG = 80.0
 # v12.6 acrylic: the 5 turret plates are laser-cut 1/4 in (6.35 mm) cast acrylic (the team's cutter has a CO2 laser and
 # 1/8, 1/4, 3/8 in acrylic only). 3/8 in would push every stack ~3.5 mm into the chute, swing arms and pulleys; 1/8 in is
 # too weak to carry bearings. Side plates keep their inner face (the chute wall) and grow outward 0.35 mm; the swing

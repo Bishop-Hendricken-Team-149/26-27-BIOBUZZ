@@ -70,9 +70,12 @@ add("To Order", C1, "All", "Tower base / quad block pattern mounts", "goBILDA", 
 st, nt = stock_status(inv.get("312 RPM", 0), 4)
 add(st, C2, "Stage 1", "5203 Yellow Jacket Gearmotor 312 RPM (M1-M4 drive)", "goBILDA", "5203-2402-0019", 4,
     "gobilda_5203_motor_m1..m4_drive", nt + f". Drive via 1:1 miter gears inside the rails; top speed {L['DRIVE_TOP_MS']:.2f} m/s")
-st, nt = stock_status(inv.get("1,150 RPM", 0), 4)
-add(st, C2, "Stage 2/3/4", "5203 Yellow Jacket Gearmotor 1150 RPM (M5 front wheel, M6 counter-wheel, M7 intake, M8 magazine)", "goBILDA", "5203-2402-0005", 4,
-    "gobilda_5203_motor_m5_shooter_master, m6_shooter_follower, m7_intake, m8_magazine", nt + f". M8: a pinched ball moves at half the gecko surface speed -> {L['BALL_FEED_MS']:.2f} m/s, coasts {L['LAST_BALL_COAST_MM']:.0f} mm across the {L['UNPOWERED_GAP_MM']:.0f} mm wall gap (435 RPM stalled a lone POLLEN 19 mm short). Topspin: v_front {L['V_FRONT']:.2f} m/s (20T:20T), v_rear {L['V_REAR']:.2f} m/s (32T:16T). M7 intake 1:1:1 -> {L['INTAKE_SURFACE_MS']:.2f} m/s roller = {L['INTAKE_TO_DRIVE_RATIO']:.1f}x drive speed (the CAD M7 body is the longer 312 RPM gearbox, so real clearances only grow)")
+st, nt = stock_status(inv.get("1,620 RPM", 0), 2)
+add(st, C2, "Stage 4 - Shooter", "5203 Yellow Jacket Gearmotor 1620 RPM, 3.7:1, 103.8 PPR (M5 front wheel, M6 counter-wheel)", "goBILDA", "5203-2402-0003", 2,
+    "gobilda_5203_motor_m5_shooter_master, m6_shooter_follower", nt + f". v111426ze upgrade (same $54.99 price as 1150 RPM, 0 CAD changes): topspin v_front {L['V_FRONT']:.2f} m/s (20T:20T), v_rear {L['V_REAR']:.2f} m/s (32T:16T); gives 15-33% RPM headroom across D=0.75-1.50 m after hood bounce loss & Magnus lift (1150 RPM failed NECTAR)")
+st, nt = stock_status(inv.get("1,150 RPM", 0), 2)
+add(st, C2, "Stage 2/3", "5203 Yellow Jacket Gearmotor 1150 RPM, 5.2:1, 145.1 PPR (M7 intake, M8 magazine)", "goBILDA", "5203-2402-0005", 2,
+    "gobilda_5203_motor_m7_intake, m8_magazine", nt + f". M8: a pinched ball moves at half the gecko surface speed -> {L['BALL_FEED_MS']:.2f} m/s, coasts {L['LAST_BALL_COAST_MM']:.0f} mm across the {L['UNPOWERED_GAP_MM']:.0f} mm wall gap. M7 intake 1:1:1 -> {L['INTAKE_SURFACE_MS']:.2f} m/s roller = {L['INTAKE_TO_DRIVE_RATIO']:.1f}x drive speed. All 4 M5-M8 motors clamp on their real 36x32.7 mm cylindrical gearboxes (10..31 mm from face)")
 servos = sorted(k for k in cots if k.startswith("servo_"))
 st, nt = stock_status(inv.get("Torque servos", 0), len(servos))
 add(st, C2, "Stages 2/3/4/5", "2000 Series Dual Mode Torque Servo (S1 lip blocker, S3 indexer gate, S6 hood)", "goBILDA", "2000-0025-0003", len(servos), ", ".join(servos), nt)
@@ -80,14 +83,14 @@ add("To Order", C2, "Electronics", "REV Control Hub", "REV Robotics", "REV-31-15
 add("To Order", C2, "Electronics", "REV Expansion Hub", "REV Robotics", "REV-31-1153", cots["official_rev_expansion_hub_31_1153"], "official_rev_expansion_hub_31_1153 + rev_expansion_hub_mount_plate_left", "Inboard left bay")
 add("To Order", C2, "Electronics", "goBILDA 12V NiMH Nested Battery (3000 mAh, XT30, 20 A fuse) - 1 on the robot + 2 charged spares", "goBILDA", "3100-0012-0020", cots["gobilda_12v_nimh_nested_battery_3100"] + 2, "gobilda_12v_nimh_nested_battery_3100", "goBILDA's replacement for the discontinued Matrix 14-0014; Table 12-4 legal. Rides in the goBILDA battery mount on the rear crossbar; XT30 plugs straight into the REV switch cable. Buy 3+ for match rotation")
 add("To Order", C2, "Electronics", "Battery Mount for 12V NiMH Nested Battery (incl. hook-and-loop strap, 4x M4x10 + nylock)", "goBILDA", "1209-0001-0001", cots["gobilda_nested_battery_mount_1209"], "gobilda_nested_battery_mount_1209 (vendor STEP)", "On the rear crossbar top web at (X -192, Y 12): its 4 counterbored M4 holes at (+/-8, +/-32) land on crossbar holes; the strap makes battery swaps tool-free")
-add("To Order", C2, "Odometry", "Pinpoint Odometry Computer v2", "goBILDA", "3110-0002-0002", 1, "official_gobilda_pinpoint_v2 + pinpoint_v2_mount_plate", "2 encoder ports -> exactly 2 pods (B7). Spacer plate: 3x M4 x 10 at its X -40 end into the mid cross-channel (nylocks inside). Pinpoint: 2x M4 x 16 + nylock at the overhanging corners, 2x M4 x 14 thread-forming into the 3.3 mm pilot holes of the printed PETG spacer (locating only; the nylocked corners and the 3 channel screws carry it)")
+add("To Order", C2, "Odometry", "Pinpoint Odometry Computer v2", "goBILDA", "3110-0002-0002", 1, "official_gobilda_pinpoint_v2 + pinpoint_v2_mount_plate", "2 encoder ports -> exactly 2 pods (B7). Spacer plate: 3x M4 x 12 at its X -40 end into the mid cross-channel (nylocks inside). Pinpoint: 2x M4 x 20 + nylock at the overhanging corners, 2x M4 x 10 thread-forming into the 3.3 mm pilot holes of the printed PETG spacer (locating only; stops clear of the solid channel web)")
 add("To Order", C2, "Odometry", "Swingarm Odometry Pod (48 mm wheel)", "goBILDA", "3110-0001-0001", cots["official_gobilda_4bar_odometry_pod"], "official_gobilda_4bar_odometry_pod:1 (left X) + :2 (rear-centre Y)", "Tyres touch the tiles at Z -0.15 (tight measurement); brackets clamp the pivot-shaft ends; v111326's redundant right X-pod dropped")
 col = sorted(k for k in cots if k.startswith("rev_color_sensor_v3"))
 add("To Order", C2, "Sensors", "Color Sensor V3 (G407/G408 lip + throat ball-size/colour classifier)", "REV Robotics", "REV-31-1557", len(col), ", ".join(col), "TeamCode: lipColor, throatColor. Vendor STEP placed on printed pads (2x M3 x 8 into inserts each)")
 cnt = sorted(k for k in cots if k.startswith("rev_2m_distance_sensor"))
 add("To Order", C2, "Sensors", "2m Distance Sensor (magazine ball count: entry counter + 4th-slot full)", "REV Robotics", "REV-31-1505", len(cnt), ", ".join(cnt), "TeamCode: ballCount1, ballCount2; on left-shroud pads, looking through 12 mm windows (2x M3 x 8 each)")
-add("To Order", C2, "Vision", "HuskyLens AI camera (I2C; spec choice over Limelight 3A, which is also legal per R702 Table 12-9)", "DFRobot", "SEN0305", cots["dfrobot_huskylens_sen0305"], "dfrobot_huskylens_sen0305 + dfrobot_huskylens_mount_block", "Front-right of the shooter; 2x M3 x 10 through its ears into the printed L-bracket, whose flange is held to the right turret double-shear plate by 2x M3 x 12 + M3 nylock nuts (inboard side)")
-add("To Order", C2, "Power", "Servo Power Module (6 V injector for 3 torque servos)", "goBILDA", "3125-0001-0001", cots["gobilda_servo_power_injector_3125"], "gobilda_servo_power_injector_3125", "Hung under the deck: 4x M4 x 12 through its base into tapped M4 holes in the deck")
+add("To Order", C2, "Vision", "HuskyLens AI camera (I2C; spec choice over Limelight 3A, which is also legal per R702 Table 12-9)", "DFRobot", "SEN0305", cots["dfrobot_huskylens_sen0305"], "dfrobot_huskylens_sen0305 + dfrobot_huskylens_mount_block", "Front-right of the shooter; 2x M3 x 10 through its ears into the printed L-bracket, whose 5 mm flange is held to the 6.35 mm acrylic right shear plate by 2x M3 x 20 + M3 washers + M3 nylock nuts (inboard side)")
+add("To Order", C2, "Power", "Servo Power Module (6 V injector for 3 torque servos)", "goBILDA", "3125-0001-0001", cots["gobilda_servo_power_injector_3125"], "gobilda_servo_power_injector_3125", "Hung under the deck: 4x M4 x 14 + M4 washers through its 7.5 mm base into 4x hand-tapped M4 holes in the 6.35 mm acrylic deck")
 add("To Order", C2, "Power", "Main Power Switch (upward-facing, guarded - R603.B)", "REV Robotics", "REV-31-1387", cots["rev_main_power_switch_31_1387"], "rev_main_power_switch_31_1387 + rev_main_power_switch_housing + cage", "Face-up on a printed housing (3x M3 x 8 into inserts) inside the 4-sided impact cage; leads drop through the deck")
 
 # ---------------------------------------------------------------- 3. motion hardware
@@ -150,8 +153,8 @@ add("In Stock (Motion Inv)", C3, "Stage 4 - Shooter", "96 mm Rhino high-grip whe
 _fly = [d[1] for d in L["VENDOR_DEVICES"] if d[1].startswith("gobilda_flywheel_plate")]
 _fhub = [d[1] for d in L["VENDOR_DEVICES"] if d[1].startswith("gobilda_1313_flywheel_hub")]
 add("To Order", C3, "Stage 4 - Shooter", "Steel Flywheel 82 mm (152 g, 1651 g-cm2) - two per side", "goBILDA", "3628-0032-0082", len(_fly), ", ".join(_fly),
-    "v12.6: replaces the source model's solid 82 x 10 mm REX disc (~415 g, not a real product). Plate A | 1313 hub arms | plate B on the hub shoulder, "
-    "4x M4 x 25 + nylocks per side through the 32 mm pattern (plates clocked 45 deg). ~4.0 J stored at 1050 RPM: a NECTAR shot costs ~15 %")
+    "v12.6: replaces the source model's solid 82 x 10 mm REX disc (~415 g, not a real product). Plate A | 1313 hub arms | plate B on the hub shoulder "
+    "(counterbores facing outward, drill 1313 M4 holes 4.2 mm), 4x M4 x 16 + nylocks per side through the 32 mm pattern (plates clocked 45 deg, flush). ~4.0 J stored at 1050 RPM: a NECTAR shot costs ~15 %")
 add("To Order", C3, "Stage 4 - Shooter", "Hyper Hub, 8 mm REX bore, 16 + 32 mm patterns (flywheel plate hub)", "goBILDA", "1313-1632-4008", len(_fhub), ", ".join(_fhub),
     "REX bore locks to the REX main shaft; 2x M4 x 14 clamp screws included")
 st, nt = stock_status(inv.get("gobuild compliant wheels medium", 0), 1)
@@ -165,17 +168,29 @@ add("To Order", C3, "Stages 3/4/5", "Clamping servo-to-shaft coupler, 25T spline
     "v12.6: S1 -> G407 blocker REX stub, S3 -> indexer REX shaft, S6 -> hood REX stub. Gate/hood bores are REX, so the servo really drives them (before, they spun freely on round shafts)")
 spr = having("extension_spring")
 add("To Order", C3, "Stages 3/4", "Extension spring assortment (gecko 1 + 2 shooter return springs)", "Amazon", "AMZ-B0GJZ8Q32D", 1, ", ".join(spr),
-    f"{len(spr)} springs in the CAD: shooter 6 OD x ~24 mm hook-to-hook (start with the kit's 0.22 x 1.0 in), gecko 1 6 OD x 30 mm (start with 0.18 x 1.18 in). "
-    "The rate is a bench-tune: counter-wheel squeeze on a POLLEN and gecko return must both hold - swap sizes from the kit")
-add("To Order", C3, "Stage 3", "Torsion spring, 90 deg legs, <= 18 mm OD, >= 8.2 mm ID, <= 5.8 mm body (gecko 2 return on J2)", "McMaster-Carr", "9271K series (pick by these limits)", 1, "gecko2_torsion_return_spring",
-    "Sized from the CAD envelope (18 x 5.8 mm on the 8 mm J2 pin). McMaster shows prices only on its site: price at order time")
-pins = having("spring_arm_pin", "spring_fixed_pin")
-add("To Order", C3, "Stages 3/4", "Steel dowel pins, metric h8 (spring anchors): 6 x 12, 6 x 14 (x3 each side), 5 x 24", "McMaster-Carr", "98381A series (18-8 SS metric dowels)", len(pins), ", ".join(pins),
-    "CAD lengths 12.5/13.5/14 mm (6 mm) and 23.5 mm (5 mm): buy the next standard length that does not reach a belt plane (|Y| 72-80). "
-    "Amazon dowel kits stop at 10/20/30 mm - too long here. Price at order time")
-stops = having("hard_stop_pin")
-add("In Stock (cut)", C3, "Stage 2", "Intake hard-stop pins, cut from 8 mm REX shaft stock: 2x 32 mm + 2x 24 mm", "goBILDA", "2100-0008 series offcuts", len(stops), ", ".join(stops),
-    "REX (8 mm across the corners) fits the round 8 mm upright holes; retain with a 2910 clamping collar or Loctite")
+    f"{len(spr)} springs in the CAD: shooter 6 OD x 30-32 mm free length (1.18-1.25 in from kit; inside-hook span 35.3 mm at rest -> +4-5 mm preload / ~4-8 N per spring, 49.6 mm at NECTAR stays elastic, avoids over-stretching a 1.0 in spring), gecko 1 6 OD x 30 mm (0.18 x 1.18 in). "
+    "Keep shooter spring preload light-to-medium (~8-16 N total at rest) so NECTAR opens the 67.5 mm nip smoothly without wedging")
+add("To Order", C3, "Stage 3", "Torsion spring, 90 deg legs, <= 18 mm OD, >= 8.2 mm ID, <= 5.8 mm body (gecko 2 return on J2)", "Amazon", "9271K series", 1, "gecko2_torsion_return_spring",
+    "Sized from the CAD envelope (18 x 5.8 mm on the 8 mm J2 pin); live Amazon 10-pack (10 mm OD x 0.8 mm wire, ID ~8.4 mm)")
+add("To Order", C3, "Stage 4", "6 mm OD x 12 mm M4 female-threaded standoff (anchored shooter return spring fixed pins)", "goBILDA", "1501-0006-0120", 2, "shooter_spring_fixed_pin_left, shooter_spring_fixed_pin_right",
+    "v111426zf: bolts through 4.5 mm holes in the 6.35 mm acrylic side plates at (-76,300) using M4x12 BH + washer inboard (4.85 mm in, 6 mm clear of NECTAR) and M4x6 BH + washer outboard spring-hook keeper (5.20 mm in -> 10.05 < 12 mm, zero screw collision)")
+pins = having("spring_arm_pin")
+add("To Order", C3, "Stages 3/4", "Steel dowel pins (arm spring pins: 2x 6x14 shooter arms, 1x 6x14 gecko1 arm — trim 6x20 dowels to 14 mm)", "Amazon", "98381A series", len(pins), ", ".join(pins),
+    "Press/epoxy into PETG-CF swing-arm 6.1 mm bores (never use solvents/CA on acrylic)")
+add("To Order", C3, "Stage 3", "6 mm OD x 18 mm aluminum spacer (anchored gecko1 fixed spring pin on M3x25)", "goBILDA", "1502-0006-0180", 1, "gecko1_spring_fixed_pin",
+    "v111426zf: slips onto M3x25 SHCS + 0.5 mm M3 washer into 8.0 mm deep blind M3 insert (Y=-61..-53) on sprung_magazine_shroud_right (6.5 mm thread engagement, 1.5 mm bottom clearance)")
+add("To Order", C3, "Stage 2", "8 mm REX x 24 mm M4 standoff (anchored intake upper hard stops at (140,136))", "goBILDA", "1516-4008-0240", 2, "intake_upper_hard_stop_pin_left, intake_upper_hard_stop_pin_right",
+    "v111426zf final review: blind-tapped 9.0 mm full thread / 10.5 mm bottom each end (goBILDA STEP verified). Left M4x20 + 2x M4 washers -> 8.0 mm in; right M4x75 + 1502-0006-0100 10 mm head spacer + 1x M4 washer -> 8.2 mm in; stops intake tail cleanly at Z_high=116.5 mm")
+add("To Order", C3, "Stage 2", "8 mm REX x 32 mm M4 standoff (anchored intake lower hard stops at (164,104))", "goBILDA", "1516-4008-0320", 2, "intake_lower_hard_stop_pin_left, intake_lower_hard_stop_pin_right",
+    "v111426zf final review: blind-tapped 9.0 mm full thread each end; left bolts via M4x12 + 2x M4 washers (7.9 mm in) at upright hole (164,104) with 2x 1522-0010-0120 10 mm OD sleeves")
+add("To Order", C3, "Stage 2", "8 mm REX x 43 mm M4 standoff (right intake lower hard-stop channel bridge at (164,104))", "goBILDA", "1516-4008-0430", 1, "intake_lower_hard_stop_pin_right",
+    "v111426zf final review: blind-tapped 9.0 mm full thread each end; spans right upright interior (M4x12 + 2x M4 washers -> 7.9 mm in) and joins 1516-4008-0320 via 2808-0004-0020 trimmed to 16 mm (+ blue Loctite)")
+add("To Order", C3, "Stage 2", "M4 x 20 mm stainless threaded rod / coupler stud (TRIM to 16 mm; joins right intake lower 43+32 mm standoffs)", "goBILDA", "2808-0004-0020", 1, "intake_lower_hard_stop_pin_right",
+    "v111426zf final review: TRIM 4 mm to 16 mm before assembly (both 1516 standoffs have 9.0 mm blind thread depth -> 8.0 mm engagement per side + blue Loctite, zero gap; 2-pack -> 1 spare)")
+add("To Order", C3, "Stage 2", "4 mm ID x 6 mm OD x 10 mm aluminum spacer (external head spacers on BOTH right intake stop-plate M4x75 bolts)", "goBILDA", "1502-0006-0100", 2, "intake_upright_bearing_and_stop_plate_right",
+    "v111426zf final review: sits under BOTH right stop-plate M4x75 heads outside the upright web (front (172,136) -> 9.0 mm for nylock, 7 mm clear of intake arm; rear (140,136) + 1x M4 washer -> 8.2 mm into 9.0 mm blind-tapped 1516-4008-0240; uses 2 of 4 in pack, zero reprint)")
+add("To Order", C3, "Stage 2", "8 mm ID x 10 mm OD x 12 mm spacer (4-pack, sleeves over intake lower hard-stop 8 mm REX standoffs)", "goBILDA", "1522-0010-0120", 4, "intake_lower_hard_stop_pin_left, intake_lower_hard_stop_pin_right",
+    "2 per side over 1516-4008-0320 gives 10 mm OD contact bumper on the floating intake arms")
 spc = having("spacer", "collar", "coupler", excl=("sign_rail_bolt_spacer",))   # the sign-rail spacers are printed (PRINT table)
 add("To Order", C3, "All", "8 mm REX spacers / collars / shaft couplers", "goBILDA", "1500/2910 series", len(spc), ", ".join(f"{n} ({ylen(n)} mm)" for n in spc), "")
 _dr = json.load(open(os.path.join(HERE, "tmp", "drill.json"))) if os.path.exists(os.path.join(HERE, "tmp", "drill.json")) else {}
@@ -194,12 +209,17 @@ def _m3_len(grip):
 
 for _n, _key, _r in _det:
     if _key.startswith("cots:"):
+        # v111426zc: stop-plate upright bolts are counted accurately in EXPLICIT (left M4x16, right M4x60)
+        if _n.startswith("intake_upright_bearing_and_stop_plate_"):
+            continue
         if _r == 2.8:
-            _fx["M4 insert"] += 1; _fx["M4x12"] += 1; _why["M4x12"].append("COTS->printed")
+            # 2.5 mm channel wall + 7.5 mm into 8.1 mm insert (use in-stock 2802-0004-0010 M4x10 BH since 2800-0004-0010 SHCS is OOS)
+            _fx["M4 insert"] += 1; _fx["M4x10 BH"] += 1; _why["M4x10 BH"].append("COTS->printed")
         elif _r == 2.0:
-            _fx["M3 insert"] += 1; _fx["M3x10"] += 1
-        elif _r == 1.7 and ("rev_control_hub" in _k or "rev_expansion_hub" in _k):   # 9.6 mm hub flange + 2.8 plate + nylock
-            _fx["M3x16"] += 1; _fx["M3 nylock"] += 1; _why["M3x16"].append("REV hub corner -> plate")
+            # 2.5 mm servo ear + 5.5 mm into 5.7 mm insert (M3x8 avoids bottoming out)
+            _fx["M3 insert"] += 1; _fx["M3x8"] += 1
+        elif _r == 1.7 and ("rev_control_hub" in _key or "rev_expansion_hub" in _key):   # 9.6 mm hub flange + 2.8 plate + 4.0 nylock = 16.4 mm
+            _fx["M3x20"] += 1; _fx["M3 nylock"] += 1; _why["M3x20"].append("REV hub corner -> plate")
         elif _r == 2.25:
             _fx["M4x16"] += 1; _fx["M4 nylock"] += 1; _why["M4x16"].append("COTS->plate")
         elif _r == 1.65:      # no nut room above the plate: M4 x 8 from inside the channel into a hand-tapped acrylic hole
@@ -215,33 +235,52 @@ for _n, _key, _r in _det:
         elif _r == 1.7:
             _fx[f"M3x{_m3_len(_g)}"] += 1
 EXPLICIT = [  # (fastener, qty, where) -- screws the builder models outside the drill pass
-    ("M4x25", 8, "flywheel plate pairs through the 1313 hubs"), ("M4 nylock", 8, "flywheel plate pairs"),
-    ("M4x40", 2, "left shear-plate standoffs, through-bolted (6.35 plate + 22.3 tube + 6.35 side plate + nylock)"), ("M4x45", 2, "right shear-plate standoffs (6.35 + 27.3 + 6.35 + nylock)"), ("M4 nylock", 4, "shear-plate standoffs, inboard of the side plates"),
-    ("M4x20", 5, "flywheel motor saddle ears through the acrylic deck (8 ear + 6.35 deck + nylock)"), ("M4 nylock", 5, "saddle bolts under the deck"), ("M4x14", 3, "saddle ears into hand-tapped deck holes (no nut room under the deck there)"),
-    ("M4x16", 2, "left intake stop plate to the upright web"), ("M4x60", 2, "right intake stop plate through its bosses to the web"), ("M4 nylock", 4, "stop plates"),
-    ("M4x12", 4, "M7 sleeve into the gearbox's tapped side holes"), ("M4x10", 4, "M8 sleeve into the gearbox's tapped side holes"),
-    ("M4x12", 8, "battery mount 1209 to the rear crossbar (its 4 included screws become spares)"), ("M4 nylock", 8, "battery mount"),
-    ("M4x12", 5, "Pinpoint spacer: 3 into the channel + 2 overhang corners"), ("M4 nylock", 5, "Pinpoint"), ("M4x14", 2, "Pinpoint corners thread-formed into the PETG spacer"),
-    ("M3x12", 2, "HuskyLens L-bracket flange through the DS plate"), ("M3 nylock", 2, "HuskyLens flange"),
-    ("M3x12", 6, "acrylic side plates -> foot legs (3 per side, from inside the box)"), ("M3 insert", 6, "foot legs"),
+    ("M4x16", 8, "flywheel plate pairs through 1313 hubs (counterbores outward, drill 1313 M4 holes 4.2 mm -> 2+6+2+5=15 mm, flush)"), ("M4 nylock", 8, "flywheel plate pairs"),
+    ("M4x45 BH", 2, "left shear-plate standoffs, FLIPPED: low-profile button-head + washer inboard (clears ball corridor), washer + nylock outboard"),
+    ("M4x50 BH", 2, "right shear-plate standoffs, FLIPPED: low-profile button-head + washer inboard (clears ball corridor), washer + nylock outboard"),
+    ("M4 nylock", 4, "shear-plate standoffs, outboard of the shear plates"),
+    ("M4x25", 5, "v111426zf: flywheel motor saddle ears through acrylic deck (0.8+7.65+6.35+0.8+5.0=20.6 mm -> M4x25 gives clean 4.4 mm engagement)"), ("M4 nylock", 5, "saddle bolts under the deck"),
+    ("M4x14", 3, "saddle ears into hand-tapped acrylic deck holes (no nut room under deck)"),
+    ("M4x14", 4, "goBILDA 3125 Servo Power Module into 4x hand-tapped M4 holes in acrylic deck (with washers)"),
+    ("M4x16", 1, "left intake stop plate front bolt to upright web (+ nylock)"), ("M4x20", 1, "v111426zf final review: left intake stop plate rear bolt at (140,136) + 2x M4 washers into 9.0 mm blind-tapped 1516-4008-0240 (8.0 mm engagement)"),
+    ("M4x75", 2, "v111426zf final review: right intake stop plate through 56 mm upright+boss stack with 1502-0006-0100 10 mm head spacers on BOTH bolts (front -> 9.0 mm for nylock; rear + 1x M4 washer -> 8.2 mm into 9.0 mm blind-tapped 1516-4008-0240)"), ("M4 nylock", 2, "stop plates (front bolt only; rear bolts thread into upper-stop standoffs)"),
+    ("M4x30", 8, "v111426zf: 36.4 mm cylindrical split-clamp collar pinch bolts across 20 mm split ears (2 each on M5, M6, M7 saddles & M8 shear plate, + 2 washers + nylock = 26.6 mm; M7 head on -X side)"), ("M4 nylock", 8, "M5-M8 split-clamp pinch bolts"),
+    ("M4x12 BH", 2, "v111426ze: shooter spring fixed 1501-0120 standoffs through acrylic side plates (inboard, + washer -> 4.85 mm into 12 mm standoff)"),
+    ("M4x6 BH", 2, "v111426zf: shooter spring fixed 1501-0120 standoff outboard spring-hook keepers (+ washer -> 5.20 mm in: 4.85+5.20=10.05 < 12 mm, zero collision)"),
+    ("M4x10 BH", 8, "8x M7/M8 rail clamp bolts (low-profile 2.2 mm head clears drive cans; consolidated with COTS->printed inserts using in-stock 2802-0004-0010)"),
+    ("M4x12", 4, "battery mount 1209 to rear crossbar (kit includes 4 -> spares)"), ("M4 nylock", 4, "battery mount"),
+    ("M4x12", 2, "intake lower hard-stop standoff bolts into upright (164,104) web holes + 2x M4 washers each (7.9 mm into 9.0 mm blind-tapped 1516-0320/-0430)"),
+    ("M4x12", 3, "Pinpoint spacer into mid cross-channel"), ("M4x20", 2, "Pinpoint overhang corners (8 body + 3.1 spacer + 5 nylock = 16.1 mm)"), ("M4 nylock", 5, "Pinpoint"),
+    ("M4x10 BH", 2, "Pinpoint corners thread-formed into PETG spacer (stops clear of solid channel web; uses in-stock 2802-0004-0010)"),
+    ("M3x20", 2, "HuskyLens L-bracket 5 mm flange through 6.35 mm acrylic DS plate + M3 washers + nylock"), ("M3 nylock", 2, "HuskyLens flange"),
+    ("M3x12", 6, "acrylic side plates -> foot legs (3 per side, from inside the box, with M3 washers)"), ("M3 insert", 6, "foot legs"),
     ("M3x20", 4, "foot base -> acrylic deck -> shroud flange (2 per side)"), ("M3 insert", 4, "shroud flanges"),
-    ("M4x10", 8, "flywheel motor saddles -> M5/M6 gearbox tapped holes (2 top + 2 front each)"),
-    ("M3x10", 4, "S3 servo ears (S1/S6 ears are drilled holes, counted above)"), ("M3 insert", 4, "S3 servo ears"),
+    ("M3x25", 1, "v111426zf: gecko1 fixed spring pin (18 mm 1502-0006-0180 spacer + M3 washer into 8.0 mm blind M3 insert on right shroud boss; taken from the M3x20 AMZ-B0FGV5FCBN 1120-pc kit — do NOT buy a 2nd kit)"), ("M3 insert", 1, "gecko1 fixed spring boss on right shroud"),
+    ("M3x10", 4, "S3 servo ears"), ("M3 insert", 4, "S3 servo ears"),
+    ("M3x10", 4, "S6 hood servo ears into cradle inserts"), ("M3 insert", 4, "S6 servo ears"),
+    ("M4x12", 4, "S1 servo guard cage tab to left intake upright front wall"), ("M4 nylock", 4, "S1 servo guard cage"),
+    ("M4x16", 8, "J-chute part4 front hangers to 1120 rail inner walls (6 mm hanger + 2.5 mm rail + nylock; clear of miter gears)"), ("M4 nylock", 8, "J-chute front hangers"),
     ("M3x12", 8, "J-chute seams (4 per seam, at |Y| 59.5)"), ("M3 insert", 8, "J-chute seams (part 1 splice + part 3 bosses)"),
-    ("M3x10", 2, "HuskyLens ears (pitched 38 deg; the builder cuts these holes, the driller only transfers axis-aligned ones)"), ("M3 insert", 2, "HuskyLens ears"),
-    ("M3x10", 3, "main switch plate"), ("M3 insert", 3, "main switch plate"),
+    ("M3x10", 2, "HuskyLens ears (pitched 38 deg)"), ("M3 insert", 2, "HuskyLens ears"),
+    ("M3x8", 3, "main switch plate into housing inserts (2.5 mm plate -> 5.5 mm into 5.7 mm insert)"), ("M3 insert", 3, "main switch plate"),
     ("M3x8", 8, "Color V3 + 2m Distance sensors (2 each)"), ("M3 insert", 8, "sensor pads"),
-    ("M4x16", 4, "right sign rails to the mid tower wall"), ("M4x60", 4, "left sign rails across the open tower channel through printed spacer tubes"), ("M4 nylock", 8, "sign rails"),
+    ("M4x16", 4, "right sign rails to the mid tower wall"), ("M4 nylock", 4, "right sign rails"),
+    ("M4x60", 2, "left top sign rail through spacer tubes into Expansion Hub plate top-tab inserts"), ("M4 insert", 2, "Expansion Hub plate top tab (upper left sign rail)"),
+    ("M4x60", 2, "left bottom sign rail through 3x M4 washers + spacer tubes into captive M4 square nuts in Expansion Hub plate (0.2 mm clear of hub)"),
+    ("M4 sq nut", 2, "captive pockets in Expansion Hub plate for lower left sign rail (sand 0.2 mm to sit flush in 2.8 mm plate)"),
     ("M4x8", 32, "drive quad blocks: 4 to the motor face + 4 to the channel each"),
-    ("M4x8", 40, "goBILDA channel-to-channel / bracket joints (allowance: ~20 joints x 2)"), ("M4 nylock", 40, "channel joints"),
+    ("M4x12", 40, "goBILDA channel-to-channel / bracket joints (2.5+2.5+5 nylock = 10 mm; ~20 joints x 2)"), ("M4 nylock", 40, "channel joints"),
+    ("M4 washer", 56, "1 under every screw head & nylock on cast acrylic (27: deck/standoffs/saddles/injector/spring pins) + 16 under M5-M8 split-clamp pinch bolt heads/nylocks + 6 head shims on left bottom sign rail + 7 head shims on 1516 blind-tapped intake stop bolts (M3 washers included in M3 kit)"),
 ]
 for _f, _q, _w in EXPLICIT:
     _fx[_f] += _q
     _why[_f].append(f"{_q} {_w}")
-FAST_SKU = {"M4x8": "2800-0004-0008", "M4x10": "2800-0004-0010", "M4x12": "2800-0004-0012", "M4x14": "2800-0004-0014",
-            "M4x16": "2800-0004-0016", "M4x20": "2800-0004-0020", "M4x25": "2800-0004-0025", "M4x35": "2800-0004-0035", "M4x40": "2800-0004-0040", "M4x45": "2800-0004-0045",
-            "M4x60": "2800-0004-0060", "M4 nylock": "2812-0004-0007", "M3x8": "2800-0003-0008", "M3x10": "2800-0003-0010",
-            "M3x12": "2800-0003-0012", "M3x16": "AMZ-B0FGV5FCBN", "M3x20": "AMZ-B0FGV5FCBN", "M3 nylock": "AMZ-B0CX16JZ6Z",
+FAST_SKU = {"M4x6 BH": "2802-0004-0006", "M4x8": "2800-0004-0008", "M4x10": "2800-0004-0010", "M4x10 BH": "2802-0004-0010", "M4x12": "2800-0004-0012", "M4x12 BH": "2802-0004-0012", "M4x14": "2800-0004-0014",
+            "M4x16": "2800-0004-0016", "M4x20": "2800-0004-0020", "M4x25": "2800-0004-0025", "M4x30": "2800-0004-0030", "M4x35": "2800-0004-0035",
+            "M4x45 BH": "2802-0004-0045", "M4x50 BH": "2802-0004-0050", "M4x60": "2800-0004-0060", "M4x75": "2800-0004-0075",
+            "M4 washer": "2801-0004-0008", "M4 sq nut": "2803-0007-0007", "M4 nylock": "2812-0004-0007",
+            "M3x8": "2800-0003-0008", "M3x10": "2800-0003-0010", "M3x12": "2800-0003-0012", "M3x16": "AMZ-B0FGV5FCBN",
+            "M3x20": "AMZ-B0FGV5FCBN", "M3x25": "AMZ-B0FGV5FCBN", "M3 nylock": "AMZ-B0CX16JZ6Z",
             "M4 insert": "AMZ-B07YSV66Y5", "M3 insert": "AMZ-B08K1BVGN9"}
 _PRF = {"__name__": "bom_prices", "__file__": os.path.join(HERE, "bom_prices.py")}
 exec(open(os.path.join(HERE, "bom_prices.py"), encoding="utf-8").read(), _PRF)
@@ -264,11 +303,19 @@ for _f in sorted(_fx, key=lambda k: (k[:2], len(k), k)):
     _src = (f"{_drill} from drilled holes" if _drill else "") + ("; " if _drill and _why[_f] else "") + "; ".join(w for w in _why[_f] if not w.startswith("COTS"))
     _vend = "goBILDA" if FAST_SKU[_f][:4].isdigit() else ("Amazon" if FAST_SKU[_f].startswith("AMZ") else "Ruthex (Amazon)")
     _item = {"M4 insert": "M4 heat-set insert, 8.1 mm long (5.6 mm hole)", "M3 insert": "M3 heat-set insert, 5.7 mm long (4.0 mm hole)",
-             "M4 nylock": "M4 nylon-insert lock nut", "M3 nylock": "M3 nylon-insert lock nut"}.get(_f, f"{_f.replace('x', ' x ')} mm socket head cap screw")
-    add("To Order", C3, "Hardware", _item, _vend, FAST_SKU[_f], _need, "CAD-derived (cad/tmp/drill.json + EXPLICIT list in build_bom_v12.py)",
+             "M4 nylock": "M4 nylon-insert lock nut", "M3 nylock": "M3 nylon-insert lock nut",
+             "M4 washer": "M4 flat washer, 8 mm OD (load spreader for acrylic + left sign-rail shims)",
+             "M4 sq nut": "M4 x 0.7 mm square nut, 7 x 7 mm (captive pockets in Expansion Hub plate)",
+             "M4x6 BH": "M4 x 6 mm low-profile button head screw (anchored shooter spring fixed standoffs, outboard keeper)",
+             "M4x10 BH": "M4 x 10 mm low-profile button head screw",
+             "M4x12 BH": "M4 x 12 mm low-profile button head screw (anchored shooter spring fixed standoffs, inboard)",
+             "M4x45 BH": "M4 x 45 mm low-profile button head screw (left shear-plate standoffs, flipped inboard)",
+             "M4x50 BH": "M4 x 50 mm low-profile button head screw (right shear-plate standoffs, flipped inboard)"}.get(_f, f"{_f.replace('x', ' x ')} mm socket head cap screw")
+    _status = "In Stock (Shared M3 Kit)" if _f == "M3x25" else "To Order"
+    add(_status, C3, "Hardware", _item, _vend, FAST_SKU[_f], _need, "CAD-derived (cad/tmp/drill.json + EXPLICIT list in build_bom_v12.py)",
         f"{_fx[_f]} in the CAD + {round(100 * (_need / _fx[_f] - 1))} % spares. {_src}".strip())
-add("To Order", C3, "Hardware", "M3 x 4 cup-point set screws (printed HTD pulleys, 2 per pulley)", "Amazon", "AMZ-B012T9JTTW", 26, "cad/pulleys/README.md (13 pulleys)",
-    "Grub screw on a REX flat through the captive-nut slot; M3 hex nuts from the M3 kit")
+add("To Order", C3, "Hardware", "M3 x 6 cup-point set screws (printed HTD pulleys, 2 per pulley)", "Amazon", "AMZ-B09NM4FPPT", 28, "cad/pulleys/README.md (13 pulleys + 16T backup)",
+    "v111426zf final review: M3x6 (replaces M3x4 which barely caught the r=5.4..8.0 mm captive nut); fully engages nut + clears every tooth root including 16T backup (r_root=9.69 mm); M3 hex nuts from AMZ-B0FGV5FCBN kit")
 
 # ---------------------------------------------------------------- 3b. wiring + charging (v12.6; runs from docs/06, lengths
 # chosen from what the vendors sell: each cable >= the estimated run; motors 5203 have 3.5 mm bullet leads + a JST-XH encoder header)
@@ -309,24 +356,24 @@ PRINT = {
     "gecko1_coaxial_swing_arm_on_m8": ("To Print", "Bambu PETG-CF (orange)", "Coaxial on the M8 shaft"),
     "gecko2_coaxial_swing_arm_": ("To Print", "Bambu PETG-CF (orange)", "Coaxial on J2"),
     "shooter_coaxial_swing_arm_": ("To CNC / Print", "6061 Al or PETG-CF", "Coaxial on the M6 axis (0 belt stretch)"),
-    "variable_pitch_exit_hood_full": ("To Print", "Bambu PETG (cyan)", "Hinge X=-116 coaxial with S6"),
+    "variable_pitch_exit_hood_full": ("To Print", "Bambu PETG-CF (black)", "v111426ze: stowable 159 mm offset flat hood (dn=+4, s=-14..+145) + twin 4.5x6 mm rear stiffening ribs (4.7x stiffer in PETG-CF, <0.5 mm bend); stows at 24 deg (size_Z=447.6 < 450 mm R102), pitches 62-80 deg in-match"),
     "g407_front_lip_blocker_gate": ("To Print", "Bambu PETG (crimson)", "Pivot (156,168) on the upright 14 mm hole"),
     "indexer_stopper_gate_3prong_fingers": ("To Print", "Bambu PETG (crimson)", "3 fingers through floor slits"),
     "intake_upright_bearing_and_stop_plate_": ("To Print", "Bambu PETG-CF", "Pivot bearing + upper stop pin; v12.6: 2x M4 to the upright web (right side through 2 printed bosses)"),
-    "turret_flywheel_motor_saddle_": ("To Print", "Bambu PETG-CF", "motor mount: sleeve over the M5/M6 gearbox, 4x M4 x 10 into its tapped holes (2 top, 2 front); 8 mm base ears, 4x M4 into the acrylic deck (through-bolts + nylocks; 3 hand-tapped holes in total where no nut fits)"),
-    "m7_intake_motor_clamp_saddle_left": ("To Print", "Bambu PETG-CF", "v12.6: cradle + sleeve over the M7 gearbox, 4x M4 x 12 into its tapped side holes (M7 was held by nothing)"), "m8_magazine_motor_clamp_saddle_right": ("To Print", "Bambu PETG-CF", ""),
+    "turret_flywheel_motor_saddle_": ("To Print", "Bambu PETG-CF", "v111426zf: true 36.4 mm cylindrical split-clamp collar (10..31 mm from face, 2x M4x30 + washers + nylock pinch bolts across 20 mm ears) on real 5203-2402-0003 32.7 mm barrel; 8 mm base ears bolt to acrylic deck (M4x25 through, M4x14 tapped)"),
+    "m7_intake_motor_clamp_saddle_left": ("To Print", "Bambu PETG-CF", "v111426zf: true 36.4 mm cylindrical split-clamp collar (10..31 mm from face, 2x M4x30 + washers + nylock pinch bolts, head on -X side) on real 5203-2402-0005 32.7 mm barrel; M4x10 BH on rail bolts"), "m8_magazine_motor_clamp_saddle_right": ("To Print", "Bambu PETG-CF", "Cradle + rail clamp for M8 (M4x10 BH on rail bolts)"),
     "odom_pod_": ("To Print", "Bambu PETG-CF", "Swingarm pod brackets: clamp both ends of each pod's 8 mm REX pivot shaft (REX holes); the pod body swings freely between them"), "pinpoint_v2_mount_plate": ("To Print", "Bambu PETG", "3.1 mm spacer under the Pinpoint: 100% infill around the holes (4 walls) so the M4 pilot holes thread-form cleanly"),
     "gobilda_12v_battery_": ("To Print", "Bambu PETG / TPU strap", ""), "rev_control_hub_mount_plate_right": ("To Print", "Bambu PETG", ""),
     "rev_expansion_hub_mount_plate_left": ("To Print", "Bambu PETG", ""), "main_power_switch_impact_guard_cage": ("To Print", "Bambu PETG-CF", ""),
-    "turret_servo_cradle_s6_hood": ("To Print", "Bambu PETG-CF", ""), "dfrobot_huskylens_mount_block": ("To Print", "Bambu PETG-CF", "L-bracket holding the HuskyLens pitched 38 deg nose-up (tags face the floor): 2x M3 inserts for the ears; 5 mm flange bolts to the DS plate's outboard face (2x M3 x 12 + nylocks)"),
-    "rev_main_power_switch_housing": ("To Print", "Bambu PETG-CF", "Switch plate on top (3x M3 inserts); body inside the cavity"),
+    "turret_servo_cradle_s6_hood": ("To Print", "Bambu PETG-CF", ""), "dfrobot_huskylens_mount_block": ("To Print", "Bambu PETG-CF", "L-bracket holding the HuskyLens pitched 38 deg nose-up (tags face the floor): 2x M3 inserts for the ears; 5 mm flange bolts to the acrylic DS plate's outboard face (2x M3 x 20 + M3 washers + nylocks)"),
+    "rev_main_power_switch_housing": ("To Print", "Bambu PETG-CF", "Switch plate on top (3x M3 inserts, M3 x 8); body inside the cavity"),
     "robot_sign_": ("To Print", "Bambu AMS multi-colour (red or blue + white)", "174 x 78 mm plate: 7.25 mm visible border inside the 3 mm rail lips (R403), 57.5 mm numerals, slide rails (R401-R403); red & blue .3mf"),
     "turret_side_plate_foot_bracket_": ("To Print", "Bambu PETG-CF", "L-bracket side plate <-> deck (v12.6: replaces the machined foot so the plate stays a flat 2D part)"),
-    "sign_rail_bolt_spacer_": ("To Print", "Bambu PETG-CF", "4 spacer tubes inside the left mid tower: the left sign rails bolt across the open channel to its far wall (M4 x 60)"),
-    "turret_ds_standoff_tube_": ("To Print", "Bambu PETG-CF", "11 mm OD standoff tubes shear plate -> side plate: M4 x 40 (left) / x 45 (right) through-bolts, nylock inboard of the side plate"),
-    "turret_side_plate_": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Flat 2D plate: 14.1 mm slip-fit bearing bores + concentric arc slot; 4.5 mm holes for the shear-plate standoff bolts. DXF in cad/LASER/"),
+    "sign_rail_bolt_spacer_": ("To Print", "Bambu PETG-CF", "4 spacer tubes inside the left mid tower: upper pair threads into Expansion Hub plate top-tab inserts (M4 x 60); lower pair uses 3x M4 washers under bolt head + captive M4 square nuts in Expansion Hub plate"),
+    "turret_ds_standoff_tube_": ("To Print", "Bambu PETG-CF", "11 mm OD standoff tubes shear plate -> side plate: FLIPPED M4 x 45 BH (left) / M4 x 50 BH (right) button-head + washer inboard (clears ball corridor), washer + nylock outboard"),
+    "turret_side_plate_": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Flat 2D plate: 14.1 mm slip-fit bearing bores + concentric arc slot + 3 mm inside-corner fillets; 4.5 mm holes for shear-plate standoff bolts. DXF in cad/LASER/"),
     "turret_outboard_double_shear_plate_": ("To Laser-cut", "Cast acrylic 1/4 in (6.35 mm), laser-cut", "Flat 2D plate (bosses replaced by printed standoff tubes); clearance holes only. DXF in cad/LASER/"),
-    "magazine_outboard_double_shear_plate_right": ("To Print", "Bambu PETG-CF (or CNC from 6061 block)", "Plate + square sleeve over the M8 gearbox; 4x M4 x 10 SHCS into the gearbox's tapped side holes hold it"),
+    "magazine_outboard_double_shear_plate_right": ("To Print", "Bambu PETG-CF (or CNC from 6061 block)", "v111426zf: J2 outer bearing plate + true 36.4 mm cylindrical split-clamp collar (6..31 mm from face, 2x M4x30 + washers + nylock pinch bolts across 20 mm ears) on real M8 5203-2402-0005 gearbox"),
     "s1_servo_guard_cage": ("To Print", "Bambu PETG-CF", "S1 mount + impact guard: S1's ears screw into its ribs (4x M3 inserts); its tab bolts to the upright's front wall"),
     "drive_motor_quad_block_mount_": ("To Order", "goBILDA 1201-0043-0002 Quad Block Pattern Mount", "Holds each drive motor inside the 1120 rail (motor face: 4x M4 x 8; to the channel walls: M4 x 8). Modelled as a placeholder block"),
     "s3_indexer_servo_bracket": ("To Print", "Bambu PETG-CF", "S3 L-bracket: flange on the mid cross-channel, 4x M3 inserts for S3's ears, spline clearance hole"),

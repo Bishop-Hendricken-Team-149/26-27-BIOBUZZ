@@ -243,6 +243,11 @@ for cname, cb, cbb in cots:
             for n, v in targets:
                 if "quad_block" in n and "5203" in cname:
                     continue      # motor face screws pass through: the block has explicit M4 clearance holes
+                # v111426zc: explicit M4 clearance holes modelled in builder (avoid broken edge / miter-gear / lost auto-drills)
+                if n == "s1_servo_guard_cage" and "intake_upright" in cname:
+                    continue
+                if n.startswith("j_chute_part4_front_hanger_") and "17hole_left" in cname:
+                    continue
                 if not (v[1][0] - 3 <= end[0] <= v[1][3] + 3 and v[1][1] - 3 <= end[1] <= v[1][4] + 3 and v[1][2] - 3 <= end[2] <= v[1][5] + 3):
                     continue
                 # contact: points just beyond the hole end (ring r 3.2 + centre) must be inside the custom part
@@ -413,6 +418,24 @@ for i in range(len(names)):
                 _blk = far_side_blocked(names[j], q, kn, -side_a, tb_)
             if _blk:
                 out.setdefault("skipped_no_head_room", []).append([names[i], names[j], _blk, [round(c_, 1) for c_ in q]])
+                continue
+            # v111426zc: custom<->custom insert half must also keep >= 1.5 mm solid wall all round at mid-insert depth (4 mm)
+            # (prevents inserts from blowing out into hollow cavities like rev_main_power_switch_housing or G409 roofs)
+            _jt = [m for m in range(3) if m != kn]
+            _jw_ok = True
+            for _jbody, _jsd, _jr in ((A[0], side_a, ra), (B[0], -side_a, rb)):
+                if _jr >= 1.95:
+                    for ang_ in range(0, 360, 45):
+                        qp = [q[m] + _jsd * 4.0 * AX[kn][m] for m in range(3)]
+                        qp[_jt[0]] += (_jr + 1.5) * math.cos(math.radians(ang_))
+                        qp[_jt[1]] += (_jr + 1.5) * math.sin(math.radians(ang_))
+                        if not inside(_jbody, qp):
+                            _jw_ok = False
+                            break
+                if not _jw_ok:
+                    break
+            if not _jw_ok:
+                out["skipped_joint_insert_wall"] = out.get("skipped_joint_insert_wall", 0) + 1
                 continue
             da, db_ = cyl(q0a, pa1, ra), cyl(q0b, pb1, rb)
             # v12.6: the key carries the clearance-side grip (wall the screw passes, <= the 8 mm hole) for the BOM

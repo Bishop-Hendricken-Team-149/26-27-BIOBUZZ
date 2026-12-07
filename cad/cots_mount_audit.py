@@ -80,7 +80,10 @@ for path, o in targets.items():
                 _t = sum((c[i] - _o[i]) * ax[i] for i in range(3))
                 c = tuple(_o[i] + _t * ax[i] for i in range(3))
                 L_ = abs(sum((hi[i] - lo[i]) * ax[i] for i in range(3)))
-                key = tuple(round(c[i] - ax[i] * sum(c[j] * ax[j] for j in range(3)), 0) for i in range(3))
+                # v111426zc: include midpoint along the axis (5 mm bin) so opposing tapped holes on opposite faces of a
+                # 5203 gearbox (e.g. M8 top vs bottom, front vs rear) do not merge into one key
+                _along = round(sum(c[j] * ax[j] for j in range(3)) / 5.0)
+                key = tuple(round(c[i] - ax[i] * sum(c[j] * ax[j] for j in range(3)), 0) for i in range(3)) + (_along,)
                 if key not in holes or holes[key][2] < L_:
                     holes[key] = (c, ax, L_, g.radius * 10)
     paths, into = 0, set()
@@ -104,5 +107,33 @@ for path, o in targets.items():
         if hit:
             paths += 1
             into.add(hit.split("+")[-1][-45:])
+    # v111426ze: real 5203-2402-0003/0005 motors have a smooth 36 mm cylindrical gearbox (no side M4 holes)
+    # and mount via cylindrical split-clamp collars (r 18.0..18.5 mm bore + >=2 M4 pinch bolts across the split).
+    clamp_into = []
+    if "gobilda_5203_motor" in path.lower() and paths == 0:
+        # Motor bbox center in XZ (for Y-axis motors M5-M8)
+        mbb = o.boundingBox
+        mcx, mcz = (mbb.minPoint.x + mbb.maxPoint.x) * 5.0, (mbb.minPoint.z + mbb.maxPoint.z) * 5.0
+        my0, my1 = mbb.minPoint.y * 10.0, mbb.maxPoint.y * 10.0
+        for key, cb, cbb in allb:
+            if "HIVE_QUEEN_v12_Remediation" not in key:
+                continue
+            if cbb[4] < my0 - 1 or cbb[1] > my1 + 1 or cbb[3] < mcx - 25 or cbb[0] > mcx + 25 or cbb[5] < mcz - 25 or cbb[2] > mcz + 25:
+                continue
+            has_bore, pinch = False, 0
+            for f in cb.faces:
+                g = f.geometry
+                if g.surfaceType != 1:
+                    continue
+                rad = g.radius * 10.0
+                if 18.0 <= rad <= 18.6 and abs(g.axis.y) > 0.95:
+                    if math.hypot(g.origin.x * 10 - mcx, g.origin.z * 10 - mcz) < 10.0:
+                        has_bore = True
+                elif 2.0 <= rad <= 2.5 and abs(g.axis.x) > 0.95:
+                    pinch += 1
+            if has_bore and pinch >= 2:
+                clamp_into.append(cb.name)
+                paths += pinch // 2
+                into.add("CLAMP:" + cb.name)
     res[path[-70:]] = {"holes": len(holes), "screw_paths": paths, "into": sorted(into)[:4]}
 result = res

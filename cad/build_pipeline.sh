@@ -42,14 +42,15 @@ PY
 [ "$MODE" = "check" ] && { step "check done (no exports, not saved)"; exit 0; }
 step "laser";   fus cad/export_laser.py 400 cad/tmp/laser.json
 python -c "import json,sys;d=json.load(open('cad/out/laser_export.json'));bad=[k for k,v in d.items() if not (isinstance(v,dict) and v['flat_2d'] and v['dxf'] and v['step'])];print('LASER',len(d),'bad',bad);sys.exit(1 if bad or len(d)!=5 else 0)" || { echo "LASER EXPORT FAILED - not saving"; exit 1; }
-(cd "$SCR" && uv run -q --with ezdxf --with shapely python "$R/cad/laser_dxf_check.py") > cad/tmp/laser_dxf_check.txt 2>&1
+(cd "$SCR" && uv run -q --with ezdxf --with shapely python "$R/cad/laser_dxf_check.py") > cad/tmp/laser_dxf_check.txt 2>&1 || { echo "LASER DXF CHECK FAILED"; cat cad/tmp/laser_dxf_check.txt; exit 1; }
+(cd "$SCR" && uv run -q --with ezdxf --with matplotlib python "$R/cad/package_laser.py") || { echo "LASER PACKAGE FAILED"; exit 1; }
 step "mass";    fus cad/mass_cg_v12.py 600 cad/tmp/mass.json; cp cad/tmp/mass.json cad/out/v12_mass_cg.json
 if [ "${RENDER:-0}" = "1" ]; then step "render"; fus cad/render_v12.py 600 cad/tmp/render.json; fi
 step "export";  fus cad/export_v12.py 1700 cad/tmp/export.json
 (cd "$SCR" && uv run -q --with trimesh --with lxml --with networkx --with numpy python "$R/cad/build_sign_3mf.py") > cad/tmp/sign.log 2>&1
 fus cad/pipeline/extract_parts.py 400 cad/tmp/extract.json
-(cd "$SCR" && uv run -q --with openpyxl python "$R/cad/build_bom_v12.py") > cad/tmp/bom.log 2>&1; tail -2 cad/tmp/bom.log
-python cad/build_guide_v12.py | tail -1
+(cd "$SCR" && uv run -q --with openpyxl python "$R/cad/build_bom_v12.py") > cad/tmp/bom.log 2>&1 || { echo "BOM FAILED"; cat cad/tmp/bom.log; exit 1; }; tail -2 cad/tmp/bom.log
+python cad/build_guide_v12.py | tail -1 || { echo "BUILD GUIDE FAILED"; exit 1; }
 (cd "$SCR" && uv run -q --with trimesh --with lxml --with networkx --with numpy python "$R/cad/print_audit.py") > cad/tmp/print.json 2>&1
 python -c "import json,sys;d=json.load(open('cad/tmp/print.json'));print('PRINT',d['files'],d['ok'],d['problems']);sys.exit(0 if d['files']==d['ok'] else 1)" || { echo "PRINT FAILED - not saving"; exit 1; }
 step "save";    fus cad/finalize_v12.py 900 cad/tmp/finalize.json

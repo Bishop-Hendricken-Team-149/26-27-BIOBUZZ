@@ -40,11 +40,23 @@ public class Shooter {
     }
 
     /**
-     * S3 closed + S6 hood at the default setpoint. Called in INIT (R103.B: an OpMode may pre-position
-     * servos in INIT, robot then stays still -- never during the AUTO->TELEOP transition, G403) and
-     * again at the first legal loop.
+     * S3 closed + S6 hood STOWED at 24 deg for R102 (18 in starting cube: Z_max = 441.3 mm).
+     * Called in INIT (R103.B: an OpMode may pre-position servos in INIT, robot then stays still --
+     * never during the AUTO->TELEOP transition, G403). Once enabled in match, update() pitches S6
+     * to the active shooting angle (62-80 deg).
      */
     public void applyStartPositions() {
+        hw.indexerGate.setPosition(ServoLimits.indexer(RobotConstants.INDEXER_CLOSED));
+        hw.hoodPitch.setPosition(ServoLimits.hood(RobotConstants.HOOD_STOW_POS));
+        indexerOpen = false;
+    }
+
+    /**
+     * Active match start: close S3 and pitch S6 straight to the active shooting angle (never
+     * commanding the 24 deg R102 stow position once the match is live, avoiding a brief downward
+     * hood twitch on TeleOp loop 1 after AUTO).
+     */
+    public void applyActiveStartPositions() {
         hw.indexerGate.setPosition(ServoLimits.indexer(RobotConstants.INDEXER_CLOSED));
         hw.hoodPitch.setPosition(ServoLimits.hood(setpoint.hood));
         indexerOpen = false;
