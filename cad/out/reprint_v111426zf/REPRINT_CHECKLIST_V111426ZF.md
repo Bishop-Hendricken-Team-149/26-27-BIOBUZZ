@@ -167,3 +167,20 @@ Bundle ready to hand straight to the laser shop: **`cad/LASER/FTC149_laser_cut_a
 - [ ] `149_shooter_side_plate_LEFT_QTY2.dxf` (`240.0 × 171.7 mm`, QTY 2) — extended counter-wheel arc slot (`+3.7 mm`) + new `4.5 mm` spring-pin hole at `(-76, 300)`
 - [ ] `149_shooter_side_plate_RIGHT_QTY2.dxf` (`240.0 × 171.7 mm`, QTY 2) — extended counter-wheel arc slot (`+3.7 mm`) + new `4.5 mm` spring-pin hole at `(-76, 300)`
 - [ ] `149_shear_plate_RIGHT_QTY2.dxf` (`224.0 × 115.7 mm`, QTY 2) — extended counter-wheel arc slot (`+3.7 mm`)
+
+---
+
+## 6. NEW Printed Hardware Kit (Replaces `$28.67` in goBILDA Standoffs, Spacers & Acrylic Washers!)
+
+Drop ONE file into Bambu Studio and print in **PETG-CF or PLA+ at 100% infill** (`~16 g` total, `139 × 62 mm` footprint, ~25 min):
+
+- [ ] **`cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLATE.3mf`** *(all 49 pieces pre-arranged on 1 plate!)*
+  * `2× shooter_spring_pin_sleeve_12mm.3mf` (`4.3 ID × 6.5 OD × 12 mm` — use w/ `M4×25` + nylock)
+  * `1× gecko1_spring_pin_sleeve_18mm.3mf` (`3.3 ID × 6.0 OD × 18 mm` — use w/ `M3×25` + M3 washer)
+  * `2× right_stop_plate_head_spacer_10mm.3mf` (`4.3 ID × 8.0 OD × 10 mm` — front `M4×75` external head spacer)
+  * `2× intake_upper_stop_sleeve_24mm.3mf` (`4.3 ID × 8.0 OD × 24 mm` — use w/ `M4×40` L / `M4×90` rod R + nylocks)
+  * `1× intake_lower_stop_sleeve_left_32mm.3mf` (`4.3 ID × 10.0 OD × 32 mm` — use w/ `M4×40` + nylock flush at `Y=95`)
+  * `1× intake_lower_stop_sleeve_right_75mm.3mf` (`4.3 ID × 10.0 OD × 75 mm` — use w/ `M4` threaded rod + 2 nylocks)
+  * `40× acrylic_m4_washer_1mm.3mf` (`4.3 ID × 9.0 OD × 1.0 mm` — for cast acrylic & left sign shims ONLY; keep **metal** M4 washers on the 8× M5–M8 motor clamp pinch bolts!)
+
+See **`docs/09_LEGO_ASSEMBLY_MANUAL.md`** / **`docs/HIVE_QUEEN_149_LEGO_ASSEMBLY_MANUAL.pdf`** for the full 30-step screw-by-screw guide and delta buy list.

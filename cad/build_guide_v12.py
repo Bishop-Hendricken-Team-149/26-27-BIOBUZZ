@@ -101,7 +101,7 @@ A("* **Heat-set inserts** go only into printed parts: M4 x 8.1 into the 5.6 mm h
 A("* **Fasteners** are counted from the CAD (BOM section 'Hardware'); each row says where its screws go. Through-bolts get nylock nuts "
   "(plus flat washers on acrylic). Use blue threadlocker ONLY on metal-to-metal set screws, REX hub clamps, and 5203 gearbox screws — "
   "**never on acrylic**.")
-A("* **REX shafts:** cut to the lengths in the BOM's shaft row (cut plan from the shop inventory); deburr the ends so bearings and couplers slide on. Intake hard stops use goBILDA 1516 8 mm REX M4 standoffs bolted directly into existing upright M4 holes (`1516-4008-0240`, `-0320`, `-0430`) — no loose cut pins.")
+A("* **REX shafts:** cut to the lengths in the BOM's shaft row (cut plan from the shop inventory); deburr the ends so bearings and couplers slide on. Intake hard stops use EITHER goBILDA 1516 8 mm REX M4 standoffs (`1516-4008-0240`, `-0320`, `-0430`) OR the verified 100%-infill printed sleeve + steel through-screw kit in `cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLATE.3mf` (see `docs/09_LEGO_ASSEMBLY_MANUAL.md` / `docs/HIVE_QUEEN_149_LEGO_ASSEMBLY_MANUAL.pdf` for the 30-step screw-by-screw visual instructions).")
 A("* **Printed HTD pulleys:** an M3 nut goes in each captive slot before the grub screw; tighten the cup-point screw on a REX flat.")
 A("")
 A("## 5. Assembly order")
