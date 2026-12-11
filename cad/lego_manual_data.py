@@ -83,13 +83,16 @@ STEPS = [
         "screws": [
             ("M4x16 SHCS", "8", "3 mm", "4 per side through INNER wall of front rails at (152,32), (160,40), (160,56), (168,32)", "M4 nylock inside rail · NO Loctite"),
         ],
-        "warning": ("TRAP", "ORDER TRAP #1: You MUST bolt j_chute_part4_front_hanger_left & _right now! Once the front drive axles & miter gears go in (Step 5), these 8 holes are completely blocked."),
+        "warning": ("TRAP", "ORDER TRAP #1: You MUST bolt j_chute_part4_front_hanger_left & _right now! Once the front drive axles & miter gears go in (Step 5), these 8 holes are completely blocked. NOTE: part4 takes ZERO heat-set inserts — the 4 vertical holes take M4x16 + nylock to the rail, and the 3 horizontal holes are 3.4 mm clearance holes for Step 14!"),
         "steps": [
-            "Check that each hanger already has its M3 heat-set inserts pressed into the inboard lap flange (faces the center corridor).",
-            "Hold j_chute_part4_front_hanger_left against the INNER wall of the left rail with its 1.5 mm circular recess centered around the front axle bore at (168, 48).",
-            "Drive 4x M4x16 SHCS per side through the 4 holes (152,32), (160,40), (160,56), (168,32) and tighten onto M4 nylocks inside the rail.",
+            "Hold j_chute_part4_front_hanger_left against the INNER wall of the left 17-hole rail with its 1.5 mm circular recess centered around the front axle bore at (168, 48).",
+            "Drive 4x M4x16 SHCS per side through the 4 vertical 4.5 mm holes at (152,32), (160,40), (160,56), (168,32) and tighten onto M4 nylocks inside the rail.",
+            "Leave the 3 horizontal 3.4 mm clearance holes on the inward lip open — in Step 14, 3x M3x12 screws per side will drop TOP-DOWN through them into Ruthex M3 inserts pressed into j_chute_part3_front_ramp.",
         ],
-        "images": [("step_02b_miter_closeup.png", "Step 3 Detail — Front hanger mounted around the front axle bore (shown with Step 5 miter clearing it)")],
+        "images": [
+            ("jchute_hanger_inserts_closeup.png", "Step 3 Exact Hole Map — part4 takes ZERO inserts (4x M4x16+nylock to rail; 6x M3 inserts go in part3!)"),
+            ("step_02b_miter_closeup.png", "Step 3 Clearance Check — Front hanger clearing the Step 5 front axle & miter gear"),
+        ],
     },
 
     # =====================================================================
@@ -370,18 +373,21 @@ STEPS = [
         "screws": [
             ("M3x12 SHCS", "8", "2.5 mm", "4 at Seam A (part1<->part2 splice) + 4 at Seam B (part2<->part3 bosses)", "Into 8x Ruthex M3 inserts"),
             ("M3x8 SHCS", "2", "2.5 mm", "lipColor V3 sensor onto j_chute_part3 front-left pad", "Into printed M3 inserts"),
-            ("M3x12 SHCS", "4", "2.5 mm", "Lap j_chute_part3 front arms onto Step 3 pre-mounted part4 hangers (2/side)", "Into part4 M3 inserts"),
+            ("M3x12 SHCS", "6", "2.5 mm", "TOP-DOWN through Step 3 part4 hanger 3.4 mm lap holes (3/side) into part3 front arms", "Into 6x Ruthex M3 inserts pressed into part3 arms!"),
             ("M4x10 BH", "2", "2.5 mm", "j_chute_part1 rear collar to upper rear crossbar (Z=192)", "Into part1 M4 inserts"),
             ("M4x16 SHCS", "2", "3 mm", "j_chute_part2 mid saddle onto mid cross-channel", "M4 nylock inside channel"),
         ],
-        "warning": None,
+        "warning": ("WARN", "WHERE THE 6x HANGER M3 INSERTS GO: Press 3x Ruthex M3 inserts into EACH horizontal side arm of j_chute_part3_front_ramp (4.0 mm holes) — NOT into part4! Then drive 6x M3x12 TOP-DOWN through part4 into part3."),
         "steps": [
             "On the bench, bolt j_chute_part1 + part2 + part3 together using 4x M3x12 at Seam A and 4x M3x12 at Seam B (verify the ball track seams feel completely smooth inside!).",
-            "Bolt lipColor V3 onto j_chute_part3's front-left pad using 2x M3x8 SHCS.",
-            "Lower the chute into the chassis: bolt part3's front arms onto Step 3's part4 hangers (4x M3x12), rear collar to upper crossbar (2x M4x10 BH), and mid saddle (2x M4x16 + nylock).",
+            "Verify 6x Ruthex M3 inserts (3 left, 3 right) are pressed into j_chute_part3's horizontal side arms, and bolt lipColor V3 onto part3's front-left pad using 2x M3x8 SHCS.",
+            "Lower the chute into the chassis: slide part3's arms UNDER Step 3's part4 hangers, drive 6x M3x12 TOP-DOWN through part4 into part3's inserts, bolt rear collar (2x M4x10 BH), and mid saddle (2x M4x16 + nylock).",
             "Slide indexer_stopper_gate_3prong_fingers onto its REX shaft below part2 (3 fingers centered in floor slits) and engage S3's 4001 coupler (leave loose for Step 25).",
         ],
-        "images": [("step_07_s3_jchute.png", "Step 14 — Complete 5-piece bolted J-chute with lipColor V3 and 3-prong indexer gate")],
+        "images": [
+            ("step_07_s3_jchute.png", "Step 14 — Complete 5-piece bolted J-chute with lipColor V3 and 3-prong indexer gate"),
+            ("jchute_hanger_inserts_closeup.png", "Step 14 Detail — 6x M3x12 drop top-down through part4 into part3's 6x Ruthex M3 inserts"),
+        ],
     },
     {
         "num": "15",
