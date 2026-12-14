@@ -317,7 +317,13 @@ html = f"""<!DOCTYPE html>
   .chk-btn.checked {{ background: #16a34a; border-color: #16a34a; color: #fff; }}
   .qty-ctrl {{ display: flex; align-items: center; gap: 4px; font-size: 0.76rem; font-weight: 700; }}
   .qty-ctrl button {{ padding: 2px 7px; font-size: 0.8rem; }}
-  .copy-btn {{ padding: 4px 7px; font-size: 0.7rem; color: var(--muted); }}
+  .copy-btn {{
+    padding: 4px 8px; font-size: 0.72rem; font-weight: 700; color: var(--fg);
+    background: var(--panel); border: 1px solid var(--bd); border-radius: 6px;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    transition: 0.14s ease;
+  }}
+  .copy-btn:hover {{ border-color: var(--acc); color: #60a5fa; transform: translateY(-1px); }}
   .modal {{
     display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.86);
     z-index: 999; align-items: center; justify-content: center; padding: 18px;
@@ -728,7 +734,7 @@ function render() {{
                 <span>${{c}}/${{it.qty}}</span>
                 <button onclick="stepQty('${{it.id}}', 1)">+</button>
               </div>` : ''}}
-            <button class="copy-btn" title="Copy .3mf path" onclick="copyPath('${{it.file}}')">📋 .3mf</button>
+            <a class="copy-btn" href="https://github.com/${{GH_REPO}}/blob/${{GH_BRANCH}}/${{encodeURI(it.file)}}" target="_blank" rel="noopener noreferrer" title="Open ${{it.file}} on GitHub">↗ .3mf</a>
           </div>
         </div>
       </div>`;
