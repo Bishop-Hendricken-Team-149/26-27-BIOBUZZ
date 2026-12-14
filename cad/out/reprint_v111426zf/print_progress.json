@@ -1,6 +1,20 @@
 {
   "version": "v111426zf",
-  "updated_at": "2026-12-14T00:00:00Z",
-  "updated_by": "initial",
-  "counts": {}
+  "updated_at": "2026-12-14T20:54:21.825Z",
+  "updated_by": "Danu",
+  "counts": {
+    "j_chute_part1_upper_wall": 1,
+    "j_chute_part4_front_hanger_right": 1,
+    "j_chute_part4_front_hanger_left": 1,
+    "j_chute_part3_front_ramp": 1,
+    "j_chute_part2_bend_lower_ramp": 1,
+    "rev_expansion_hub_mount_plate_left": 1,
+    "rev_control_hub_mount_plate_right": 1,
+    "g407_front_lip_blocker_gate": 1,
+    "shooter_coaxial_swing_arm_left": 1,
+    "shooter_coaxial_swing_arm_right": 1,
+    "robot_sign_plate_149_blue": 2,
+    "robot_sign_plate_149_red": 2,
+    "ALL_PRINTED_HARDWARE_KIT_PLATE": 1
+  }
 }
