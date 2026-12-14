@@ -1,5 +1,6 @@
 # HIVE-QUEEN (FTC 149) — Complete 3D-Print, Reprint & Recut Master Checklist (`v111426zf`)
 
+**Interactive Print Tracker (Team-Synced on GitHub!):** Open **`PRINT_TRACKER_V111426ZF.html`** locally OR via GitHub Pages (`https://bishop-hendricken-team-149.github.io/26-27-BIOBUZZ/cad/out/reprint_v111426zf/PRINT_TRACKER_V111426ZF.html` after enabling *Settings → Pages → Branch: `master` / root*). Progress auto-loads from **`print_progress.json`**; click **`🔑 GitHub Token`** once (fine-grained token scoped *only* to `Contents: Read & Write` on `26-27-BIOBUZZ`, saved locally in your browser) to use 1-click **`☁ Sync to GitHub`**, or use **Export JSON** + GitHub Desktop!  
 **Complete Catalog:** Every single 3D-printed part on **`HIVE QUEEN v111426zf`** — **all 61** robot & pulley `.3mf` files (`77` physical pieces incl. multi-qty wheels/pulleys/signs) + **49-piece** printed hardware kit (`ALL_PRINTED_HARDWARE_KIT_PLATE.3mf`), all verified watertight (`print_audit.py`: `61/61` OK on a 256 × 256 mm Bambu plate).  
 **Diff Baseline:** Already-printed `v111426n` (`git 6e47eb2`) — every row explicitly shows whether it is **`MUST PRINT (NEW / CHANGED)`**, **`REWORK OK (from v111426n)`**, or **`UNCHANGED (KEEP from v111426n)`**, plus its exact **Required / Recommended Material**.
 
