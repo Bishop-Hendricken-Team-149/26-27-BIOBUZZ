@@ -65,6 +65,11 @@ All files are in `cad/3MF/v12/` (one `.3mf` per part, exported in robot assembly
 
 Print the **blue sign** too: R401 needs the team number in both alliance colours, so print `robot_sign_plate_149_red.3mf` and `robot_sign_plate_149_blue.3mf` (they slide into the same rails).
 
+**PLA / PLA+ vs. PETG-CF / PETG 3-Tier Guide (1-spool PETG-CF budget option):**
+* **Tier 1 — MUST be PETG-CF (or PETG) — DO NOT use PLA (5 parts, ~450 g total):** `turret_flywheel_motor_saddle_left_m5`, `turret_flywheel_motor_saddle_right_m6`, `m7_intake_motor_clamp_saddle_left`, `magazine_outboard_double_shear_plate_right`, and `htd5m_16t_9mm_rex8.3mf` (hot 5203 motor cans & high-RPM set-screw preload make PLA creep/loosen!).
+* **Tier 2 — Strongly prefer PETG-CF (1 part) / PETG or PLA+ (4 exterior impact parts):** `variable_pitch_exit_hood_full` (PETG-CF best; fallback PLA+ 5 walls/50 % + spare), `s1_servo_guard_cage`, `main_power_switch_impact_guard_cage`, `asymmetrical_funnel_wing_left_long` / `_right_short`.
+* **Tier 3 — PLA / PLA+ is 100 % fine (everything else!):** all 5 J-Chute pieces (actually lower friction in PLA!), both magazine shrouds, both REV hub mount plates, both G409 deck shed shields, foot brackets, S3/S6 servo mounts, odom cradles, switch housing, standoff tubes, HuskyLens block, signs, and the 49-pc `ALL_PRINTED_HARDWARE_KIT_PLATE.3mf` (5x intake compliant wheels remain TPU 95A).
+
 ## 3. Laser-cut acrylic plates
 
 | Plate | Stock | Outline (mm) | Holes | Flat 2D | Files |

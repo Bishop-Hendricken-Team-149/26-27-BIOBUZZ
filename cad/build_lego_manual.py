@@ -62,7 +62,11 @@ def build_markdown():
     A("1. **Heat-Set Inserts (Printed Parts ONLY — NEVER Acrylic):** Press Ruthex `M4 × 8.1` into every `5.6 mm` hole (`39` total) and `M3 × 5.7` into every `4.0 mm` hole (`45` total). Iron temp: `250–260 °C` (PETG/PETG-CF) or `200–210 °C` (PLA+).")
     A("2. **Cast Acrylic Deck Tapping:** Hand-tap the 9 × `3.3 mm` holes in `149_turret_deck_QTY1` to `M4 × 0.7` using **soapy water ONLY** (NEVER oil, solvent, CA glue, or Loctite near cast acrylic!).")
     A("3. **Printed HTD Pulleys:** Drop **2 × M3 standard hex nuts** (from `B0FGV5FCBN`) into each pulley's slots and start **2 × `M3 × 6` set screws** (`B09NM4FPPT`).")
-    A("4. **Hex-Key & Fastener Color Code:**")
+    A("4. **Filament Choice (PETG-CF vs. PLA / PLA+ — 1-Spool Budget Option):**")
+    A("   * **MUST BE PETG-CF (or PETG) — DO NOT USE PLA (5 parts, ~450 g total):** `turret_flywheel_motor_saddle_left_m5`, `_right_m6`, `m7_intake_motor_clamp_saddle_left`, `magazine_outboard_double_shear_plate_right`, and `htd5m_16t_9mm_rex8.3mf` (hot 5203 motor cans & high-RPM set-screw preload make PLA creep/loosen!).")
+    A("   * **STRONGLY PREFER PETG-CF (1 part) / PETG or PLA+ (4 exterior impact parts):** `variable_pitch_exit_hood_full` (PETG-CF best; fallback PLA+ 5 walls/50% + spare) · `s1_servo_guard_cage`, `main_power_switch_impact_guard_cage`, `asymmetrical_funnel_wing_left_long/_right_short` (avoid plain brittle PLA on collisions).")
+    A("   * **PLA / PLA+ IS 100% FINE (all remaining parts!):** All 5 J-Chute pieces (actually lower friction in PLA!), both magazine shrouds, both REV hub plates, both G409 shed shields, foot brackets, S3/S6 servo mounts, odom cradles, switch housing, standoff tubes, HuskyLens block, signs, and all 49 pcs in `ALL_PRINTED_HARDWARE_KIT_PLATE.3mf` (5× intake compliant wheels remain TPU 95A).")
+    A("5. **Hex-Key & Fastener Color Code:**")
     A("   * **`M4 SHCS` (`3 mm` hex key):** Standard structural bolts (`2800-0004-*`).")
     A("   * **`M4 BH` (`2.5 mm` hex key):** Low-profile button heads (`2802-0004-*`) where head height clears drive motors or 92 mm NECTAR balls.")
     A("   * **`M3 SHCS` (`2.5 mm` hex key):** Sensors, servos, acrylic feet, J-chute seams, deck guards, REV hubs (`B0FGV5FCBN`).")
@@ -332,10 +336,32 @@ def draw_buy_and_kit_page(c, total_pages):
 
 
 def draw_prep_and_explainer_page(c, total_pages):
-    draw_header(c, "PREP", "0", "STEP 0 — BENCH PREP & PRINTED-SLEEVE GUIDE",
-                "Bench Prep Rules & How Printed Sleeves Over Steel Screws Work",
-                "Complete heat-set inserts, soapy-water acrylic tapping, and pulley captive nuts before Step 1", 3, total_pages)
-    draw_image_fit(c, os.path.join(IMG_DIR, "printed_sleeves_and_washers_explainer.png"), 20, 26, 752, PAGE_H - 92, border=True)
+    draw_header(c, "PREP", "0", "STEP 0 — BENCH PREP, FILAMENT TIERS & PRINTED SLEEVES",
+                "Material Rules (PETG-CF vs. PLA+) & How Printed Sleeves Over Steel Screws Work",
+                "Only 5 parts MUST be PETG-CF/PETG (4 motor clamps + 16T pulley); PLA/PLA+ is 100% fine for J-chute, shrouds, mounts & sleeves!", 3, total_pages)
+    # Compact 3-tier filament strip across the top
+    y_bar = PAGE_H - 118
+    tiers = [
+        (20, 244, RED_BG, RED_BD, "#991B1B", "MUST BE PETG-CF / PETG (NO PLA — 5 parts)",
+         "M5/M6/M7/M8 motor split-clamps + 16T backup pulley (hot motor cans creep PLA!)"),
+        (272, 244, AMBER_BG, AMBER_BD, "#92400E", "PREFER PETG-CF / PETG / PLA+ (5 parts)",
+         "Exit hood (PETG-CF best; PLA+ 5w/50% fallback) + S1/Switch cages + Funnel wings"),
+        (524, 248, GREEN_BG, GREEN_BD, "#166534", "PLA / PLA+ IS 100% FINE (Everything Else!)",
+         "5x J-Chute (slides better!), shrouds, hub plates, cradles, mounts, sheds & 49-pc kit"),
+    ]
+    for tx, tw, bg, bd, fg, hdr, body in tiers:
+        c.setFillColor(bg)
+        c.setStrokeColor(bd)
+        c.setLineWidth(1.0)
+        c.roundRect(tx, y_bar, tw, 52, 5, fill=1, stroke=1)
+        c.setFillColor(colors.HexColor(fg))
+        c.setFont("Helvetica-Bold", 7.6)
+        c.drawString(tx + 7, y_bar + 39, hdr)
+        c.setFillColor(SLATE)
+        c.setFont("Helvetica", 7.2)
+        for li, ln in enumerate(wrap_text(c, body, "Helvetica", 7.2, tw - 14)):
+            c.drawString(tx + 7, y_bar + 27 - li * 9.5, ln)
+    draw_image_fit(c, os.path.join(IMG_DIR, "printed_sleeves_and_washers_explainer.png"), 20, 24, 752, y_bar - 32, border=True)
     c.showPage()
 
 
