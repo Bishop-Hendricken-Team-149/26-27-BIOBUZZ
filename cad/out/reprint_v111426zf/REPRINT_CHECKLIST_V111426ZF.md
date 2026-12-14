@@ -5,11 +5,18 @@
 
 ---
 
-## Visual Catalog (All 35 Diffed Robot Parts vs. `v111426n`)
+## Visual Catalogs (Complete 61/61 Robot Parts + 49-Piece Printed Hardware Plate)
 
-![HIVE QUEEN v111426zf Reprint Sheet](./_REPRINT_SHEET.png)
+### Sheet 1 of 2 — All 35 Changed / New Parts vs. `v111426n` (Color-Coded by Filament Tier)
+![HIVE QUEEN v111426zf Sheet 1 — Changed and New Parts](./_REPRINT_SHEET.png)
 
-> **Note on image colors:** `variable_pitch_exit_hood_full` is rendered cyan in the image from an earlier label, but print it in **PETG-CF** (Tier 2A). Parts labeled PETG-CF in the image that are listed in Tier 3 below (like the 5 J-Chute pieces) are **100% fine in PLA / PLA+**.
+### Sheet 2 of 2 — All 21 Unchanged Parts + All 5 Printed HTD Pulleys (Full 61/61 Coverage!)
+![HIVE QUEEN v111426zf Sheet 2 — Unchanged Parts and Pulleys](./_UNCHANGED_AND_PULLEYS_SHEET.png)
+
+### Bonus Plate — Optional 49-Piece Printed Hardware Kit (`ALL_PRINTED_HARDWARE_KIT_PLATE.3mf`)
+![HIVE QUEEN v111426zf Printed Hardware Kit Plate](../../../docs/assembly_images/printed_hardware_plate_preview.png)
+
+> **Color Key across both sheets:** **Dark Charcoal** = `PETG-CF (REQUIRED — NO PLA)` · **Steel Slate** = `PETG-CF (REC)` (exit hood) · **Sky Blue** = `PETG / PLA+` (exterior impact & swing arms) · **Green / Amber / Violet / Light Blue** = `PLA+ / PLA OK` (Tier 3!) · **Red / Blue Signs** = `PLA (AMS Multi-Color)` · **Crimson Wheels** = `TPU 95A (REQUIRED)`.
 
 ---
 

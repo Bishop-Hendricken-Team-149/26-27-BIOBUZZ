@@ -1,9 +1,24 @@
 import sys
 import numpy as np, trimesh, pyvista as pv
-FIL = {"PETG-CF (amber)": ("#F2A33A", 1.0, "#5a3a08"), "PETG (violet)": ("#A78BFA", 1.0, "#3b2a78"),
-       "PETG (clear blue)": ("#8EC9EE", 0.7, "#1d4f73"), "PETG-CF": ("#4A5157", 1.0, "#c9d1d8"),
-       "PETG": ("#94A3B8", 1.0, "#334155"), "PETG (cyan)": ("#22D3EE", 1.0, "#155E75"),
-       "TPU": ("#E5484D", 1.0, "#5c1215")}
+FIL = {
+    "PETG-CF (REQUIRED)": ("#374151", 1.0, "#d1d5db"),
+    "PETG-CF (REC)": ("#475569", 1.0, "#cbd5e1"),
+    "PETG / PLA+": ("#0EA5E9", 1.0, "#0c4a6e"),
+    "PLA+ / PLA OK": ("#22C55E", 1.0, "#14532d"),
+    "PLA+ / PLA OK (amber)": ("#F2A33A", 1.0, "#5a3a08"),
+    "PLA / PETG OK (violet)": ("#A78BFA", 1.0, "#3b2a78"),
+    "PLA / PETG OK (blue)": ("#8EC9EE", 0.78, "#1d4f73"),
+    "PLA (AMS Red+White)": ("#DC2626", 1.0, "#7f1d1d"),
+    "PLA (AMS Blue+White)": ("#2563EB", 1.0, "#1e3a8a"),
+    "TPU 95A (REQUIRED)": ("#E5484D", 1.0, "#5c1215"),
+    "PETG-CF (amber)": ("#F2A33A", 1.0, "#5a3a08"),
+    "PETG (violet)": ("#A78BFA", 1.0, "#3b2a78"),
+    "PETG (clear blue)": ("#8EC9EE", 0.7, "#1d4f73"),
+    "PETG-CF": ("#4A5157", 1.0, "#c9d1d8"),
+    "PETG": ("#94A3B8", 1.0, "#334155"),
+    "PETG (cyan)": ("#22D3EE", 1.0, "#155E75"),
+    "TPU": ("#E5484D", 1.0, "#5c1215"),
+}
 def render(path, fil, title, out):
     m = trimesh.load(path, force="mesh"); m.apply_translation(-m.bounds[0]); m.fix_normals()
     mesh = pv.PolyData(np.asarray(m.vertices), np.c_[np.full(len(m.faces), 3), m.faces].ravel())
