@@ -114,14 +114,14 @@ public final class RobotConstants {
     public static final double DRIVE_STICK_DEADBAND      = 0.05;
 
     // =========================================================================================
-    // Pinpoint odometry (2 goBILDA 4-bar pods)
+    // Pinpoint odometry (2 goBILDA 4-Bar Pods, 3110-0001-0002, 32 mm wheel — direct 1120 mount)
     // =========================================================================================
-    /** Forward (X) pod position in the robot frame: (X=-95, Y=+110) mm -> LEFT side. */
-    public static final double X_POD_ROBOT_X_MM = -95.0;
-    public static final double X_POD_ROBOT_Y_MM = 110.0;
-    /** Strafe (Y) pod position in the robot frame: (X=-146.2, Y=0) mm -> rear centre (CAD v12 pod:2 AABB centre). */
-    public static final double Y_POD_ROBOT_X_MM = -146.2;
-    public static final double Y_POD_ROBOT_Y_MM = 0.0;
+    /** Forward (X) pod wheel center in robot frame: bolted to rear crossbar front wall (X=-168) at Y=+84 mm. */
+    public static final double X_POD_ROBOT_X_MM = -142.5;
+    public static final double X_POD_ROBOT_Y_MM =  84.0;
+    /** Strafe (Y) pod wheel center in robot frame: dropped inside open-bottom rear crossbar (X=-192) at Y=-12 mm. */
+    public static final double Y_POD_ROBOT_X_MM = -192.0;
+    public static final double Y_POD_ROBOT_Y_MM =   8.0;
     /** Flip if the pose moves the wrong way when pushing the robot forward/left. TUNE */
     public static final boolean X_POD_REVERSED  = false;
     public static final boolean Y_POD_REVERSED  = false;

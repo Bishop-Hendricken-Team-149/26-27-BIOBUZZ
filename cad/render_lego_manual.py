@@ -194,12 +194,13 @@ def step_for_cots_occ(occ_name: str) -> int:
         "gobilda_1613_thrust_bearing_",
     )):
         return 2
-    # Step 3: REV hubs, Pinpoint, both 4-bar odom pods, battery mount & 12V battery
+    # Step 3: REV hubs, Pinpoint, both 4-bar odom pods (3110-0001-0002), battery mount & 12V battery
     if n.startswith((
         "official_rev_control_hub_",
         "official_rev_expansion_hub_",
         "official_gobilda_pinpoint_",
         "official_gobilda_4bar_odometry_pod",
+        "gobilda_4bar_odometry_pod_",
         "gobilda_nested_battery_mount_",
         "gobilda_12v_nimh_nested_battery_",
     )):
@@ -397,7 +398,7 @@ try:
 
     set_step(3)
     shot_fit("step_03_electronics_battery.png", (-0.95, -0.82, 0.66), pad=1.14)
-    shot_detail("step_03b_odom_underside.png", (-0.65, 0.55, -0.78), (-115, 35, 35), extent_mm=340.0)
+    shot_detail("step_03b_odom_underside.png", (0.52, 0.36, -0.82), (-165, 40, 32), extent_mm=290.0)
     rendered += ["step_03_electronics_battery.png", "step_03b_odom_underside.png"]
 
     set_step(4)

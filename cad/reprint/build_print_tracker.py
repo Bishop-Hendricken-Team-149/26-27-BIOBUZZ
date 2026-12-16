@@ -80,8 +80,8 @@ NOTES = {
     "turret_side_plate_foot_bracket_right": "8 mm base out to |Y|=80, 3× M3 inserts, 2× deck holes",
     "turret_servo_cradle_s6_hood": "6.35 mm side plate + widened ear posts (>=1.25 mm insert wall)",
     "s3_indexer_servo_bracket": "Fixes 3/4 bad channel holes + widened flange & thicker ears",
-    "odom_pod_left_x_rail_cradle": "9.5 mm tab above arm + 3× M4 inserts + pod swing clearance",
-    "odom_pod_center_y_strafe_rear_cradle": "9.5 mm tab above arm + 3× M4 inserts + pod swing clearance",
+    "odom_pod_left_x_rail_cradle": "SKIP — NOT NEEDED! goBILDA 3110-0001-0002 4-Bar Pod X bolts directly to rear 1120 crossbar front face (zero printed cradle!)",
+    "odom_pod_center_y_strafe_rear_cradle": "SKIP — NOT NEEDED! goBILDA 3110-0001-0002 4-Bar Pod Y drops directly INSIDE open-bottom rear 1120 crossbar (zero printed cradle!)",
     "rev_main_power_switch_housing": "6.35 mm acrylic deck + +1.5 mm wall; bottom M3 inserts clear cavity",
     "turret_ds_standoff_tube_left_-46": "REWORK OK: cut/sand old 24.0 mm tube down to 22.3 mm",
     "turret_ds_standoff_tube_left_48": "REWORK OK: cut/sand old _left_50 tube down to 22.3 mm",
@@ -133,7 +133,10 @@ def classify(fn):
         rel_3mf = f"cad/3MF/v12/pulleys/{bn}"
     else:
         rel_3mf = f"cad/3MF/v12/{bn}"
-        if bn in NO_REPRINT_POSE:
+        if bn in ("odom_pod_left_x_rail_cradle.3mf", "odom_pod_center_y_strafe_rear_cradle.3mf"):
+            status = "UNCHANGED"
+            status_label = "SKIP (NOT NEEDED)"
+        elif bn in NO_REPRINT_POSE:
             status = "UNCHANGED"
             status_label = "NO REPRINT (POSE ONLY)"
         elif bn.startswith(REWORK_PREFIXES):

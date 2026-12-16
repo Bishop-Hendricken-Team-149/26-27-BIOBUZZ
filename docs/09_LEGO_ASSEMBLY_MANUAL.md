@@ -210,6 +210,9 @@ Print the 49-piece **`cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLAT
 ![Steps 6-7 — REV hubs on insulated plates, Pinpoint v2, and rear 12V battery bay](./assembly_images/step_03_electronics_battery.png)
 *Steps 6-7 — REV hubs on insulated plates, Pinpoint v2, and rear 12V battery bay*
 
+![Step 6 Detail — WHY the 2x captive M4 square nuts go in the left Expansion Hub plate (for Step 30's lower sign rail!)](./assembly_images/exp_hub_square_nuts_closeup.png)
+*Step 6 Detail — WHY the 2x captive M4 square nuts go in the left Expansion Hub plate (for Step 30's lower sign rail!)*
+
 #### Parts Needed
 | Qty | Part |
 |---:|---|
@@ -225,25 +228,25 @@ Print the 49-piece **`cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLAT
 
 #### Step-by-Step Instructions
 - [ ] **6.1** Confirm all Ruthex M4 inserts are pressed into both hub plates (including the 2x M4 top-tab inserts at (-28,208)/(4,208) on the left plate).
-- [ ] **6.2** Drop 2x metal M4 square nuts (sanded 0.2 mm to 2.8 mm thick — or 2x plain M4 hex nuts filed to 2.8 mm) into the left plate's lower pockets at (-28,112)/(4,112) and tape them in place.
+- [ ] **6.2** Drop 2x metal M4 square nuts (sanded 0.2 mm to 2.8 mm thick — or 2x plain M4 hex nuts filed to 2.8 mm) into the left plate's lower pockets at (-28,112)/(4,112) and tape them in place. WHY: The Expansion Hub sits directly behind this 2.8 mm wall, so Step 30's lower-left sign rail M4x60 bolts thread into these flush captive nuts instead of hitting the Hub!
 - [ ] **6.3** Bolt the Control Hub onto the right plate and Expansion Hub onto the left plate using 4x M3x20 SHCS + M3 nylock behind each plate (provides R605 electrical insulation!).
 - [ ] **6.4** Bolt both pre-assembled hub plates onto the INNER faces of the mid/rear vertical towers using 4x M4x10 BH per side from inside the tower channels.
 
 ---
 
-### Step 7 — Mount Pinpoint v2, 2x 4-Bar Odometry Pods & Battery Bay
-*Install Dead-Wheel Odometry Under the Chassis & 1209 Nested Battery Mount at Rear*
+### Step 7 — Mount Pinpoint v2, 2x 4-Bar Odometry Pods (Zero Cradles!) & Battery
+*Bolt 3110-0001-0002 4-Bar Pods DIRECTLY to Rear 1120 Crossbar + 1209 Battery Mount*
 
-> **CRITICAL NOTE:** ODOMETRY FREE SWING: Check underneath that both 4-bar odometry pods pivot smoothly down below the frame with zero cable or rail rub!
+> **CRITICAL NOTE:** ZERO PRINTED ODOMETRY CRADLES NEEDED: goBILDA 4-Bar Pods (3110-0001-0002) bolt straight to 1120 U-channel at exact 96 mm mecanum height (Z=-0.2 mm). Pod Y drops INSIDE the open-bottom rear crossbar; Pod X bolts to its front face!
 
-![Step 7 Detail (Underside) — Left X-pod and rear-center Y-pod seated in printed cradles](./assembly_images/step_03b_odom_underside.png)
-*Step 7 Detail (Underside) — Left X-pod and rear-center Y-pod seated in printed cradles*
+![Step 7 Detail (Underside) — Real goBILDA 4-Bar Pods (3110-0001-0002): Pod Y inside rear crossbar & Pod X bolted to its front face](./assembly_images/step_03b_odom_underside.png)
+*Step 7 Detail (Underside) — Real goBILDA 4-Bar Pods (3110-0001-0002): Pod Y inside rear crossbar & Pod X bolted to its front face*
 
 #### Parts Needed
 | Qty | Part |
 |---:|---|
 | 1 | goBILDA Pinpoint v2 (3110-0002-0002) + pinpoint_v2_mount_plate.3mf |
-| 2 | goBILDA 4-Bar Odometry Pods + Left-X & Rear-Y Printed Cradles |
+| 2 | goBILDA 4-Bar Odometry Pods (3110-0001-0002, 32 mm wheel — NO printed cradles!) |
 | 1 | 1209 Nested Battery Mount + 12V NiMH Battery (3100-0012-0020) |
 
 #### Exact Screw & Fastener Map (Where Every Screw Goes)
@@ -252,14 +255,15 @@ Print the 49-piece **`cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLAT
 | **`M4x12 SHCS`** | 3 | 3 mm | Pinpoint spacer plate into mid cross-channel | M4 nylock inside channel |
 | **`M4x20 SHCS`** | 2 | 3 mm | Pinpoint v2 overhang mounting corners through spacer | M4 nylock |
 | **`M4x10 BH`** | 2 | 2.5 mm | Pinpoint v2 remaining 2 corners thread-forming into PETG pilots | Stops clear of channel web |
-| **`M4x10 BH`** | 6 | 2.5 mm | 3 per odometry pod cradle (left rail X=-95,Y=+110 & rear X=-146.2,Y=0) | Threads into cradle M4 inserts |
-| **`M4x12 SHCS`** | 4 | 3 mm | 1209 Nested Battery Mount onto rear 10-hole crossbar (X=-192) | M4 nylock inside crossbar |
+| **`M4x6 SHCS`** | 4 | 3 mm | Pod X (Forward): rear crossbar front wall (X=-168, Y=+84) into pod back face | Included in goBILDA box! |
+| **`M4x6 SHCS`** | 4 | 3 mm | Pod Y (Strafe): dropped INSIDE open-bottom rear crossbar (X=-192, Y=-12) | 2 front + 2 rear (included!) |
+| **`M4x12 SHCS`** | 4 | 3 mm | 1209 Nested Battery Mount onto top web of rear 10-hole crossbar (X=-192) | M4 nylock inside crossbar |
 
 #### Step-by-Step Instructions
 - [ ] **7.1** Bolt pinpoint_v2_mount_plate and Pinpoint v2 onto the mid cross-channel (3x M4x12 + nylock, 2x M4x20 + nylock at overhang corners, 2x M4x10 BH into PETG pilots).
-- [ ] **7.2** Mount odom_pod_left_x_rail_cradle under the left rail (X=-95, Y=+110) and odom_pod_center_y_strafe_rear_cradle on the rear crossbar (X=-146.2, Y=0) using 3x M4x10 BH each.
-- [ ] **7.3** Clamp each 4-bar pod's 8 mm REX pivot shaft into its cradle so the omni wheel contacts the tiles freely.
-- [ ] **7.4** Bolt the 1209 Nested Battery Mount onto the rear crossbar (4x M4x12 + nylock); confirm the 12V battery slides in with its XT30 lead exiting toward the rear-left (+Y).
+- [ ] **7.2** POD X (Forward): Hold 4-Bar Pod X flush against the FRONT (+X) wall of the rear 1120 crossbar centered at Y=+84 mm (wheel rolls X) and drive 4x included M4x6 SHCS from inside the open-bottom crossbar into its back face.
+- [ ] **7.3** POD Y (Strafe): Drop 4-Bar Pod Y straight INSIDE the open-bottom rear 1120 crossbar centered at Y=-12 mm (wheel rolls Y out the bottom!) and drive 4x included M4x6 SHCS (2 front wall + 2 rear wall) into its tapped side faces.
+- [ ] **7.4** Bolt the 1209 Nested Battery Mount on top of the rear crossbar (4x M4x12 + nylock); slide in the 12V battery with its XT30 lead exiting rear-left (+Y) and plug both pod cables into Pinpoint X & Y.
 
 ---
 
@@ -926,11 +930,11 @@ Print the 49-piece **`cad/3MF/v12/printed_hardware/ALL_PRINTED_HARDWARE_KIT_PLAT
 
 > **CRITICAL NOTE:** 3x HEAD WASHERS ON LEFT BOTTOM SIGN RAIL: Stack 3x printed 1 mm M4 washers under BOTH lower-left M4x60 heads so the screw tips seat cleanly in the Step 6 captive M4 nuts without hitting the Expansion Hub!
 
+![Step 30 Left Sign Rail Cross-Section — 3x 1 mm washers + M4x60 -> 45.5 mm spacers -> Step 6 captive square nuts!](./assembly_images/exp_hub_square_nuts_closeup.png)
+*Step 30 Left Sign Rail Cross-Section — 3x 1 mm washers + M4x60 -> 45.5 mm spacers -> Step 6 captive square nuts!*
+
 ![COMPLETED HIVE-QUEEN v111426zf — Front-Left Isometric](./assembly_images/step_15_signs_final_front_left.png)
 *COMPLETED HIVE-QUEEN v111426zf — Front-Left Isometric*
-
-![COMPLETED HIVE-QUEEN v111426zf — Rear-Left Isometric](./assembly_images/step_15b_final_rear_left.png)
-*COMPLETED HIVE-QUEEN v111426zf — Rear-Left Isometric*
 
 #### Parts Needed
 | Qty | Part |

@@ -121,8 +121,8 @@
 - [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/turret_side_plate_foot_bracket_right.3mf` (QTY **1**) — **PLA+ / PLA OK** · `18.6 × 29.7 × 120.0 mm` · `39.7 cm³`
 - [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/turret_servo_cradle_s6_hood.3mf` (QTY **1**) — **PLA+ / PLA OK** · `52.2 × 56.9 × 66.0 mm` · `53.8 cm³`
 - [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/s3_indexer_servo_bracket.3mf` (QTY **1**) — **PLA+ / PLA OK** · `33.0 × 35.0 × 70.0 mm` · `11.4 cm³`
-- [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/odom_pod_left_x_rail_cradle.3mf` (QTY **1**) — **PLA+ / PLA OK** · `24.0 × 47.5 × 61.0 mm` · `12.0 cm³`
-- [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/odom_pod_center_y_strafe_rear_cradle.3mf` (QTY **1**) — **PLA+ / PLA OK** · `32.0 × 47.5 × 59.0 mm` · `15.7 cm³`
+- [x] ~~**`SKIP — NOT NEEDED`** · `cad/3MF/v12/odom_pod_left_x_rail_cradle.3mf`~~ — **DO NOT PRINT!** Replaced by direct-mount goBILDA 4-Bar Odometry Pod (`3110-0001-0002`) bolted straight to rear `1120` crossbar front wall!
+- [x] ~~**`SKIP — NOT NEEDED`** · `cad/3MF/v12/odom_pod_center_y_strafe_rear_cradle.3mf`~~ — **DO NOT PRINT!** Replaced by direct-mount goBILDA 4-Bar Odometry Pod (`3110-0001-0002`) dropped straight INSIDE open-bottom rear `1120` crossbar!
 - [ ] **`MUST PRINT (CHANGED)`** · `cad/3MF/v12/rev_main_power_switch_housing.3mf` (QTY **1**) — **PLA+ / PLA OK** · `27.1 × 33.0 × 47.5 mm` · `28.4 cm³`
 
 ### 3B. REWORK OK FROM `v111426n` OR Print Fresh (6 files)
