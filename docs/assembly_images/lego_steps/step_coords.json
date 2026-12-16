@@ -1,0 +1,1206 @@
+{
+  "width": 1554,
+  "height": 890,
+  "steps": {
+    "1": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock",
+        "tip": [
+          756.0,
+          280.0
+        ],
+        "tail": [
+          803.0,
+          262.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock",
+        "tip": [
+          427.0,
+          411.0
+        ],
+        "tail": [
+          379.0,
+          430.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock",
+        "tip": [
+          937.0,
+          377.0
+        ],
+        "tail": [
+          984.0,
+          358.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock",
+        "tip": [
+          608.0,
+          508.0
+        ],
+        "tail": [
+          560.0,
+          526.0
+        ]
+      }
+    ],
+    "2": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 (1202 Quad Block)",
+        "tip": [
+          634.0,
+          610.0
+        ],
+        "tail": [
+          590.0,
+          580.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x12 (Tower Walls)",
+        "tip": [
+          634.0,
+          570.0
+        ],
+        "tail": [
+          628.0,
+          604.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Rear Towers (Same 1202 Mount)",
+        "tip": [
+          491.0,
+          521.0
+        ],
+        "tail": [
+          410.0,
+          492.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Left Front & Rear Towers",
+        "tip": [
+          1023.0,
+          415.0
+        ],
+        "tail": [
+          1073.0,
+          365.0
+        ]
+      }
+    ],
+    "3": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock to Rail",
+        "tip": [
+          577.0,
+          579.0
+        ],
+        "tail": [
+          642.0,
+          519.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock to Rail",
+        "tip": [
+          1032.0,
+          352.0
+        ],
+        "tail": [
+          967.0,
+          358.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "ZERO Inserts in part4! (3x 3.4mm clear)",
+        "tip": [
+          644.0,
+          595.0
+        ],
+        "tail": [
+          734.0,
+          512.0
+        ]
+      }
+    ],
+    "4": [
+      {
+        "kind": "m4_bh",
+        "label": "4x M4x10 BH (M3 Face)",
+        "tip": [
+          748.0,
+          601.0
+        ],
+        "tail": [
+          702.0,
+          587.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "4x M4x10 BH (M4 Face)",
+        "tip": [
+          456.0,
+          465.0
+        ],
+        "tail": [
+          410.0,
+          451.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "1613 Thrust Bearing + Inner Miter",
+        "tip": [
+          761.0,
+          607.0
+        ],
+        "tail": [
+          754.0,
+          593.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "Left M1/M2 Motors + Miters",
+        "tip": [
+          1124.0,
+          449.0
+        ],
+        "tail": [
+          1170.0,
+          397.0
+        ]
+      }
+    ],
+    "5": [
+      {
+        "kind": "sleeve",
+        "label": "REX Axle + 2x Bearings + Outer Miter",
+        "tip": [
+          727.0,
+          597.0
+        ],
+        "tail": [
+          673.0,
+          587.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x14 Hub -> Mecanum Wheel",
+        "tip": [
+          697.0,
+          608.0
+        ],
+        "tail": [
+          686.0,
+          613.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "X-Pattern Rollers from TOP!",
+        "tip": [
+          370.0,
+          462.0
+        ],
+        "tail": [
+          299.0,
+          428.0
+        ]
+      }
+    ],
+    "6": [
+      {
+        "kind": "m3_shcs",
+        "label": "4x M3x20 + M3 Nylock (Ctrl Hub)",
+        "tip": [
+          941.0,
+          509.0
+        ],
+        "tail": [
+          884.0,
+          447.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "4x M4x10 BH from Inside Towers",
+        "tip": [
+          1007.0,
+          510.0
+        ],
+        "tail": [
+          1059.0,
+          509.0
+        ]
+      },
+      {
+        "kind": "nut",
+        "label": "2x Captive 2.8mm M4 Sq Nuts!",
+        "tip": [
+          655.0,
+          391.0
+        ],
+        "tail": [
+          739.0,
+          429.0
+        ]
+      },
+      {
+        "kind": "insert",
+        "label": "2x Top-Tab M4 Inserts (Z=208)",
+        "tip": [
+          655.0,
+          229.0
+        ],
+        "tail": [
+          734.0,
+          200.0
+        ]
+      }
+    ],
+    "7": [
+      {
+        "kind": "m4_shcs",
+        "label": "Pod X: 4x M4x6 (Rear Crossbar Front)",
+        "tip": [
+          932.0,
+          377.0
+        ],
+        "tail": [
+          907.0,
+          328.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Pod Y: 4x M4x6 INSIDE Open Crossbar!",
+        "tip": [
+          770.0,
+          541.0
+        ],
+        "tail": [
+          736.0,
+          667.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Pinpoint: 3x M4x12 + 2x M4x20 + 2x BH",
+        "tip": [
+          361.0,
+          263.0
+        ],
+        "tail": [
+          245.0,
+          284.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "1209 Battery Mount: 4x M4x12",
+        "tip": [
+          822.0,
+          470.0
+        ],
+        "tail": [
+          943.0,
+          446.0
+        ]
+      }
+    ],
+    "8": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 into 1202 Upright Block",
+        "tip": [
+          530.0,
+          627.0
+        ],
+        "tail": [
+          515.0,
+          689.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "Printed 10mm Head Spacer + M4x75!",
+        "tip": [
+          505.0,
+          535.0
+        ],
+        "tail": [
+          459.0,
+          532.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Left Stop Plate: 2x M4x16 + Nylock",
+        "tip": [
+          1053.0,
+          348.0
+        ],
+        "tail": [
+          1149.0,
+          302.0
+        ]
+      }
+    ],
+    "9": [
+      {
+        "kind": "sleeve",
+        "label": "R-Upper 24mm Sleeve + 90mm M4 Rod!",
+        "tip": [
+          568.0,
+          458.0
+        ],
+        "tail": [
+          472.0,
+          404.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "R-Lower 75mm Sleeve + 90mm M4 Rod!",
+        "tip": [
+          548.0,
+          558.0
+        ],
+        "tail": [
+          526.0,
+          629.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "L-Upper 24mm + L-Lower 32mm (M4x40)",
+        "tip": [
+          988.0,
+          389.0
+        ],
+        "tail": [
+          1094.0,
+          332.0
+        ]
+      }
+    ],
+    "10": [
+      {
+        "kind": "m4_shcs",
+        "label": "2x M4x30 + METAL Washers + Nylock (-X Heads!)",
+        "tip": [
+          865.0,
+          446.0
+        ],
+        "tail": [
+          987.0,
+          390.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "4x M4x10 BH (M7 Face) + 20T Pulleys",
+        "tip": [
+          835.0,
+          445.0
+        ],
+        "tail": [
+          851.0,
+          437.0
+        ]
+      },
+      {
+        "kind": "belt",
+        "label": "Stage-1 Belt: 270-5M-09 (20T -> 20T)",
+        "tip": [
+          712.0,
+          429.0
+        ],
+        "tail": [
+          601.0,
+          355.0
+        ]
+      }
+    ],
+    "11": [
+      {
+        "kind": "sleeve",
+        "label": "5x TPU 95A Spoked Compliant Wheels",
+        "tip": [
+          745.0,
+          460.0
+        ],
+        "tail": [
+          700.0,
+          419.0
+        ]
+      },
+      {
+        "kind": "belt",
+        "label": "Stage-2 Belt: 258-3M-06 (32T -> 32T)",
+        "tip": [
+          939.0,
+          455.0
+        ],
+        "tail": [
+          991.0,
+          437.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x6 Set Screws per Pulley",
+        "tip": [
+          982.0,
+          383.0
+        ],
+        "tail": [
+          1069.0,
+          330.0
+        ]
+      }
+    ],
+    "12": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock (Left Funnel Wing)",
+        "tip": [
+          977.0,
+          559.0
+        ],
+        "tail": [
+          996.0,
+          614.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x14 (S1 Guard Cage) + 4x M3x12 (S1)",
+        "tip": [
+          1092.0,
+          448.0
+        ],
+        "tail": [
+          1143.0,
+          426.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock (Right Funnel Wing)",
+        "tip": [
+          551.0,
+          438.0
+        ],
+        "tail": [
+          451.0,
+          460.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "G407 Front Blocker Gate + 4001 Coupler",
+        "tip": [
+          770.0,
+          419.0
+        ],
+        "tail": [
+          725.0,
+          379.0
+        ]
+      }
+    ],
+    "13": [
+      {
+        "kind": "m4_shcs",
+        "label": "8x M4x16 (Upper Rear Crossbar Z=192)",
+        "tip": [
+          677.0,
+          437.0
+        ],
+        "tail": [
+          654.0,
+          435.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock (S3 Bracket)",
+        "tip": [
+          679.0,
+          538.0
+        ],
+        "tail": [
+          583.0,
+          511.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "4x M3x12 (S3 Servo + 4001 Coupler)",
+        "tip": [
+          714.0,
+          527.0
+        ],
+        "tail": [
+          725.0,
+          444.0
+        ]
+      }
+    ],
+    "14": [
+      {
+        "kind": "m3_shcs",
+        "label": "6x M3x12 TOP-DOWN -> part3 6x M3 Inserts!",
+        "tip": [
+          755.0,
+          709.0
+        ],
+        "tail": [
+          777.0,
+          688.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "8x M3x12 (Seam A & Seam B Splices)",
+        "tip": [
+          858.0,
+          531.0
+        ],
+        "tail": [
+          894.0,
+          515.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "2x M4x10 BH (part1 Rear Collar -> Crossbar)",
+        "tip": [
+          962.0,
+          202.0
+        ],
+        "tail": [
+          1031.0,
+          152.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x8 (lipColor V3 on part3 Pad)",
+        "tip": [
+          714.0,
+          667.0
+        ],
+        "tail": [
+          638.0,
+          618.0
+        ]
+      }
+    ],
+    "15": [
+      {
+        "kind": "m3_shcs",
+        "label": "4x M3x12 into Shroud Foot M3 Inserts",
+        "tip": [
+          688.0,
+          617.0
+        ],
+        "tail": [
+          663.0,
+          682.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "M3x25 + M3 Washer + 18mm Sleeve!",
+        "tip": [
+          862.0,
+          674.0
+        ],
+        "tail": [
+          850.0,
+          676.0
+        ]
+      },
+      {
+        "kind": "insert",
+        "label": "8.0 mm Blind M3 Insert in Right Shroud",
+        "tip": [
+          881.0,
+          667.0
+        ],
+        "tail": [
+          895.0,
+          621.0
+        ]
+      }
+    ],
+    "16": [
+      {
+        "kind": "m4_shcs",
+        "label": "2x M4x30 + METAL Washers + Nylock (M8 Clamp)",
+        "tip": [
+          738.0,
+          533.0
+        ],
+        "tail": [
+          713.0,
+          627.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "4x M4x10 BH (M8 Face -> Double-Shear Plate)",
+        "tip": [
+          793.0,
+          457.0
+        ],
+        "tail": [
+          779.0,
+          434.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x16 + Nylock (Double-Shear Plate)",
+        "tip": [
+          725.0,
+          541.0
+        ],
+        "tail": [
+          603.0,
+          584.0
+        ]
+      }
+    ],
+    "17": [
+      {
+        "kind": "belt",
+        "label": "Belt 1: 290-5M-09 (M8 -> Gecko-1)",
+        "tip": [
+          867.0,
+          552.0
+        ],
+        "tail": [
+          873.0,
+          628.0
+        ]
+      },
+      {
+        "kind": "belt",
+        "label": "Belt 2 & 3: 288-3M & 294-3M (J2 -> Gecko-2)",
+        "tip": [
+          739.0,
+          422.0
+        ],
+        "tail": [
+          624.0,
+          377.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "Ext. Spring (Gecko-1) + Torsion Spring (Gecko-2)",
+        "tip": [
+          809.0,
+          397.0
+        ],
+        "tail": [
+          786.0,
+          351.0
+        ]
+      }
+    ],
+    "18": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x10 -> 4x TAPPED Deck Holes (3125 Inj.)",
+        "tip": [
+          955.0,
+          427.0
+        ],
+        "tail": [
+          1037.0,
+          462.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "8x M4x16 + Printed Washers + Nylocks (4 Towers)",
+        "tip": [
+          601.0,
+          546.0
+        ],
+        "tail": [
+          588.0,
+          548.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "NO Loctite/Oil on Cast Acrylic! Soapy water tap ONLY!",
+        "tip": [
+          733.0,
+          410.0
+        ],
+        "tail": [
+          652.0,
+          356.0
+        ]
+      }
+    ],
+    "19": [
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x30 + METAL Washers + Nylocks (M5/M6 Clamps)",
+        "tip": [
+          545.0,
+          528.0
+        ],
+        "tail": [
+          448.0,
+          495.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "5x M4x25 + Printed Washers (Saddles -> Deck)",
+        "tip": [
+          569.0,
+          623.0
+        ],
+        "tail": [
+          535.0,
+          706.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "6x M3x12 + Washers (Foot Brackets -> Side Plates)",
+        "tip": [
+          690.0,
+          617.0
+        ],
+        "tail": [
+          688.0,
+          685.0
+        ]
+      }
+    ],
+    "20": [
+      {
+        "kind": "belt",
+        "label": "M5 Flywheel Belt: 260-5M-09 (20T -> 20T)",
+        "tip": [
+          927.0,
+          522.0
+        ],
+        "tail": [
+          1044.0,
+          494.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "2x 1313 Hubs + 4x Steel Plates + 96mm Rhino Wheel",
+        "tip": [
+          684.0,
+          457.0
+        ],
+        "tail": [
+          646.0,
+          407.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x6 Set Screws per 20T Pulley",
+        "tip": [
+          848.0,
+          508.0
+        ],
+        "tail": [
+          873.0,
+          493.0
+        ]
+      }
+    ],
+    "21": [
+      {
+        "kind": "belt",
+        "label": "2.0x Overdrive Belt: 245-5M-09 (32T -> 16T PETG-CF)",
+        "tip": [
+          662.0,
+          513.0
+        ],
+        "tail": [
+          540.0,
+          487.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "2x M4x25 + Washers + 12mm Printed Sleeve + Nylock!",
+        "tip": [
+          611.0,
+          490.0
+        ],
+        "tail": [
+          489.0,
+          412.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "72mm Counter Wheel + Return Extension Springs",
+        "tip": [
+          758.0,
+          359.0
+        ],
+        "tail": [
+          741.0,
+          315.0
+        ]
+      }
+    ],
+    "22": [
+      {
+        "kind": "m4_bh",
+        "label": "2x M4x50 BH Right (Heads INBOARD!) + Tubes + Nylock",
+        "tip": [
+          836.0,
+          501.0
+        ],
+        "tail": [
+          833.0,
+          485.0
+        ]
+      },
+      {
+        "kind": "m4_bh",
+        "label": "2x M4x45 BH Left (Heads INBOARD!) + Tubes + Nylock",
+        "tip": [
+          1156.0,
+          397.0
+        ],
+        "tail": [
+          1278.0,
+          338.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "Printed M4 Washers on ALL Acrylic Faces \u2014 Snug Only!",
+        "tip": [
+          642.0,
+          434.0
+        ],
+        "tail": [
+          516.0,
+          485.0
+        ]
+      }
+    ],
+    "23": [
+      {
+        "kind": "m3_shcs",
+        "label": "4x M3x12 + Washers (S6 Cradle -> Right Side Plate)",
+        "tip": [
+          849.0,
+          487.0
+        ],
+        "tail": [
+          866.0,
+          570.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "4x M3x12 (S6 Servo + 4001 Coupler)",
+        "tip": [
+          834.0,
+          464.0
+        ],
+        "tail": [
+          862.0,
+          444.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "PETG-CF Ribbed Hood (Slip-Fit on REX Stub!)",
+        "tip": [
+          759.0,
+          327.0
+        ],
+        "tail": [
+          866.0,
+          252.0
+        ]
+      }
+    ],
+    "24": [
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (throatColor V3 \u2014 High)",
+        "tip": [
+          943.0,
+          326.0
+        ],
+        "tail": [
+          1077.0,
+          273.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (ballCount1 2m Dist \u2014 Mid)",
+        "tip": [
+          809.0,
+          443.0
+        ],
+        "tail": [
+          854.0,
+          411.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (ballCount2 2m Dist \u2014 Low)",
+        "tip": [
+          675.0,
+          563.0
+        ],
+        "tail": [
+          687.0,
+          647.0
+        ]
+      }
+    ],
+    "25": [
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (Mount Block -> Right Side Plate)",
+        "tip": [
+          799.0,
+          435.0
+        ],
+        "tail": [
+          663.0,
+          354.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (DFRobot HuskyLens -> Mount Block)",
+        "tip": [
+          786.0,
+          441.0
+        ],
+        "tail": [
+          773.0,
+          446.0
+        ]
+      }
+    ],
+    "26": [
+      {
+        "kind": "m3_shcs",
+        "label": "3x M3x12 (Switch Housing -> Acrylic Deck)",
+        "tip": [
+          774.0,
+          509.0
+        ],
+        "tail": [
+          741.0,
+          640.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "2x M3x12 (REV Switch Plate -> Housing Inserts)",
+        "tip": [
+          755.0,
+          433.0
+        ],
+        "tail": [
+          704.0,
+          410.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "4x M4x14 + Printed Washers (R603.B Guard Cage)",
+        "tip": [
+          818.0,
+          474.0
+        ],
+        "tail": [
+          814.0,
+          339.0
+        ]
+      }
+    ],
+    "27": [
+      {
+        "kind": "m3_shcs",
+        "label": "3x M3x12 + Washers UP Through Deck (Right Shield)",
+        "tip": [
+          963.0,
+          579.0
+        ],
+        "tail": [
+          1003.0,
+          559.0
+        ]
+      },
+      {
+        "kind": "m3_shcs",
+        "label": "3x M3x12 + Washers UP Through Deck (Left Shield)",
+        "tip": [
+          550.0,
+          418.0
+        ],
+        "tail": [
+          468.0,
+          351.0
+        ]
+      }
+    ],
+    "28": [
+      {
+        "kind": "warn",
+        "label": "CH I2C: Bus1=Pinpoint, Bus2=Husky, Bus3=throatColor",
+        "tip": [
+          617.0,
+          552.0
+        ],
+        "tail": [
+          545.0,
+          574.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "EH I2C: Bus0=lipColor, Bus1=Dist1, Bus2=Dist2 (0 Clashes!)",
+        "tip": [
+          851.0,
+          470.0
+        ],
+        "tail": [
+          859.0,
+          419.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "3125 Injector Powers S1, S3 & S6 at 6V!",
+        "tip": [
+          867.0,
+          399.0
+        ],
+        "tail": [
+          936.0,
+          364.0
+        ]
+      }
+    ],
+    "29": [
+      {
+        "kind": "warn",
+        "label": "S6 Hood Stow = 24 deg (R102 < 457 mm!)",
+        "tip": [
+          701.0,
+          168.0
+        ],
+        "tail": [
+          640.0,
+          137.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "S1 Blocker Gate: Zero BEFORE Tightening 4001!",
+        "tip": [
+          1105.0,
+          516.0
+        ],
+        "tail": [
+          1174.0,
+          490.0
+        ]
+      },
+      {
+        "kind": "warn",
+        "label": "S3 Indexer Gate: Center 3 Prongs in Chute Slits!",
+        "tip": [
+          756.0,
+          559.0
+        ],
+        "tail": [
+          761.0,
+          565.0
+        ]
+      }
+    ],
+    "30": [
+      {
+        "kind": "m4_shcs",
+        "label": "2x M4x60 -> 45.5mm Spacers -> Top-Tab M4 Inserts",
+        "tip": [
+          837.0,
+          388.0
+        ],
+        "tail": [
+          870.0,
+          380.0
+        ]
+      },
+      {
+        "kind": "sleeve",
+        "label": "2x M4x60 + 3x PRINTED WASHERS -> Step 6 Sq Nuts!",
+        "tip": [
+          837.0,
+          565.0
+        ],
+        "tail": [
+          871.0,
+          640.0
+        ]
+      },
+      {
+        "kind": "m4_shcs",
+        "label": "Right Rails: 4x M4x16 + Nylock; Slide Red/Blue 149!",
+        "tip": [
+          301.0,
+          300.0
+        ],
+        "tail": [
+          284.0,
+          219.0
+        ]
+      }
+    ]
+  }
+}

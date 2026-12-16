@@ -592,5 +592,6 @@ def build_pdf():
 
 
 if __name__ == "__main__":
-    build_markdown()
-    build_pdf()
+    import build_lego_manual_v2 as _v2
+    _v2.build_markdown()
+    _v2.build_pdf()
