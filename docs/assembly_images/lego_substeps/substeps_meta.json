@@ -1,0 +1,1915 @@
+{
+  "1.1": {
+    "raw": "raw_1_1.png",
+    "labels": [
+      {
+        "text": "4x M4x12 SHCS / corner (16x total)",
+        "xy": [
+          477.2,
+          553.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "M4 Nylocks inside crossbar",
+        "xy": [
+          575.0,
+          513.8
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "Mid Crossbar (X = -24 mm)",
+        "xy": [
+          807.7,
+          395.3
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Rear Crossbar (X = -192 mm)",
+        "xy": [
+          541.1,
+          274.5
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "2.1": {
+    "raw": "raw_2_1.png",
+    "labels": [
+      {
+        "text": "1201-0043-0002 Quad Block (4x)",
+        "xy": [
+          700.0,
+          340.6
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x12 SHCS UP from rail (16x total)",
+        "xy": [
+          692.7,
+          754.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "17-Hole Rail (X=-144 & X=-12)",
+        "xy": [
+          513.8,
+          447.0
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "2.2": {
+    "raw": "raw_2_2.png",
+    "labels": [
+      {
+        "text": "5-Hole Tower (open face INWARD)",
+        "xy": [
+          700.0,
+          139.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x12 SHCS into Quad Block (16x total)",
+        "xy": [
+          788.8,
+          521.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Seated 1201 Quad Block",
+        "xy": [
+          700.0,
+          598.9
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "2.3": {
+    "raw": "raw_2_3.png",
+    "labels": [
+      {
+        "text": "Upper Rear 10-Hole Crossbar (Z=192)",
+        "xy": [
+          645.1,
+          341.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x12 SHCS per side (8x total)",
+        "xy": [
+          1157.0,
+          567.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "M4 Nylocks inside crossbar",
+        "xy": [
+          937.3,
+          465.8
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "3.1": {
+    "raw": "raw_3_1.png",
+    "labels": [
+      {
+        "text": "j_chute_part4 Hanger (ZERO inserts!)",
+        "xy": [
+          600.0,
+          372.0
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x16 SHCS from inboard",
+        "xy": [
+          527.2,
+          460.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x M4 Nylocks inside rail",
+        "xy": [
+          863.7,
+          329.1
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "3x 3.4mm holes LEAVE OPEN (Step 14)",
+        "xy": [
+          548.9,
+          610.6
+        ],
+        "color": "red"
+      }
+    ]
+  },
+  "4.1": {
+    "raw": "raw_4_1.png",
+    "labels": [
+      {
+        "text": "5203 312 RPM Motor (wires DOWN)",
+        "xy": [
+          551.3,
+          297.2
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "1201 Quad Block Mount",
+        "xy": [
+          819.0,
+          363.1
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x8 SHCS + Blue Loctite",
+        "xy": [
+          963.6,
+          448.8
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "4.2": {
+    "raw": "raw_4_2.png",
+    "labels": [
+      {
+        "text": "4x M4x8 SHCS into Quad Block",
+        "xy": [
+          799.5,
+          476.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "2315 Miter Pinion (leave loose)",
+        "xy": [
+          585.0,
+          395.8
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "M1 Drive Motor inside rail",
+        "xy": [
+          847.0,
+          346.6
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "5.1": {
+    "raw": "raw_5_1.png",
+    "labels": [
+      {
+        "text": "Outer 1611 Bearing (Flange OUT)",
+        "xy": [
+          916.1,
+          447.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Inner 1611 Bearing (Flange OUT)",
+        "xy": [
+          483.9,
+          340.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Axle Bore X=+168 / -144 mm",
+        "xy": [
+          700.0,
+          301.1
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "5.2": {
+    "raw": "raw_5_2.png",
+    "labels": [
+      {
+        "text": "1613 Thrust Bearing (behind miter)",
+        "xy": [
+          752.5,
+          363.4
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "2315 Axle Miter + Pinion Mesh",
+        "xy": [
+          750.5,
+          525.2
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "8 mm REX Wheel Axle",
+        "xy": [
+          948.2,
+          341.2
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "2315 Clamp (2.5mm + Blue Loctite)",
+        "xy": [
+          728.6,
+          673.6
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "5.3": {
+    "raw": "raw_5_3.png",
+    "labels": [
+      {
+        "text": "4x M4x12 + Loctite per wheel",
+        "xy": [
+          541.9,
+          648.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "96 mm Mecanum \u2014 TOP rollers form 'X'!",
+        "xy": [
+          623.5,
+          556.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Rear-Right Wheel (mirror roller angle)",
+        "xy": [
+          189.8,
+          346.2
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "6.1": {
+    "raw": "raw_6_1.png",
+    "labels": [
+      {
+        "text": "2x Captive M4 Square Nuts (drop + tape!)",
+        "xy": [
+          808.7,
+          664.1
+        ],
+        "color": "red"
+      },
+      {
+        "text": "2x Ruthex M4 Inserts (top sign tabs)",
+        "xy": [
+          955.9,
+          203.0
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Left Expansion Hub Plate",
+        "xy": [
+          544.4,
+          271.2
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "6.2": {
+    "raw": "raw_6_2.png",
+    "labels": [
+      {
+        "text": "4x M3x20 SHCS per Hub (8x total)",
+        "xy": [
+          567.2,
+          335.8
+        ],
+        "color": "green"
+      },
+      {
+        "text": "M3 Nylocks behind insulating plate",
+        "xy": [
+          1002.3,
+          311.7
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "REV Hub on Printed Plate (R605)",
+        "xy": [
+          697.0,
+          457.3
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "6.3": {
+    "raw": "raw_6_3.png",
+    "labels": [
+      {
+        "text": "4x M4x10 BH / side from towers (8x)",
+        "xy": [
+          685.0,
+          425.9
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "Control Hub (Right) / Exp Hub (Left)",
+        "xy": [
+          768.9,
+          350.5
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "7.1": {
+    "raw": "raw_7_1.png",
+    "labels": [
+      {
+        "text": "Pinpoint V2 centered ON channel (0 overhang!)",
+        "xy": [
+          700.0,
+          353.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "2x Strips 3M VHB / Dual-Lock",
+        "xy": [
+          829.5,
+          458.3
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "1x Safety Zip-Tie (clear of X/Y/I2C!)",
+        "xy": [
+          784.8,
+          326.5
+        ],
+        "color": "red"
+      }
+    ]
+  },
+  "7.2": {
+    "raw": "raw_7_2.png",
+    "labels": [
+      {
+        "text": "4-Bar Pod X (wheel rolls Forward X)",
+        "xy": [
+          738.2,
+          525.0
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x included M4x6 SHCS from inside channel",
+        "xy": [
+          487.7,
+          497.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Rear 1120 Crossbar (open bottom)",
+        "xy": [
+          692.7,
+          462.3
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "7.3": {
+    "raw": "raw_7_3.png",
+    "labels": [
+      {
+        "text": "4-Bar Pod Y nested INSIDE crossbar",
+        "xy": [
+          700.0,
+          559.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "2x M4x6 front wall + 2x M4x6 rear wall",
+        "xy": [
+          812.2,
+          336.8
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "32 mm wheel hits floor at Z=-0.2 mm!",
+        "xy": [
+          766.8,
+          633.6
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "7.4": {
+    "raw": "raw_7_4.png",
+    "labels": [
+      {
+        "text": "12V NiMH Battery (XT30 rear-left)",
+        "xy": [
+          490.4,
+          400.7
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x12 SHCS down into crossbar",
+        "xy": [
+          907.2,
+          314.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x M4 Nylocks inside rear crossbar",
+        "xy": [
+          907.2,
+          526.0
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "8.1": {
+    "raw": "raw_8_1.png",
+    "labels": [
+      {
+        "text": "4-Hole Upright (1120-0004-0120)",
+        "xy": [
+          700.0,
+          189.3
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "1201-0043-0002 Quad Block",
+        "xy": [
+          692.8,
+          538.4
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x10 BH (into Quad Block sides)",
+        "xy": [
+          770.8,
+          435.6
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "4x M4x12 SHCS (UP from under rail)",
+        "xy": [
+          694.7,
+          780.5
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "8.2": {
+    "raw": "raw_8_2.png",
+    "labels": [
+      {
+        "text": "RIGHT Stop Plate (Long Bosses)",
+        "xy": [
+          434.8,
+          362.2
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "1611 Bearing (Flange INBOARD)",
+        "xy": [
+          629.9,
+          448.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "LEFT Stop Plate (Flat)",
+        "xy": [
+          1020.3,
+          289.9
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "1611 Bearing (Flange INBOARD)",
+        "xy": [
+          890.2,
+          416.5
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "8.3": {
+    "raw": "raw_8_3.png",
+    "labels": [
+      {
+        "text": "1x M4x16 SHCS (from +Y)",
+        "xy": [
+          975.9,
+          423.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "LEFT Stop Plate + 1611 Bearing",
+        "xy": [
+          612.8,
+          316.1
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "1x M4 Nylock (Inboard)",
+        "xy": [
+          548.6,
+          513.7
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "REAR HOLE (140,136) LEAVE OPEN!",
+        "xy": [
+          546.2,
+          451.4
+        ],
+        "color": "red"
+      }
+    ]
+  },
+  "8.4": {
+    "raw": "raw_8_4.png",
+    "labels": [
+      {
+        "text": "1x M4x75 SHCS (75 mm long!)",
+        "xy": [
+          416.4,
+          520.2
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "10 mm Printed Spacer (OUTSIDE!)",
+        "xy": [
+          703.8,
+          469.0
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "1x M4 Nylock (Inboard)",
+        "xy": [
+          1039.6,
+          409.3
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "REAR HOLE (140,136) LEAVE OPEN!",
+        "xy": [
+          685.8,
+          428.5
+        ],
+        "color": "red"
+      }
+    ]
+  },
+  "9.1": {
+    "raw": "raw_9_1.png",
+    "labels": [
+      {
+        "text": "2x M4x40 SHCS (from +Y)",
+        "xy": [
+          926.1,
+          304.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Upper 24 mm Sleeve (140,136)",
+        "xy": [
+          583.9,
+          376.6
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Lower 32 mm Sleeve (164,104)",
+        "xy": [
+          665.2,
+          546.6
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Flush M4 Nylocks (clear belt!)",
+        "xy": [
+          525.2,
+          576.3
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "9.2": {
+    "raw": "raw_9_2.png",
+    "labels": [
+      {
+        "text": "2x 90 mm M4 Steel Rods (2808-0004-0090)",
+        "xy": [
+          507.3,
+          393.3
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Upper 24 mm Sleeve (140,136)",
+        "xy": [
+          827.2,
+          334.3
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Lower 75 mm Sleeve (164,104)",
+        "xy": [
+          784.1,
+          501.2
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "M4 Nylocks on BOTH ends!",
+        "xy": [
+          983.6,
+          464.3
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "10.1": {
+    "raw": "raw_10_1.png",
+    "labels": [
+      {
+        "text": "4x M4x10 BH (clears M1 inside rail)",
+        "xy": [
+          746.5,
+          420.6
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "M7 PETG-CF Clamp Saddle",
+        "xy": [
+          611.5,
+          262.4
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4 Nylocks inside rail",
+        "xy": [
+          746.5,
+          722.9
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "10.2": {
+    "raw": "raw_10_2.png",
+    "labels": [
+      {
+        "text": "2x M4x30 SHCS (heads on -X REAR!)",
+        "xy": [
+          527.4,
+          421.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x METAL Washers + 2x M4 Nylocks",
+        "xy": [
+          841.4,
+          297.9
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "20T Pulley + 2x M3x6 Set Screws",
+        "xy": [
+          887.7,
+          331.7
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "11.1": {
+    "raw": "raw_11_1.png",
+    "labels": [
+      {
+        "text": "5x TPU 95A Compliant Wheels",
+        "xy": [
+          726.3,
+          463.2
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Front 20T Pulley (Y=+92, 2x M3x6)",
+        "xy": [
+          954.2,
+          338.5
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Left & Right Swing Arms + 4x 1611",
+        "xy": [
+          399.9,
+          344.9
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "11.2": {
+    "raw": "raw_11_2.png",
+    "labels": [
+      {
+        "text": "Stage 1: 215 mm Belt (Y=+61.6)",
+        "xy": [
+          536.4,
+          355.8
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Stage 2: 260 mm Belt (Y=+92.0)",
+        "xy": [
+          806.2,
+          483.6
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "2x Pivot 20T Pulleys + 4x M3x6",
+        "xy": [
+          671.5,
+          186.2
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Left Driven REX Pivot Stub",
+        "xy": [
+          574.7,
+          377.7
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "12.1": {
+    "raw": "raw_12_1.png",
+    "labels": [
+      {
+        "text": "Left Long Funnel Wing (X=228)",
+        "xy": [
+          979.2,
+          313.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Right Short Funnel Wing (X=222)",
+        "xy": [
+          440.2,
+          430.4
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x16 SHCS + Nylocks",
+        "xy": [
+          388.7,
+          533.7
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "12.2": {
+    "raw": "raw_12_2.png",
+    "labels": [
+      {
+        "text": "S1 Servo + 4x M3x8 into inserts",
+        "xy": [
+          971.0,
+          407.1
+        ],
+        "color": "green"
+      },
+      {
+        "text": "4x M4x12 SHCS + Nylocks to upright",
+        "xy": [
+          474.3,
+          556.8
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "S1 Impact Guard Cage",
+        "xy": [
+          733.6,
+          597.8
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "12.3": {
+    "raw": "raw_12_3.png",
+    "labels": [
+      {
+        "text": "G407 Front Lip Blocker Gate",
+        "xy": [
+          637.9,
+          321.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "S1 4001 Coupler (leave LOOSE!)",
+        "xy": [
+          1100.4,
+          581.7
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Right 1611 Bearing + REX Stub",
+        "xy": [
+          398.5,
+          441.3
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "13.1": {
+    "raw": "raw_13_1.png",
+    "labels": [
+      {
+        "text": "4x M4x16 SHCS + Nylocks to crossbar",
+        "xy": [
+          666.4,
+          320.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "S3 Servo + 4x M3x10 into inserts",
+        "xy": [
+          955.7,
+          432.7
+        ],
+        "color": "green"
+      },
+      {
+        "text": "S3 4001 Coupler (leave loose)",
+        "xy": [
+          713.9,
+          325.0
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "14.1": {
+    "raw": "raw_14_1.png",
+    "labels": [
+      {
+        "text": "Seam A: 4x M3x12 (part1 <-> part2)",
+        "xy": [
+          1107.4,
+          275.6
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Seam B: 4x M3x12 (part2 <-> part3)",
+        "xy": [
+          855.0,
+          632.5
+        ],
+        "color": "green"
+      },
+      {
+        "text": "6x Ruthex M3 Inserts IN part3 arms!",
+        "xy": [
+          665.4,
+          749.8
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "lipColor V3 (2x M3x8)",
+        "xy": [
+          681.6,
+          771.1
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "14.2": {
+    "raw": "raw_14_2.png",
+    "labels": [
+      {
+        "text": "6x M3x12 TOP-DOWN part4 -> part3!",
+        "xy": [
+          651.8,
+          725.0
+        ],
+        "color": "green"
+      },
+      {
+        "text": "2x M4x10 BH rear collar (Z=192)",
+        "xy": [
+          1024.0,
+          189.9
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "2x M4x16 + Nylock mid saddle",
+        "xy": [
+          854.8,
+          461.9
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "14.3": {
+    "raw": "raw_14_3.png",
+    "labels": [
+      {
+        "text": "3-Prong Indexer Gate (centered in slits)",
+        "xy": [
+          677.1,
+          320.4
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "8 mm REX Indexer Shaft",
+        "xy": [
+          441.2,
+          543.5
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "S3 4001 Coupler (leave loose!)",
+        "xy": [
+          792.7,
+          450.1
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "15.1": {
+    "raw": "raw_15_1.png",
+    "labels": [
+      {
+        "text": "1x M3x25 SHCS + 7 mm M3 Flat Washer",
+        "xy": [
+          541.9,
+          578.5
+        ],
+        "color": "green"
+      },
+      {
+        "text": "18 mm Printed Sleeve (6 mm OD)",
+        "xy": [
+          752.5,
+          525.9
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "8.0 mm Blind Ruthex M3 Insert",
+        "xy": [
+          860.0,
+          499.1
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "15.2": {
+    "raw": "raw_15_2.png",
+    "labels": [
+      {
+        "text": "J2 1611 Bearing (32.2, 158.4)",
+        "xy": [
+          583.2,
+          399.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "3x M3x12 SHCS / side into J-chute",
+        "xy": [
+          510.1,
+          616.6
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Left & Right Magazine Shrouds (Y=+-51)",
+        "xy": [
+          742.2,
+          169.0
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "16.1": {
+    "raw": "raw_16_1.png",
+    "labels": [
+      {
+        "text": "4x M4x10 BH to right rail",
+        "xy": [
+          712.4,
+          533.2
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "2x M4x30 + 4x METAL Washers",
+        "xy": [
+          989.0,
+          392.8
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "2x M4 Nylocks on clamp ears",
+        "xy": [
+          701.3,
+          297.7
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "M8 Outboard Double-Shear Plate",
+        "xy": [
+          633.4,
+          185.3
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "16.2": {
+    "raw": "raw_16_2.png",
+    "labels": [
+      {
+        "text": "Gecko 2 Wheel + Dual Coaxial Arms",
+        "xy": [
+          558.8,
+          153.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Gecko 1 Wheel + Cantilever Arm",
+        "xy": [
+          920.3,
+          477.7
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "6x14 Steel Dowel (press/epoxy)",
+        "xy": [
+          662.5,
+          676.4
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "16.3": {
+    "raw": "raw_16_3.png",
+    "labels": [
+      {
+        "text": "B1 & B3: 213-3M-06 (Inboard Y=-59.8)",
+        "xy": [
+          465.0,
+          85.4
+        ],
+        "color": "green"
+      },
+      {
+        "text": "B2: 258-3M-06 (Outboard Y=-75.2)",
+        "xy": [
+          559.2,
+          250.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Gecko 2 Torsion Spring (J2 stub)",
+        "xy": [
+          543.7,
+          397.0
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Gecko 1 Extension Spring -> Step 15.1 pin",
+        "xy": [
+          915.8,
+          644.0
+        ],
+        "color": "red"
+      }
+    ]
+  },
+  "17.1": {
+    "raw": "raw_17_1.png",
+    "labels": [
+      {
+        "text": "3125 Injector UNDER Cast Acrylic Deck",
+        "xy": [
+          717.3,
+          416.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x14 + PRINTED Washers (DRY & SNUG!)",
+        "xy": [
+          716.3,
+          201.2
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Cast Acrylic Deck (Tap w/ SOAPY WATER!)",
+        "xy": [
+          847.0,
+          539.0
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "18.1": {
+    "raw": "raw_18_1.png",
+    "labels": [
+      {
+        "text": "2x M4x16 + PRINTED Washers + Nylocks",
+        "xy": [
+          645.0,
+          462.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "2x M4x8 UPWARD into tapped deck",
+        "xy": [
+          307.7,
+          547.9
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "Cast Acrylic Turret Deck (Z=216..222)",
+        "xy": [
+          874.3,
+          356.1
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "19.1": {
+    "raw": "raw_19_1.png",
+    "labels": [
+      {
+        "text": "Hood Hinge 1611 (Flange OUT)",
+        "xy": [
+          465.9,
+          183.2
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Main Shaft 1611 (Flange OUT)",
+        "xy": [
+          860.1,
+          480.7
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Pivot 1611 (Flange OUT)",
+        "xy": [
+          487.2,
+          592.9
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "RECUT Acrylic Side Plate (HAND fit!)",
+        "xy": [
+          714.5,
+          300.8
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "19.2": {
+    "raw": "raw_19_2.png",
+    "labels": [
+      {
+        "text": "3x M3x12 + Washers FROM INSIDE",
+        "xy": [
+          786.1,
+          434.7
+        ],
+        "color": "green"
+      },
+      {
+        "text": "2x M3x20 + Washers DOWN into shroud",
+        "xy": [
+          742.4,
+          323.9
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Printed Foot Bracket (M3 inserts)",
+        "xy": [
+          627.8,
+          489.8
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "19.3": {
+    "raw": "raw_19_3.png",
+    "labels": [
+      {
+        "text": "M4x25 + PRINTED Washer INBOARD",
+        "xy": [
+          948.4,
+          378.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "12 mm Printed Sleeve (6.5mm OD)",
+        "xy": [
+          623.6,
+          459.1
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "PRINTED Washer + Nylock (finger-tight!)",
+        "xy": [
+          489.8,
+          492.5
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "20.1": {
+    "raw": "raw_20_1.png",
+    "labels": [
+      {
+        "text": "5x M4x25 + PRINTED Washers + Nylocks",
+        "xy": [
+          420.7,
+          458.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "3x M4x14 + PRINTED Washers (tapped)",
+        "xy": [
+          427.6,
+          397.3
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "M5 (Left) & M6 (Right) PETG-CF Saddles",
+        "xy": [
+          1096.5,
+          270.0
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "20.2": {
+    "raw": "raw_20_2.png",
+    "labels": [
+      {
+        "text": "M6 1620 RPM (5203-2402-0003)",
+        "xy": [
+          386.9,
+          498.4
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x30 + 8x METAL Washers",
+        "xy": [
+          565.4,
+          459.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x M4 Nylocks on clamp ears",
+        "xy": [
+          344.7,
+          374.3
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "M5 1620 RPM (Left Saddle)",
+        "xy": [
+          1111.0,
+          353.6
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "21.1": {
+    "raw": "raw_21_1.png",
+    "labels": [
+      {
+        "text": "2x 3628 Steel Plates (counterbores OUT)",
+        "xy": [
+          691.4,
+          136.9
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x16 SHCS / stack (8x total)",
+        "xy": [
+          519.5,
+          396.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "M4 Nylocks flush in counterbores",
+        "xy": [
+          854.7,
+          315.3
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "21.2": {
+    "raw": "raw_21_2.png",
+    "labels": [
+      {
+        "text": "96 mm Rhino Wheel (centered Y=0)",
+        "xy": [
+          700.0,
+          264.9
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "2x Dual-Steel Inertia Stacks",
+        "xy": [
+          611.2,
+          308.6
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Main 8 mm REX Shaft (32, 324)",
+        "xy": [
+          389.2,
+          519.4
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "22.1": {
+    "raw": "raw_22_1.png",
+    "labels": [
+      {
+        "text": "72 mm Counter-Wheel (67.5 mm nip)",
+        "xy": [
+          652.7,
+          232.8
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Counter REX Shaft (through 30mm arc)",
+        "xy": [
+          968.0,
+          451.1
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "2x 6x14 Steel Spring Dowels",
+        "xy": [
+          936.4,
+          490.9
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "22.2": {
+    "raw": "raw_22_2.png",
+    "labels": [
+      {
+        "text": "16T PETG-CF Pulley (check M3x6 depth!)",
+        "xy": [
+          616.3,
+          130.8
+        ],
+        "color": "green"
+      },
+      {
+        "text": "245 mm 2:1 Overdrive Belt (R) / 260 (L)",
+        "xy": [
+          573.7,
+          442.3
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Return Spring -> lock Step 19.3 Nylock!",
+        "xy": [
+          743.5,
+          439.9
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "M6 32T Drive Pulley",
+        "xy": [
+          659.0,
+          673.6
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "23.1": {
+    "raw": "raw_23_1.png",
+    "labels": [
+      {
+        "text": "M4x45/50 BH HEADS INBOARD!",
+        "xy": [
+          1103.8,
+          532.7
+        ],
+        "color": "purple"
+      },
+      {
+        "text": "Printed Standoff Tubes (22.3L / 27.3R)",
+        "xy": [
+          876.0,
+          592.9
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "PRINTED Washers + Nylocks OUTBOARD",
+        "xy": [
+          758.0,
+          624.0
+        ],
+        "color": "cyan"
+      },
+      {
+        "text": "Acrylic Double-Shear Plate + 1611",
+        "xy": [
+          788.6,
+          348.6
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "24.1": {
+    "raw": "raw_24_1.png",
+    "labels": [
+      {
+        "text": "Twin-Ribbed Exit Hood (+0.16mm slip-fit)",
+        "xy": [
+          760.3,
+          317.5
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Right 8 mm REX Hinge Stub (to S6)",
+        "xy": [
+          330.6,
+          514.8
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "Left 8 mm REX Hinge Stub",
+        "xy": [
+          802.6,
+          360.2
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "24.2": {
+    "raw": "raw_24_2.png",
+    "labels": [
+      {
+        "text": "3x M3x12 + Washers FROM INSIDE",
+        "xy": [
+          390.7,
+          460.6
+        ],
+        "color": "green"
+      },
+      {
+        "text": "S6 Servo + 4x M3x10 into cradle",
+        "xy": [
+          898.4,
+          445.9
+        ],
+        "color": "green"
+      },
+      {
+        "text": "S6 4001 Coupler (leave loose for 25.1!)",
+        "xy": [
+          624.5,
+          378.6
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "25.1": {
+    "raw": "raw_25_1.png",
+    "labels": [
+      {
+        "text": "S6 Hood (24 deg stow -> lock Loctite!)",
+        "xy": [
+          475.3,
+          164.0
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "S1 Lip Gate (OPEN -> lock Loctite!)",
+        "xy": [
+          1110.8,
+          526.8
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "S3 Indexer (CLOSED -> lock Loctite!)",
+        "xy": [
+          669.3,
+          595.4
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "26.1": {
+    "raw": "raw_26_1.png",
+    "labels": [
+      {
+        "text": "throatColor V3 (Slot 1 \u2014 2x M3x8)",
+        "xy": [
+          1042.8,
+          273.9
+        ],
+        "color": "green"
+      },
+      {
+        "text": "ballCount1 2m Dist (Slot 2 \u2014 2x M3x8)",
+        "xy": [
+          836.3,
+          402.0
+        ],
+        "color": "green"
+      },
+      {
+        "text": "ballCount2 2m Dist (Slot 3 \u2014 2x M3x8)",
+        "xy": [
+          629.8,
+          530.1
+        ],
+        "color": "green"
+      },
+      {
+        "text": "lipColor V3 (from Step 14.1)",
+        "xy": [
+          438.6,
+          629.4
+        ],
+        "color": "dark"
+      }
+    ]
+  },
+  "27.1": {
+    "raw": "raw_27_1.png",
+    "labels": [
+      {
+        "text": "HuskyLens (38 deg nose-up)",
+        "xy": [
+          770.8,
+          276.0
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "2x M3x20 + Washers + Nylocks",
+        "xy": [
+          529.4,
+          467.4
+        ],
+        "color": "green"
+      },
+      {
+        "text": "2x M3x10 into L-bracket inserts",
+        "xy": [
+          640.7,
+          480.8
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "28.1": {
+    "raw": "raw_28_1.png",
+    "labels": [
+      {
+        "text": "R603.B Guarded Power Switch (3x M3x8)",
+        "xy": [
+          569.4,
+          413.3
+        ],
+        "color": "green"
+      },
+      {
+        "text": "G409 Left & Right 40 deg Shed Shields",
+        "xy": [
+          476.7,
+          436.7
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "12x M3x12 + Washers UP from under deck",
+        "xy": [
+          569.4,
+          674.2
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "29.1": {
+    "raw": "raw_29_1.png",
+    "labels": [
+      {
+        "text": "12V Battery -> Switch -> Exp -> Ctrl -> 3125",
+        "xy": [
+          816.4,
+          688.2
+        ],
+        "color": "red"
+      },
+      {
+        "text": "Exp Hub: Left Motors + 4x I2C (0,1,2,3)",
+        "xy": [
+          581.4,
+          596.2
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Ctrl Hub: Right Motors + Pinpoint(1) + Husky(2)",
+        "xy": [
+          877.3,
+          482.7
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "3125 Injector: S1(600), S3(300), S6(900mm)",
+        "xy": [
+          554.7,
+          448.2
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "30.1": {
+    "raw": "raw_30_1.png",
+    "labels": [
+      {
+        "text": "Right Top & Bottom Slide Rails",
+        "xy": [
+          606.6,
+          235.1
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "4x M4x16 SHCS directly into towers",
+        "xy": [
+          649.5,
+          302.3
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x M4 Nylocks inside towers",
+        "xy": [
+          854.7,
+          264.9
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "30.2": {
+    "raw": "raw_30_2.png",
+    "labels": [
+      {
+        "text": "Top: 2x M4x60 -> top-tab M4 inserts",
+        "xy": [
+          848.5,
+          339.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "4x 45.5 mm Printed Spacer Tubes",
+        "xy": [
+          718.8,
+          424.4
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "Bottom: 3x PRINTED Washers + M4x60 -> Sq Nuts!",
+        "xy": [
+          848.5,
+          684.9
+        ],
+        "color": "cyan"
+      }
+    ]
+  },
+  "30.3": {
+    "raw": "raw_30_3.png",
+    "labels": [
+      {
+        "text": "Slide 149 Red/Blue Signs into Rails!",
+        "xy": [
+          336.2,
+          516.5
+        ],
+        "color": "red"
+      },
+      {
+        "text": "R102 Stowed: 444 x 448 x 442 mm (< 18 in!)",
+        "xy": [
+          655.9,
+          54.0
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "HIVE-QUEEN (FTC 149) READY TO COMPETE!",
+        "xy": [
+          706.4,
+          743.6
+        ],
+        "color": "dark"
+      }
+    ]
+  }
+}
