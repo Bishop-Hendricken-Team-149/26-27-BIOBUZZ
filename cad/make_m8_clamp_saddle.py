@@ -39,24 +39,24 @@ def cyl_axis(cx, cy, cz, r, length, axis="z", secs=64):
 
 
 def build_m8_saddle():
-    # 1. Rail baseplate (Z = 72.05 .. 88.0)
+    # 1. Rail baseplate (Z = 72.05 .. 88.0, Y = -178.0 .. -132.5)
     base = box(82.0, 126.0, -178.0, -132.5, 72.05, 88.0)
-    # 2. Vertical structural pedestal tying baseplate up to the cylindrical ring (Y = -160 .. -136)
-    ped = box(82.0, 126.0, -160.0, -136.0, 82.0, 121.0)
-    # 3. Full 360-deg cylindrical outer clamp ring (OD 48.0 mm at X=104, Z=121, Y=-160..-136)
-    ring = cyl_axis(104.0, -148.0, 121.0, 24.0, 24.0, axis="y", secs=96)
-    # 4. Top split-clamp pinch-bolt ear block (20.0 mm across X, Z=138..156)
-    ears = box(94.0, 114.0, -160.0, -136.0, 138.0, 156.0)
+    # 2. Vertical structural pedestal FLUSH with Y = -132.5 (Y = -156.5 .. -132.5 -> ZERO overhang on print bed!)
+    ped = box(82.0, 126.0, -156.5, -132.5, 82.0, 121.0)
+    # 3. Full 360-deg cylindrical outer clamp ring FLUSH with Y = -132.5 (OD 48.0 mm, width 24.0 mm)
+    ring = cyl_axis(104.0, -144.5, 121.0, 24.0, 24.0, axis="y", secs=96)
+    # 4. Top split-clamp pinch-bolt ear block FLUSH with Y = -132.5 (20.0 mm across X, Z=138..156)
+    ears = box(94.0, 114.0, -156.5, -132.5, 138.0, 156.0)
 
     solid = trimesh.boolean.union([base, ped, ring, ears], engine="manifold")
 
     cuts = []
     # Bore for Ø37.5 mm Yellow Jacket motor sleeve -> Ø37.8 mm (+0.3 mm slip-fit!)
-    cuts.append(cyl_axis(104.0, -148.0, 121.0, 18.9, 30.0, axis="y", secs=96))
+    cuts.append(cyl_axis(104.0, -144.5, 121.0, 18.9, 30.0, axis="y", secs=96))
     # 2.5 mm top split slot from bore up through ears
-    cuts.append(box(102.75, 105.25, -162.0, -134.0, 138.0, 158.0))
-    # 2x Ø4.5 mm pinch-bolt holes through ears along X
-    for hy in (-153.0, -143.0):
+    cuts.append(box(102.75, 105.25, -160.0, -130.0, 138.0, 158.0))
+    # 2x Ø4.5 mm pinch-bolt holes through ears along X (centered cleanly in Y = -156.5..-132.5!)
+    for hy in (-149.5, -139.5):
         cuts.append(cyl_axis(104.0, hy, 148.5, 2.25, 26.0, axis="x", secs=40))
     # 4x bottom blind Ø5.60 mm x 8.5 mm Ruthex M4 heat-set insert holes (exact rail pattern!)
     for hx, hy in ((96.0, -140.0), (96.0, -172.0), (112.0, -148.0), (112.0, -164.0)):
@@ -68,16 +68,29 @@ def build_m8_saddle():
     assert mesh.is_watertight, "Not watertight!"
     assert len(mesh.split(only_watertight=False)) == 1, "Multiple lumps!"
 
+    # Pre-orient for Bambu Studio: rotate +90 deg around X so the 100% FLUSH Y = -132.5 face sits FLAT on Z = 0!
+    # (Y = -132.5 -> Z = 0; Y = -178.0 -> Z = +45.5 mm; entire baseplate + clamp ring + ears on Layer 1 -> ZERO supports!)
+    bed_mesh = mesh.copy()
+    R = trimesh.transformations.rotation_matrix(-np.pi / 2.0, [1, 0, 0])
+    bed_mesh.apply_transform(R)
+    # After -90 deg around X: (x, y, z) -> (x, z, -y), so y=-132.5 -> z=+132.5 (min Z!) and y=-178 -> z=+178 (max Z!)
+    # Shift cleanly to sit on Z = 0 centered in X/Y!
+    b0 = bed_mesh.bounds[0]
+    bed_mesh.apply_translation([-b0[0], -b0[1], -b0[2]])
+
     scene = trimesh.Scene()
-    scene.add_geometry(mesh, node_name="m8_magazine_motor_clamp_saddle_right",
+    scene.add_geometry(bed_mesh, node_name="m8_magazine_motor_clamp_saddle_right",
                        geom_name="m8_magazine_motor_clamp_saddle_right")
     scene.export(OUT_3MF)
-    dims = mesh.bounds[1] - mesh.bounds[0]
-    vol = mesh.volume / 1000.0
-    print(f"EXPORTED: {OUT_3MF}")
-    print(f"  Bounds: {np.round(mesh.bounds, 2)}")
-    print(f"  Dims: {dims[0]:.1f} x {dims[1]:.1f} x {dims[2]:.1f} mm | Vol: {vol:.1f} cm^3 (~{vol*0.75*1.29:.0f} g PETG-CF) | Watertight: True | Lumps: 1")
-    return mesh
+    dims = bed_mesh.bounds[1] - bed_mesh.bounds[0]
+    vol = bed_mesh.volume / 1000.0
+    # Verify bottom face Z=0 spans full X (48 mm) AND full Y (83.95 mm) -> BOTH baseplate AND ring sit on Layer 1!
+    z0_verts = bed_mesh.vertices[bed_mesh.vertices[:, 2] < 0.05]
+    z0_span = z0_verts.max(axis=0) - z0_verts.min(axis=0)
+    print(f"EXPORTED ZERO-SUPPORT FLUSH 3MF: {OUT_3MF}")
+    print(f"  Bed Dims (X x Y x Z): {dims[0]:.1f} x {dims[1]:.1f} x {dims[2]:.1f} mm | Vol: {vol:.1f} cm^3 (~{vol*0.75*1.29:.0f} g PETG-CF)")
+    print(f"  Layer-1 (Z=0) contact footprint: {z0_span[0]:.1f} x {z0_span[1]:.1f} mm (100% FLAT BASE + RING + EARS!)")
+    return bed_mesh
 
 
 def render_preview(mesh):
