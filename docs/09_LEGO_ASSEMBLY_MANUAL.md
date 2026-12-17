@@ -281,19 +281,21 @@
 
 ---
 
-### Step 7.4 — Bolt 1209 Nested Battery Mount on Rear Crossbar & Load 12V Battery
-*Fasten 1209 mount atop rear 10-hole crossbar (4x M4x12 + Nylocks) & slide in 12V NiMH battery (XT30 rear-left)*
+### Step 7.4 — Bolt 3D-Printed Velcro Battery Cradle on Rear Crossbar & Strap 12V Battery
+*Bolt battery_velcro_cradle_12v.3mf at Y=±44/±76 (clears Pod Y!) w/ 4-8x M4x12 + Nylocks & cinch 2x 1-in Velcro straps*
+
+> **PRO TIP:** R501 SAFE: All 8 M4 counterbores recess bolt heads below the battery floor so they can't puncture the pack wrap. Route 2x 1-in Velcro straps through the underside tunnels before bolting down!
 
 ![Step 7.4 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_7_4.png)
 
 | Qty | Part |
 |---:|---|
-| **1x** | 1209 Nested Battery Mount |
-| **1x** | 12V NiMH Battery (3100-0012-0020) |
+| **1x** | battery_velcro_cradle_12v.3mf (PLA+ / PETG, 0 supports — or 1209 mount) |
+| **1+2x** | 12V NiMH Battery (3100-0012-0020 or REV) + 2x 1-in Velcro Straps |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M4x12 SHCS`** | **4x** | 3 mm | 1209 mount base to top web of rear crossbar (X=-192) | 4x M4 Nylock inside crossbar |
+| **`M4x12 SHCS`** | **4-8x** | 3 mm | Recessed counterbored holes at Y=±44 & ±76 (100% clear of Pod Y!) | 4-8x M4 Nylock inside crossbar |
 
 ---
 
@@ -302,7 +304,7 @@
 ### Step 8.1 — Bolt Both 4-Hole Intake Uprights Vertically Onto Front Rails (X=+156)
 *Mount 1201 Quad Block inside bottom of EACH upright: 4x M4x12 UP from rail + 4x M4x10 BH into Quad Block sides*
 
-> **WARNING:** ORIENTATION: Left upright's solid web faces INBOARD (Y=+132); Right upright's solid web faces OUTBOARD (Y=-180) to match the flat left vs. long-boss right stop plates!
+> **WARNING:** SYMMETRIC ORIENTATION: Mount BOTH Left & Right 4-hole uprights with their solid aluminum web facing INBOARD (Y=±132 mm) and open mouth facing OUTBOARD (Y=±180 mm) — eliminates all long bolts & 90 mm rods!
 
 ![Step 8.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_8_1.png)
 
@@ -325,7 +327,7 @@
 
 | Qty | Part |
 |---:|---|
-| **2x** | intake_upright_bearing_and_stop_plate_left/right.3mf |
+| **2x** | intake_upright_bearing_and_stop_plate_left & _right_mirrored.3mf (both flat!) |
 | **2x** | 1611-0514-4008 Flanged Bearings |
 
 ---
@@ -345,28 +347,27 @@
 
 ---
 
-### Step 8.4 — Mount RIGHT Stop Plate — FRONT Hole (172, 136) With 10 mm Spacer OUTSIDE!
-*Stack from outside (-Y): M4x75 SHCS -> 10 mm Printed Spacer OUTSIDE upright -> upright + boss -> M4 Nylock inboard*
+### Step 8.4 — Mount RIGHT Mirrored Stop Plate — FRONT Hole (172, 136) ONLY (Symmetric!)
+*Exact mirror of Step 8.3! Pass 1x M4x16 SHCS from outside (-Y) through flipped upright web + plate -> M4 Nylock inboard!*
 
-> **WARNING:** 10 mm SPACER OUTSIDE WEB: Keeps M4x75 protrusion inboard to 9.0 mm (7 mm clear of right intake arm!).
+> **PRO TIP:** SYMMETRIC UPRIGHT WIN: Because you flipped the right 4-hole upright 180 deg (web INBOARD at Y=-132), the right side uses the exact same flat mirrored plate + 1x M4x16 + Nylock as the left side!
 
 ![Step 8.4 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_8_4.png)
 
 | Qty | Part |
 |---:|---|
-| **1x** | RIGHT Bearing/Stop Plate + 1611 Bearing |
-| **1x** | right_stop_plate_head_spacer_10mm.3mf |
+| **1x** | intake_upright_bearing_and_stop_plate_right_mirrored.3mf + 1611 Bearing |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M4x75 SHCS`** | **1x** | 3 mm | RIGHT FRONT hole (172,136) + 10 mm spacer OUTSIDE | 1x M4 Nylock inboard (7mm clear!) |
+| **`M4x16 SHCS`** | **1x** | 3 mm | RIGHT FRONT hole (172, 136) ONLY (ZERO M4x75 or 10mm spacer!) | 1x M4 Nylock inboard |
 
 ---
 
 ### Step 9.1 — Install LEFT Upper (24 mm) & Lower (32 mm) Printed-Sleeve Hard Stops
-*Drive 1x M4x40 through EACH printed sleeve + upright web -> lock flush with M4 Nylocks at Y=+95 (3mm clear of belt!)*
+*Drive 1x M4x40 (or spare M4x45 BH + 4 printed washers) through EACH sleeve -> lock flush with M4 Nylocks at Y=+95!*
 
-> **WARNING:** LEFT BELT CLEARANCE: Trim/seat both M4x40 tips FLUSH inside the nylocks at Y=+95 mm so the stage-2 intake belt (Y=+92 mm) has 3 mm clean clearance!
+> **WARNING:** LEFT BELT CLEARANCE: Seat both bolt tips FLUSH inside the nylocks at Y=+95 mm so the stage-2 intake belt (Y=+92 mm) has 3 mm clean clearance! (Spare M4x45 BH + 4 printed washers works with zero extra order!)
 
 ![Step 9.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_9_1.png)
 
@@ -377,24 +378,27 @@
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M4x40 SHCS`** | **1x** | 3 mm | LEFT UPPER (140,136) -> plate -> 24 mm sleeve | M4 Nylock flush at Y=+95 |
-| **`M4x40 SHCS`** | **1x** | 3 mm | LEFT LOWER (164,104) -> web -> 32 mm sleeve | M4 Nylock flush at Y=+95 |
+| **`M4x40 SHCS`** | **1x** | 3 mm | LEFT UPPER (140,136) -> plate -> 24 mm sleeve (or M4x45 BH + 4 washers) | M4 Nylock flush at Y=+95 |
+| **`M4x40 SHCS`** | **1x** | 3 mm | LEFT LOWER (164,104) -> web -> 32 mm sleeve (or M4x45 BH + 4 washers) | M4 Nylock flush at Y=+95 |
 
 ---
 
-### Step 9.2 — Install RIGHT Upper (24 mm) & Lower (75 mm) Steel-Rod Hard Stops
-*Slide 2x 90 mm M4 Threaded Rods (2808-0004-0090 — zero cutting!) through upright + sleeves & lock M4 Nylocks on BOTH ends!*
+### Step 9.2 — Install RIGHT Symmetric Upper (24 mm) & Lower (32 mm) Hard Stops!
+*Exact mirror of Step 9.1 — ZERO 90 mm rods! Drive 2x M4x40 (or spare M4x45 BH + 4 washers) -> 24 & 32 mm sleeves -> Nylocks!*
+
+> **PRO TIP:** ZERO 90 mm RODS NEEDED: With the right upright flipped 180 deg (web INBOARD at Y=-132), both right hard stops are 100% identical mirrors of Step 9.1 using 24 mm + 32 mm sleeves & M4x40 (or spare M4x45 BH + 4 printed washers)!
 
 ![Step 9.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_9_2.png)
 
 | Qty | Part |
 |---:|---|
-| **1+1x** | intake_upper_stop_sleeve_24mm.3mf & intake_lower_stop_sleeve_right_75mm.3mf |
-| **2x** | 90 mm M4 Threaded Rods (2808-0004-0090 — NO cutting needed!) |
+| **1x** | intake_upper_stop_sleeve_24mm.3mf (4.3x8x24 mm) |
+| **1x** | intake_lower_stop_sleeve_left_32mm.3mf (print 2nd copy — NO 75 mm sleeve!) |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`90mm M4 Rod`** | **2x** | 7 mm | Upper (140,136) + Lower (164,104) through upright + sleeves | 4x M4 Nylocks (BOTH ends!) |
+| **`M4x40 SHCS`** | **1x** | 3 mm | RIGHT UPPER (140,136) -> plate -> 24 mm sleeve (or M4x45 BH + 4 washers) | M4 Nylock inboard at Y=-95 |
+| **`M4x40 SHCS`** | **1x** | 3 mm | RIGHT LOWER (164,104) -> web -> 32 mm sleeve (or M4x45 BH + 4 washers) | M4 Nylock inboard at Y=-95 |
 
 ---
 

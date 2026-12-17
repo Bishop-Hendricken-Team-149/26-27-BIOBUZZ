@@ -217,13 +217,23 @@ def draw_substep_page(c, sub, page_num, total_pages):
     c.drawString(box_x + 11, main_y0 + 18, "Blue=M4 SHCS  Purple=M4 BH  Green=M3")
     c.drawString(box_x + 11, main_y0 + 9,  "Cyan=Nylock/Washer  Orange=Sleeve  Gold=Insert")
 
-    # RIGHT HUGE STUDIO 3D EXPLODED RENDER (headerless pdf_X_Y.png -> fills entire card!)
+    # RIGHT HUGE STUDIO 3D EXPLODED RENDER (auto-crop 84px standalone header bar -> zero duplicate headers!)
     vis_x = box_x + box_w + 10
     vis_w = PAGE_W - vis_x - 14
-    img_p = os.path.join(SUB_DIR, f"pdf_{slug}.png")
-    if not os.path.exists(img_p):
-        img_p = os.path.join(SUB_DIR, f"studio_{slug}.png")
-    v2.draw_image_fit(c, img_p, vis_x, main_y0, vis_w, main_h, border=True, radius=8)
+    img_p = os.path.join(SUB_DIR, f"studio_{slug}.png")
+    crop_p = os.path.join(SUB_DIR, f"_tmp_pdf_{slug}.png")
+    if os.path.exists(img_p):
+        from PIL import Image as _PIL
+        with _PIL.open(img_p) as _im:
+            _w, _h = _im.size
+            _im.crop((0, 84, _w, _h)).save(crop_p)
+        v2.draw_image_fit(c, crop_p, vis_x, main_y0, vis_w, main_h, border=True, radius=8)
+        try:
+            os.remove(crop_p)
+        except OSError:
+            pass
+    else:
+        v2.draw_image_fit(c, img_p, vis_x, main_y0, vis_w, main_h, border=True, radius=8)
 
     # Optional bottom ORDER TRAP / WARNING / TIP banner
     if warn:
