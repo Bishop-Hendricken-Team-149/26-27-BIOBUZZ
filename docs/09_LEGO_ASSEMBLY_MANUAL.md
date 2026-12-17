@@ -121,6 +121,8 @@
 ### Step 4.2 — Mount All 4 Drive Motors Inside Left & Right 17-Hole Rails
 *Bolt each Quad Block inside the rail (4x M4x8 SHCS) & slide 2315 Miter Pinion loosely onto each motor shaft*
 
+> **STOP — ORDER TRAP:** ORDER TRAP — M7 & M8 SADDLES FIRST! Before bolting M1 (front-left) and M3 (front-right) inside the rails, press 4x M4 inserts into M7 & M8 saddle bottoms and bolt BOTH saddles UPWARD through the rail webs w/ 4x M4x10 BH! (If already installed, just drop M1/M3's 4 Quad Block screws for 60 sec.)
+
 ![Step 4.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_4_2.png)
 
 | Qty | Part |
@@ -402,18 +404,21 @@
 
 ---
 
-### Step 10.1 — Bolt M7 Intake Motor Saddle onto the Left 17-Hole Rail
-*Fasten PETG-CF m7_intake_motor_clamp_saddle_left with 4x low-profile M4x10 BH + Nylocks (clears M1 motor!)*
+### Step 10.1 — Press 4x M4 Inserts Into M7 Saddle Bottom & Bolt UP From Inside Rail
+*Heat-set 4x Ruthex M4 inserts into bottom 5.6 mm holes -> drive 4x M4x10 BH UPWARD from inside rail (clears M1!)*
+
+> **PRO TIP:** ACCESS TIP: Bolt M7 saddle UP from inside the rail BEFORE tightening M1 drive motor (or drop M1's Quad Block slightly for easy 2.5 mm hex access). The 2.2 mm button head clears M1 cleanly!
 
 ![Step 10.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_10_1.png)
 
 | Qty | Part |
 |---:|---|
 | **1x** | m7_intake_motor_clamp_saddle_left.3mf (MUST BE PETG-CF/PETG!) |
+| **4x** | Ruthex M4x8.1 Brass Heat-Set Inserts (bottom face!) |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M4x10 BH`** | **4x** | 2.5 mm | Saddle base to left 17-hole rail top (low-profile clears M1!) | 4x M4 Nylock inside rail |
+| **`M4x10 BH`** | **4x** | 2.5 mm | Driven UPWARD from inside left 17-hole rail into bottom M4 inserts | Threads into 4x M4 inserts · 0 nylocks! |
 
 ---
 
@@ -627,21 +632,21 @@
 ---
 
 ### Step 16.1 — Bolt M8 Rail Saddle & Clamp M8 (1150 RPM) with Outboard Double-Shear Plate
-*Fasten rail saddle (4x M4x10 BH) + slide PETG-CF double-shear split-clamp onto M8 -> 2x M4x30 + 4x METAL washers!*
+*4x M4 inserts in M8 saddle bottom -> 4x M4x10 BH UP from rail | Clamp M8 in BOTH rail saddle & shear plate (4x M4x30)!*
 
-> **WARNING:** METAL WASHERS ONLY: Use STEEL M4 washers on both sides of the M8 split-clamp pinch bolts!
+> **WARNING:** METAL WASHERS ONLY: Use STEEL M4 washers on both sides of ALL 4 M8 split-clamp pinch bolts (2 on full-height rail saddle + 2 on outboard double-shear plate)!
 
 ![Step 16.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_1.png)
 
 | Qty | Part |
 |---:|---|
 | **1x** | 5203 1150 RPM Motor M8 (5203-2402-0005) |
-| **2x** | m8_magazine_motor_clamp_saddle_right & magazine_outboard_double_shear_plate_right (PETG-CF!) |
+| **2x** | m8_magazine_motor_clamp_saddle_right (Ø37.8mm clamp!) & magazine_outboard_double_shear_plate_right (PETG-CF!) |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M4x10 BH`** | **4x** | 2.5 mm | M8 rail saddle onto right 17-hole rail (clears M3!) | 4x M4 Nylock inside rail |
-| **`M4x30 SHCS`** | **2x** | 3 mm | Double-shear plate Ø36.4 mm split-clamp ears | 4x METAL M4 washers + 2x M4 Nylock |
+| **`M4x10 BH`** | **4x** | 2.5 mm | Driven UPWARD from inside right 17-hole rail into bottom M4 inserts! | Into 4x Ruthex M4 inserts · 0 nylocks |
+| **`M4x30 SHCS`** | **4x** | 3 mm | 2 on rail saddle top ears (Ø37.8) + 2 on double-shear collar (Ø36.4) | 8x METAL M4 washers + 4x M4 Nylock |
 
 ---
 

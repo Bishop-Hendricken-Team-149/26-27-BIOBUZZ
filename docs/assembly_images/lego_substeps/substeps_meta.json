@@ -734,28 +734,28 @@
     "raw": "raw_10_1.png",
     "labels": [
       {
-        "text": "4x M4x10 BH (clears M1 inside rail)",
+        "text": "4x M4x10 BH UP from inside rail!",
         "xy": [
-          746.5,
-          420.6
+          715.7,
+          776.3
         ],
         "color": "purple"
       },
       {
-        "text": "M7 PETG-CF Clamp Saddle",
+        "text": "4x Ruthex M4 Inserts in bottom face",
         "xy": [
-          611.5,
-          262.4
+          715.7,
+          526.8
         ],
-        "color": "dark"
+        "color": "amber"
       },
       {
-        "text": "4x M4 Nylocks inside rail",
+        "text": "M7 PETG-CF Clamp Saddle",
         "xy": [
-          746.5,
-          722.9
+          593.6,
+          177.0
         ],
-        "color": "cyan"
+        "color": "dark"
       }
     ]
   },
@@ -1127,34 +1127,34 @@
     "raw": "raw_16_1.png",
     "labels": [
       {
-        "text": "4x M4x10 BH to right rail",
+        "text": "4x M4x10 BH UP into M8 bottom inserts",
         "xy": [
-          712.4,
-          533.2
+          661.8,
+          829.0
         ],
         "color": "purple"
       },
       {
-        "text": "2x M4x30 + 4x METAL Washers",
+        "text": "2x M4x30 + METAL Washers (Rail Saddle)",
         "xy": [
-          989.0,
-          392.8
+          553.0,
+          298.0
         ],
         "color": "blue"
       },
       {
-        "text": "2x M4 Nylocks on clamp ears",
+        "text": "2x M4x30 + Washers (Double-Shear)",
         "xy": [
-          701.3,
-          297.7
+          995.1,
+          563.3
         ],
-        "color": "cyan"
+        "color": "blue"
       },
       {
-        "text": "M8 Outboard Double-Shear Plate",
+        "text": "Full-Height M8 PETG-CF Clamp Saddle",
         "xy": [
-          633.4,
-          185.3
+          629.4,
+          436.2
         ],
         "color": "dark"
       }
