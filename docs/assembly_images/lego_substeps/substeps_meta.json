@@ -623,20 +623,20 @@
     "raw": "raw_8_4.png",
     "labels": [
       {
-        "text": "1x M4x75 SHCS (75 mm long!)",
+        "text": "1x M4x16 SHCS (from -Y, NO M4x75!)",
         "xy": [
-          416.4,
-          520.2
+          700.3,
+          469.7
         ],
         "color": "blue"
       },
       {
-        "text": "10 mm Printed Spacer (OUTSIDE!)",
+        "text": "RIGHT Mirrored Flat Plate + 1611",
         "xy": [
-          703.8,
-          469.0
+          914.7,
+          291.9
         ],
-        "color": "amber"
+        "color": "dark"
       },
       {
         "text": "1x M4 Nylock (Inboard)",
@@ -649,8 +649,8 @@
       {
         "text": "REAR HOLE (140,136) LEAVE OPEN!",
         "xy": [
-          685.8,
-          428.5
+          893.6,
+          391.6
         ],
         "color": "red"
       }
@@ -660,7 +660,7 @@
     "raw": "raw_9_1.png",
     "labels": [
       {
-        "text": "2x M4x40 SHCS (from +Y)",
+        "text": "2x M4x40 (or M4x45 BH + washers)",
         "xy": [
           926.1,
           304.0
@@ -697,10 +697,10 @@
     "raw": "raw_9_2.png",
     "labels": [
       {
-        "text": "2x 90 mm M4 Steel Rods (2808-0004-0090)",
+        "text": "2x M4x40 (or M4x45 BH + washers)",
         "xy": [
-          507.3,
-          393.3
+          524.5,
+          390.1
         ],
         "color": "blue"
       },
@@ -713,18 +713,18 @@
         "color": "amber"
       },
       {
-        "text": "Lower 75 mm Sleeve (164,104)",
+        "text": "Lower 32 mm Sleeve (164,104)",
         "xy": [
-          784.1,
-          501.2
+          866.7,
+          485.9
         ],
         "color": "amber"
       },
       {
-        "text": "M4 Nylocks on BOTH ends!",
+        "text": "M4 Nylocks inboard (NO 90 mm rods!)",
         "xy": [
-          983.6,
-          464.3
+          990.5,
+          463.1
         ],
         "color": "cyan"
       }
@@ -792,7 +792,7 @@
     "raw": "raw_11_1.png",
     "labels": [
       {
-        "text": "5x TPU 95A Compliant Wheels",
+        "text": "5x TPU Wheels @ Y -72/-38/0/+38/+72 (twist-test!)",
         "xy": [
           726.3,
           463.2
@@ -845,12 +845,12 @@
         "color": "green"
       },
       {
-        "text": "Left Driven REX Pivot Stub",
+        "text": "REX Collars: Y+108.4 & Y+134.6 (left stub)",
         "xy": [
-          574.7,
-          377.7
+          808.2,
+          188.8
         ],
-        "color": "blue"
+        "color": "amber"
       }
     ]
   },
@@ -932,7 +932,7 @@
         "color": "amber"
       },
       {
-        "text": "Right 1611 Bearing + REX Stub",
+        "text": "Right 24 mm stub + 5 mm collar (1611 is in the gate)",
         "xy": [
           398.5,
           441.3
@@ -1042,24 +1042,24 @@
       {
         "text": "3-Prong Indexer Gate (centered in slits)",
         "xy": [
-          677.1,
-          320.4
+          709.6,
+          338.2
         ],
         "color": "dark"
       },
       {
-        "text": "8 mm REX Indexer Shaft",
+        "text": "90.3 mm REX Shaft: slide +Y 23 mm LAST",
         "xy": [
-          441.2,
-          543.5
+          522.9,
+          514.8
         ],
         "color": "blue"
       },
       {
         "text": "S3 4001 Coupler (leave loose!)",
         "xy": [
-          792.7,
-          450.1
+          801.2,
+          440.9
         ],
         "color": "amber"
       }
@@ -1106,15 +1106,15 @@
         "color": "blue"
       },
       {
-        "text": "3x M3x12 SHCS / side into J-chute",
+        "text": "4x M3 inserts in shroud TOP faces (Z=216)",
         "xy": [
-          510.1,
-          616.6
+          409.8,
+          111.8
         ],
-        "color": "green"
+        "color": "amber"
       },
       {
-        "text": "Left & Right Magazine Shrouds (Y=+-51)",
+        "text": "NO J-chute bolts \u2014 shrouds hang from deck",
         "xy": [
           742.2,
           169.0
@@ -1186,6 +1186,14 @@
           676.4
         ],
         "color": "amber"
+      },
+      {
+        "text": "J2 LEFT pin 20 mm + REX collar",
+        "xy": [
+          782.2,
+          293.7
+        ],
+        "color": "amber"
       }
     ]
   },
@@ -1232,24 +1240,24 @@
       {
         "text": "3125 Injector UNDER Cast Acrylic Deck",
         "xy": [
-          717.3,
-          416.5
+          744.8,
+          449.8
         ],
         "color": "dark"
       },
       {
-        "text": "4x M4x14 + PRINTED Washers (DRY & SNUG!)",
+        "text": "4x M4x20 UP from below (3125 kit screws)",
         "xy": [
-          716.3,
-          201.2
+          743.9,
+          464.8
         ],
         "color": "blue"
       },
       {
         "text": "Cast Acrylic Deck (Tap w/ SOAPY WATER!)",
         "xy": [
-          847.0,
-          539.0
+          853.5,
+          527.5
         ],
         "color": "amber"
       }
@@ -1259,26 +1267,26 @@
     "raw": "raw_18_1.png",
     "labels": [
       {
-        "text": "2x M4x16 + PRINTED Washers + Nylocks",
+        "text": "2x M4x16 + 1 PRINTED Washer + Nylock",
         "xy": [
-          645.0,
-          462.4
+          657.6,
+          430.9
         ],
         "color": "blue"
       },
       {
-        "text": "2x M4x8 UPWARD into tapped deck",
+        "text": "2x M4x8 UP from inside crossbar",
         "xy": [
-          307.7,
-          547.9
+          943.2,
+          450.7
         ],
-        "color": "cyan"
+        "color": "purple"
       },
       {
         "text": "Cast Acrylic Turret Deck (Z=216..222)",
         "xy": [
-          874.3,
-          356.1
+          834.3,
+          325.9
         ],
         "color": "dark"
       }
@@ -1354,28 +1362,28 @@
     "raw": "raw_19_3.png",
     "labels": [
       {
-        "text": "M4x25 + PRINTED Washer INBOARD",
+        "text": "M4x12 BH + PRINTED Washer INBOARD",
         "xy": [
           948.4,
           378.0
         ],
-        "color": "blue"
+        "color": "purple"
       },
       {
-        "text": "12 mm Printed Sleeve (6.5mm OD)",
+        "text": "1501 6x12 mm M4 Standoff",
         "xy": [
           623.6,
-          459.1
+          358.6
         ],
-        "color": "amber"
+        "color": "dark"
       },
       {
-        "text": "PRINTED Washer + Nylock (finger-tight!)",
+        "text": "M4x6 BH + Washer OUTBOARD (after 22.2)",
         "xy": [
           489.8,
           492.5
         ],
-        "color": "cyan"
+        "color": "purple"
       }
     ]
   },
@@ -1391,7 +1399,7 @@
         "color": "blue"
       },
       {
-        "text": "3x M4x14 + PRINTED Washers (tapped)",
+        "text": "3x M4x14 + 1 PRINTED Washer (tapped)",
         "xy": [
           427.6,
           397.3
@@ -1399,7 +1407,7 @@
         "color": "purple"
       },
       {
-        "text": "M5 (Left) & M6 (Right) PETG-CF Saddles",
+        "text": "EMPTY M5 & M6 Saddles (motors OUT!)",
         "xy": [
           1096.5,
           270.0
@@ -1412,36 +1420,28 @@
     "raw": "raw_20_2.png",
     "labels": [
       {
-        "text": "M6 1620 RPM (5203-2402-0003)",
+        "text": "LEFT 22 mm stub + REX collar outboard",
         "xy": [
-          386.9,
-          498.4
+          441.2,
+          510.9
         ],
-        "color": "dark"
+        "color": "amber"
       },
       {
-        "text": "4x M4x30 + 8x METAL Washers",
+        "text": "RIGHT stub + M6 stub coupler",
         "xy": [
-          565.4,
-          459.4
+          928.5,
+          646.4
         ],
         "color": "blue"
       },
       {
-        "text": "4x M4 Nylocks on clamp ears",
+        "text": "2x 6x14 Steel Spring Dowels",
         "xy": [
-          344.7,
-          374.3
+          936.4,
+          434.9
         ],
-        "color": "cyan"
-      },
-      {
-        "text": "M5 1620 RPM (Left Saddle)",
-        "xy": [
-          1111.0,
-          353.6
-        ],
-        "color": "dark"
+        "color": "amber"
       }
     ]
   },
@@ -1478,28 +1478,36 @@
     "raw": "raw_21_2.png",
     "labels": [
       {
-        "text": "96 mm Rhino Wheel (centered Y=0)",
+        "text": "DS plates FIRST: drop in vertically",
         "xy": [
-          700.0,
-          264.9
+          600.5,
+          367.5
         ],
-        "color": "dark"
+        "color": "red"
       },
       {
-        "text": "2x Dual-Steel Inertia Stacks",
+        "text": "M4x45/50 BH HEADS INBOARD!",
         "xy": [
-          611.2,
-          308.6
+          875.0,
+          528.7
         ],
-        "color": "dark"
+        "color": "purple"
       },
       {
-        "text": "Main 8 mm REX Shaft (32, 324)",
+        "text": "Printed Standoff Tubes (22.3L / 27.3R)",
         "xy": [
-          389.2,
-          519.4
+          740.8,
+          576.1
         ],
-        "color": "blue"
+        "color": "amber"
+      },
+      {
+        "text": "PRINTED Washers + Nylocks OUTBOARD",
+        "xy": [
+          671.2,
+          600.6
+        ],
+        "color": "cyan"
       }
     ]
   },
@@ -1507,28 +1515,28 @@
     "raw": "raw_22_1.png",
     "labels": [
       {
-        "text": "72 mm Counter-Wheel (67.5 mm nip)",
+        "text": "96 mm Gecko Wheel (tread centered Y=0)",
         "xy": [
-          652.7,
-          232.8
+          700.0,
+          278.3
         ],
         "color": "dark"
       },
       {
-        "text": "Counter REX Shaft (through 30mm arc)",
+        "text": "Left 20T + 260 belt pre-hung",
         "xy": [
-          968.0,
-          451.1
-        ],
-        "color": "blue"
-      },
-      {
-        "text": "2x 6x14 Steel Spring Dowels",
-        "xy": [
-          936.4,
-          490.9
+          899.8,
+          272.6
         ],
         "color": "amber"
+      },
+      {
+        "text": "194 mm Main Shaft: push in from RIGHT",
+        "xy": [
+          341.4,
+          531.6
+        ],
+        "color": "blue"
       }
     ]
   },
@@ -1536,36 +1544,28 @@
     "raw": "raw_22_2.png",
     "labels": [
       {
-        "text": "16T PETG-CF Pulley (check M3x6 depth!)",
+        "text": "72 mm Counter-Wheel (67.5 mm nip)",
         "xy": [
-          616.3,
-          130.8
-        ],
-        "color": "green"
-      },
-      {
-        "text": "245 mm 2:1 Overdrive Belt (R) / 260 (L)",
-        "xy": [
-          573.7,
-          442.3
-        ],
-        "color": "amber"
-      },
-      {
-        "text": "Return Spring -> lock Step 19.3 Nylock!",
-        "xy": [
-          743.5,
-          439.9
-        ],
-        "color": "cyan"
-      },
-      {
-        "text": "M6 32T Drive Pulley",
-        "xy": [
-          659.0,
-          673.6
+          654.7,
+          241.6
         ],
         "color": "dark"
+      },
+      {
+        "text": "164.5 mm Counter Shaft: push in from RIGHT",
+        "xy": [
+          1038.9,
+          473.6
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "16T + 245 mm belt pre-hung (check M3x6 depth!)",
+        "xy": [
+          877.0,
+          296.3
+        ],
+        "color": "green"
       }
     ]
   },
@@ -1573,34 +1573,26 @@
     "raw": "raw_23_1.png",
     "labels": [
       {
-        "text": "M4x45/50 BH HEADS INBOARD!",
+        "text": "M6 slides IN from outboard (last!)",
         "xy": [
-          1103.8,
-          532.7
+          369.2,
+          432.2
         ],
-        "color": "purple"
+        "color": "red"
       },
       {
-        "text": "Printed Standoff Tubes (22.3L / 27.3R)",
+        "text": "4x M4x30 + 8x METAL Washers",
         "xy": [
-          876.0,
-          592.9
+          576.0,
+          457.9
         ],
-        "color": "amber"
+        "color": "blue"
       },
       {
-        "text": "PRINTED Washers + Nylocks OUTBOARD",
+        "text": "M5 1620 RPM (Left Saddle)",
         "xy": [
-          758.0,
-          624.0
-        ],
-        "color": "cyan"
-      },
-      {
-        "text": "Acrylic Double-Shear Plate + 1611",
-        "xy": [
-          788.6,
-          348.6
+          1078.6,
+          360.5
         ],
         "color": "dark"
       }
@@ -1618,7 +1610,7 @@
         "color": "dark"
       },
       {
-        "text": "Right 8 mm REX Hinge Stub (to S6)",
+        "text": "Right 19.5 mm REX Hinge Stub (to S6)",
         "xy": [
           330.6,
           514.8
@@ -1626,12 +1618,12 @@
         "color": "blue"
       },
       {
-        "text": "Left 8 mm REX Hinge Stub",
+        "text": "Left 21 mm stub + REX collar",
         "xy": [
           802.6,
           360.2
         ],
-        "color": "blue"
+        "color": "amber"
       }
     ]
   },
@@ -1697,34 +1689,34 @@
     "raw": "raw_26_1.png",
     "labels": [
       {
-        "text": "throatColor V3 (Slot 1 \u2014 2x M3x8)",
+        "text": "throatColor V3 (Slot 1, lens IN)",
         "xy": [
           1042.8,
-          273.9
+          195.2
         ],
         "color": "green"
       },
       {
-        "text": "ballCount1 2m Dist (Slot 2 \u2014 2x M3x8)",
+        "text": "ballCount1 2m Dist (Slot 2, lens IN)",
         "xy": [
           836.3,
-          402.0
+          359.1
         ],
         "color": "green"
       },
       {
-        "text": "ballCount2 2m Dist (Slot 3 \u2014 2x M3x8)",
+        "text": "ballCount2 2m Dist (Slot 3, lens IN)",
         "xy": [
           629.8,
-          530.1
+          487.2
         ],
         "color": "green"
       },
       {
-        "text": "lipColor V3 (from Step 14.1)",
+        "text": "lipColor V3 on flipped adapter (M3x25)",
         "xy": [
-          438.6,
-          629.4
+          484.5,
+          646.1
         ],
         "color": "dark"
       }

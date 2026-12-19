@@ -149,7 +149,9 @@ for ln, q in sorted(blen.items()):
         continue
     add("To Order", C3, "Stages 2/4", f"HTD-5M closed-loop belt {ln} mm ({ln // 5} T), 9 mm wide", "goBILDA", f"3416-0009-{ln:04d}", q, ", ".join(bodies_) + " (ledger: " + ", ".join(which) + ")",
         f"Exact C-C: max |err| {max(abs(belts[k]['err_mm']) for k in which):.3f} mm (< 0.25 mm). Inventory has {inv.get('5m belt', 0)}x '5m belt' of unknown length")
-add("In Stock (Motion Inv)", C3, "Stage 4 - Shooter", "96 mm Rhino high-grip wheel (front)", "goBILDA", "3614-0014-0096", cots["gobilda_rhino_wheel_96mm"], "gobilda_rhino_wheel_96mm", f"Boot Wheel big x{inv.get('Boot Wheel big', 0)} in inventory")
+_fw96 = cots.get("gobilda_gripforce_gecko_wheel_96mm", 0) or cots.get("gobilda_rhino_wheel_96mm", 0)   # Dec 18: Rhino -> team-owned Gecko
+add("In Stock (Team)", C3, "Stage 4 - Shooter", "96 mm GripForce Gecko wheel, 14 mm bore, 30A (flywheel center wheel)", "goBILDA", "3613-0014-0096", _fw96, "gobilda_gripforce_gecko_wheel_96mm",
+    "Team-owned; replaces the modelled Rhino 3614-0014-0096. 24 mm wide, 4 mm core web: 4x M4 x 12 into the 1310 hub on the 12 mm-deep pocket side, tread centred Y=0. Grey 15A 3632-0014-0096 is the same geometry (softer, prefer 30A)")
 _fly = [d[1] for d in L["VENDOR_DEVICES"] if d[1].startswith("gobilda_flywheel_plate")]
 _fhub = [d[1] for d in L["VENDOR_DEVICES"] if d[1].startswith("gobilda_1313_flywheel_hub")]
 add("To Order", C3, "Stage 4 - Shooter", "Steel Flywheel 82 mm (152 g, 1651 g-cm2) - two per side", "goBILDA", "3628-0032-0082", len(_fly), ", ".join(_fly),
@@ -162,7 +164,7 @@ add(st, C3, "Stage 4 - Shooter", "72 mm compliant counter-wheel", "goBILDA", "36
 st, nt = stock_status(inv.get("Stretch intake wheel big", 0), cots["gobilda_gecko_wheel_72mm_1"])
 add(st, C3, "Stage 3 - Magazine", "72 mm gecko feeder wheels", "goBILDA", "3613 series", cots["gobilda_gecko_wheel_72mm_1"], "gobilda_gecko_wheel_72mm_1:1/:2", nt)
 add("To Order", C3, "Stage 3/4", "Hyper Hub, 8 mm REX bore (mounts the 14 mm-bore Rhino + Gecko wheels on REX shaft)", "goBILDA", "1310-0016-4008",
-    cots["gobilda_rhino_wheel_96mm"] + cots["gobilda_gecko_wheel_72mm_1"] + cots["gobilda_counter_wheel_72mm_topspin"], "(not modelled) one per 14 mm-bore wheel: Rhino, 2 geckos, 72 mm counter-wheel", "goBILDA's 14 mm-bore wheels have no REX bore")
+    _fw96 + cots["gobilda_gecko_wheel_72mm_1"] + cots["gobilda_counter_wheel_72mm_topspin"], "one per 14 mm-bore wheel: 96 mm Gecko flywheel (modelled: gobilda_1310_hyper_hub_flywheel), 2x 72 mm geckos, 72 mm counter-wheel", "goBILDA's 14 mm-bore wheels have no REX bore")
 _cpl = [d[1] for d in L["VENDOR_DEVICES"] if d[1].startswith("gobilda_servo_rex_coupler")]
 add("To Order", C3, "Stages 3/4/5", "Clamping servo-to-shaft coupler, 25T spline to 8 mm REX (servo torque path)", "goBILDA", "4001-0025-4008", len(_cpl), ", ".join(_cpl),
     "v12.6: S1 -> G407 blocker REX stub, S3 -> indexer REX shaft, S6 -> hood REX stub. Gate/hood bores are REX, so the servo really drives them (before, they spun freely on round shafts)")
@@ -314,7 +316,9 @@ for _f in sorted(_fx, key=lambda k: (k[:2], len(k), k)):
     _status = "In Stock (Shared M3 Kit)" if _f == "M3x25" else "To Order"
     add(_status, C3, "Hardware", _item, _vend, FAST_SKU[_f], _need, "CAD-derived (cad/tmp/drill.json + EXPLICIT list in build_bom_v12.py)",
         f"{_fx[_f]} in the CAD + {round(100 * (_need / _fx[_f] - 1))} % spares. {_src}".strip())
-add("To Order", C3, "Hardware", "M3 x 6 cup-point set screws (printed HTD pulleys, 2 per pulley)", "Amazon", "AMZ-B09NM4FPPT", 28, "cad/pulleys/README.md (13 pulleys + 16T backup)",
+add("To Print", C3, "Stages 2-6", "Printed 8 mm REX retention collars (9x 8 mm + 1x 5 mm, OD 20)", "Bambu PETG/PLA+", "cad/3MF/v12/rex_retention_collars_10x.3mf", 10,
+    "rex_retention_collars_10x (not modelled)", "Independent review Dec 18: intake roller + both intake stubs, G407 right stub (5 mm), J2 left pin, left counter-arm stub, left hood stub (+2 spares). 9x captive M3 nut + 10x M3 x 6 set screw")
+add("To Order", C3, "Hardware", "M3 x 6 cup-point set screws (printed HTD pulleys 2 each + 10 REX collars)", "Amazon", "AMZ-B09NM4FPPT", 38, "cad/pulleys/README.md (13 pulleys + 16T backup) + rex_retention_collars_10x",
     "v111426zf final review: M3x6 (replaces M3x4 which barely caught the r=5.4..8.0 mm captive nut); fully engages nut + clears every tooth root including 16T backup (r_root=9.69 mm); M3 hex nuts from AMZ-B0FGV5FCBN kit")
 
 # ---------------------------------------------------------------- 3b. wiring + charging (v12.6; runs from docs/06, lengths

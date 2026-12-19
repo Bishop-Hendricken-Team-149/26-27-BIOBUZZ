@@ -465,7 +465,8 @@ for (na, nb), need in JOINT_SPECS.items():
 gate11_pass = all(v["fastened"] >= v["need"] for v in gate11.values()) and all(v["screwed_into_b"] >= v["need"] for v in gate11_joints.values())
 
 # ---------------------------------------------------------------- Gate 12: hood ball contact & counter-wheel clearance (v111426zd)
-_fw_b = next((b for p, n, b, _ in bodies if "gobilda_rhino_wheel_96mm" in p.lower()), None)
+_fw_c = [b for p, n, b, _ in bodies if ("gobilda_gripforce_gecko_wheel_96mm" in p.lower() or "gobilda_rhino_wheel_96mm" in p.lower())]
+_fw_b = max(_fw_c, key=lambda b: b.boundingBox.maxPoint.z - b.boundingBox.minPoint.z) if _fw_c else None   # tread, not the Gecko's plastic core
 _cw_b = next((b for p, n, b, _ in bodies if "gobilda_counter_wheel_72mm" in p.lower()), None)
 _hood_b = up_comp.bRepBodies.itemByName("variable_pitch_exit_hood_full")
 _nip_gap = round(_mm.measureMinimumDistance(_fw_b, _cw_b).value * 10.0, 2) if (_fw_b and _cw_b) else -1.0

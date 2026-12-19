@@ -65,6 +65,8 @@ BY_SKU = {
     "82 mm OD x 10 mm, 8 mm REX": dict(url=GB + "steel-flywheel-82mm-diameter-152g-1651-g-cm/", price=15.99, pack=1, sku="goBILDA 3628-0032-0082 Steel Flywheel 82 mm",
                                        note="Off-the-shelf 82 mm steel flywheel (152 g, 1651 g*cm^2) bolts on via a 32 mm M4 pattern. Lighter than the 10 mm-thick disc in the spec "
                                             "(~415 g): stack 2-3 or make a custom disc"),
+    "3613-0014-0096": dict(url=GB + "gripforce-gecko-wheel-14mm-bore-96mm-diameter-30a-durometer/", price=9.99, pack=1,
+                           note="14 mm bore + 16 mm pattern: mounts on a 1310-0016-4008 Hyper Hub (team-owned)"),
     "3613 series": dict(url=GB + "gripforce-gecko-wheel-14mm-bore-72mm-diameter-30a-durometer/", price=8.99, pack=1, sku="3613-0014-0072",
                         note="72 mm Gecko is 14 mm bore only: mounts on a 1310-0016-4008 Hyper Hub"),
     "9654K series, 6 mm OD": dict(url="https://www.amazon.com/dp/B0GTW1KZMB", price=6.99, pack=5, note="McMaster pages show no prices to bots; Amazon 6 mm OD x 30 mm 304 SS, 5-pack"),

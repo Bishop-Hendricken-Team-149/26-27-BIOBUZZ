@@ -50,6 +50,8 @@ def build_markdown():
     A("1. **Ruthex Heat-Set Inserts (Printed Parts ONLY — NEVER in acrylic!):** M4x8.1 into `5.6 mm` holes (`33x` total); M3x5.7 into `4.0 mm` holes (`45x` total). Iron `250-260 C` PETG-CF / `205 C` PLA+.")
     A("2. **Cast Acrylic Law:** Hand-tap the `9x 3.3 mm` deck holes **M4 x 0.7** with **soapy water ONLY** — NEVER petroleum oil, solvent, or Loctite! Always use **PRINTED 1 mm M4 washers** on acrylic.")
     A("3. **Filament Tiers (1-Spool PETG-CF Budget):** **MUST BE PETG-CF/PETG (`5` parts):** M5/M6/M7/M8 motor clamps + `htd5m_16t_9mm_rex8.3mf`. **PREFER PETG-CF/PETG/PLA+ (`5` parts):** exit hood + S1/Switch cages + funnel wings. **PLA/PLA+ OK:** all 5 J-Chute pieces, shrouds, hub plates, mounts, sheds, signs & 49-pc printed hardware kit. *(5x intake wheels stay TPU 95A; 0 odometry cradles needed!)*")
+    A("4. **Axial Retention Kit (independent review):** print `cad/3MF/v12/rex_retention_collars_10x.3mf` (9x 8 mm + 1x 5 mm REX collars, captive M3 nut + `M3x6` set screw). They go on the intake front roller + both intake stubs (11.2), the G407 right stub (12.3), the J2 left pin (16.2), the left counter-arm stub (20.2) and the left hood stub (24.1) — none of those shafts has any other axial stop in the CAD. Re-check `docs/HIVE_QUEEN_149_REX_SHAFT_CUT_SHEET.pdf` (hood-left 21 mm, counter-left 22 mm, new J2-left pin 20 mm).")
+    A("5. **Sensor mounts are fixed in place:** `cad/3MF/v12/sprung_magazine_shroud_left.3mf` + `lip_color_sensor_flipped_adapter.3mf` (Dec 18 fix) (towers no longer touch the REV case noses; adapter corner no longer sits inside intake wheel 5).")
     A("")
     A("![Pinpoint V2 VHB + Zip-Tie Direct U-Channel Mount](assembly_images/pinpoint_vhb_ziptie_mount.png)")
     A("")
@@ -136,7 +138,13 @@ def draw_substep_page(c, sub, page_num, total_pages):
     c.drawRightString(PAGE_W - 14, PAGE_H - 26, f"Page {page_num} / {total_pages}")
 
     warn = sub.get("warning")
-    warn_h = 30 if warn else 0
+    warn_lines = []
+    if warn:
+        _k, _m = warn
+        _pre = (("STOP · " if _m.upper().startswith("ORDER TRAP") else "STOP · ORDER TRAP: ") if _k == "TRAP"
+                else ("WARNING: " if _k == "WARN" else "PRO TIP: "))
+        warn_lines = v2.wrap_text(c, _pre + _m, "Helvetica-Bold", 7.8, PAGE_W - 44)[:4]
+    warn_h = (9 + 10.5 * len(warn_lines)) if warn else 0
     main_y0 = 14 + (warn_h + 8 if warn else 0)
     main_h = PAGE_H - top_h - main_y0 - 10
 
@@ -246,14 +254,8 @@ def draw_substep_page(c, sub, page_num, total_pages):
         c.setLineWidth(1.4)
         c.roundRect(14, 12, PAGE_W - 28, warn_h, 6, fill=1, stroke=1)
         c.setFillColor(fg)
-        c.setFont("Helvetica-Bold", 8.0)
-        if kind == "TRAP":
-            prefix = "STOP · " if msg.upper().startswith("ORDER TRAP") else "STOP · ORDER TRAP: "
-        elif kind == "WARN":
-            prefix = "WARNING: "
-        else:
-            prefix = "PRO TIP: "
-        for li, ln in enumerate(v2.wrap_text(c, prefix + msg, "Helvetica-Bold", 7.8, PAGE_W - 44)[:2]):
+        c.setFont("Helvetica-Bold", 7.8)
+        for li, ln in enumerate(warn_lines):
             c.drawString(22, 12 + warn_h - 11 - li * 10.5, ln)
 
     c.showPage()
