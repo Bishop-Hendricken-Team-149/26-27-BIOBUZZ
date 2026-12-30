@@ -1,8 +1,8 @@
 # HIVE-QUEEN (FTC 149) — Studio LEGO-Style Visual Substep Manual (`v111426zf`)
 
-**61 Dedicated Atomic Substep Cards · Real 3D Exploded Screws, Hex Nylocks, Brass Inserts, Washers & Printed Sleeves Rendered Directly in Fusion 360!**
+**64 Dedicated Atomic Substep Cards · Real 3D Exploded Screws, Hex Nylocks, Brass Inserts, Washers & Printed Sleeves Rendered Directly in Fusion 360!**
 
-> **Printable Studio-Grade LEGO Booklet:** Open **`docs/HIVE_QUEEN_149_LEGO_ASSEMBLY_MANUAL.pdf`** (65 landscape pages: Cover, Page 2 1:1 True-Scale Screw Length Ruler, Page 3 Filament Tiers & Sleeves Guide, **61 dedicated substep pages**, and Final Pit Sign-Off!).
+> **Printable Studio-Grade LEGO Booklet:** Open **`docs/HIVE_QUEEN_149_LEGO_ASSEMBLY_MANUAL.pdf`** (68 landscape pages: Cover, Page 2 1:1 True-Scale Screw Length Ruler, Page 3 Filament Tiers & Sleeves Guide, **64 dedicated substep pages**, and Final Pit Sign-Off!).
 
 ![HIVE-QUEEN v111426zf Completed Robot](assembly_images/step_00_hero_front_right.png)
 
@@ -13,6 +13,8 @@
 3. **Filament Tiers (1-Spool PETG-CF Budget):** **MUST BE PETG-CF/PETG (`5` parts):** M5/M6/M7/M8 motor clamps + `htd5m_16t_9mm_rex8.3mf`. **PREFER PETG-CF/PETG/PLA+ (`5` parts):** exit hood + S1/Switch cages + funnel wings. **PLA/PLA+ OK:** all 5 J-Chute pieces, shrouds, hub plates, mounts, sheds, signs & 49-pc printed hardware kit. *(5x intake wheels stay TPU 95A; 0 odometry cradles needed!)*
 4. **Axial Retention Kit (independent review):** print `cad/3MF/v12/rex_retention_collars_10x.3mf` (9x 8 mm + 1x 5 mm REX collars, captive M3 nut + `M3x6` set screw). They go on the intake front roller + both intake stubs (11.2), the G407 right stub (12.3), the J2 left pin (16.2), the left counter-arm stub (20.2) and the left hood stub (24.1) — none of those shafts has any other axial stop in the CAD. Re-check `docs/HIVE_QUEEN_149_REX_SHAFT_CUT_SHEET.pdf` (hood-left 21 mm, counter-left 22 mm, new J2-left pin 20 mm).
 5. **Sensor mounts are fixed in place:** `cad/3MF/v12/sprung_magazine_shroud_left.3mf` + `lip_color_sensor_flipped_adapter.3mf` (Dec 18 fix) (towers no longer touch the REV case noses; adapter corner no longer sits inside intake wheel 5).
+6. **Stage 5 re-sequenced (live-CAD assembly-path check, Dec 30):** the shrouds are never set into the robot loose. Order is now 14.3 indexer -> 15.1–16.2 **bench cage** (deck + 3125 + foot brackets + both shrouds + Gecko 2; the 142 mm Gecko 2 shaft cannot be fed in on the robot) -> 17.1 pull M7's 20T, slide M7 out, drop the cage -> 17.2 re-seat M7 -> **then Step 11.2** -> 18.1 M8 saddle + DS plate -> 18.2 Gecko 1 + pulleys + J2 shaft -> 18.3 **M8 motor last**. Old 16.1/16.2/16.3/17.1/18.1 content lives in 15.3–18.3; 19.2 is now side plates -> feet only.
+7. **Other order traps found by the same check:** the 3 left-shroud sensors go on at the bench in 16.1 and the lip sensor + adapter in 17.2 (26.1 is now a reference/wiring page); the RIGHT DS-plate tube at (-60,240) goes through the foot-bracket bore BEFORE the right DS plate, and the 2 LEFT tubes go in after the left 20Ts hang (21.2/22.1); the S6 4001 coupler goes onto the right hood stub BEFORE the S6 cradle (24.1/24.2).
 
 ![Pinpoint V2 VHB + Zip-Tie Direct U-Channel Mount](assembly_images/pinpoint_vhb_ziptie_mount.png)
 
@@ -462,10 +464,10 @@
 
 ---
 
-### Step 11.2 — Hang Intake on Pivot Stubs, Loop Both HTD-5M Belts & Fit 4 REX Collars
+### Step 11.2 — AFTER 17.2: Hang Intake on Pivot Stubs, Both HTD-5M Belts, 4 Collars
 *Left stub through 2x 20T (215 belt Y+61.6, 260 belt Y+92) -> 4x 8 mm REX collars at the Y spots shown*
 
-> **STOP — ORDER TRAP:** 4 COLLARS OR THE INTAKE WALKS SIDEWAYS (nothing else in the CAD stops these shafts): (1) front roller — just INBOARD of the right arm bearing, Y -99.6..-91.6; (2) left stub — inside the left upright cavity against the web, Y +134.6..142.6; (3) left stub — just OUTBOARD of the left arm bearing, Y +108.4..116.4; (4) right stub — between the stop-plate bearing and the right arm bearing, Y -123.6..-115.6.
+> **STOP — ORDER TRAP:** DO THIS STEP AFTER STEP 17.2, NOT NOW (live-CAD sequence check): the left stage-1 20T blocks the deck/magazine cage drop, and the left stub must be pushed in from INBOARD (the S1 cage blocks the outboard path) before Gecko 1 fills that space in 18.2. Step 11.1 (bench roller) can be done any time. 4 COLLARS OR THE INTAKE WALKS SIDEWAYS: (1) front roller — just INBOARD of the right arm bearing, Y -99.6..-91.6; (2) left stub — inside the left upright cavity against the web, Y +134.6..142.6; (3) left stub — just OUTBOARD of the left arm bearing, Y +108.4..116.4; (4) right stub — between the stop-plate bearing and the right arm bearing, Y -123.6..-115.6.
 
 ![Step 11.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_11_2.png)
 
@@ -626,9 +628,9 @@
 ---
 
 ### Step 15.2 — Prep Both Violet Magazine Shrouds (J2 Bearings + 4x Top M3 Inserts!)
-*NO J-chute bolts! J2 1611 + 2x M3 inserts in each shroud TOP face (Z=216) for Step 19.2*
+*BENCH ONLY: J2 1611 + 2x M3 inserts in each shroud TOP face (Z=216) — do NOT set the shrouds into the robot loose*
 
-> **PRO TIP:** NO J-CHUTE BOLTS: set both shrouds in place loose now (J2 & Gecko shafts locate them in 16.x). They hang from the acrylic deck via Step 19.2's 4x M3x20 (foot bracket -> deck -> shroud top inserts). Deck drop in 18.1 is live-CAD clear with the shrouds + magazine installed.
+> **STOP — ORDER TRAP:** DO NOT PUT THE SHROUDS IN THE ROBOT YET: nothing on the J-chute holds them (they only hang from the deck), so set loose they just float. They get bolted under the acrylic deck on the bench (15.3 + 16.1), Gecko 2 is threaded into that cage on the bench (16.2), and the whole cage drops onto the towers in one piece (17.1).
 
 ![Step 15.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_15_2.png)
 
@@ -639,76 +641,16 @@
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
-| **`M3 Inserts`** | **4x** | iron | 2 per shroud in TOP horizontal flange at (-47, +-75.2) & (-75, +-75.2) | Bolts DOWN through deck in Step 19.2 |
+| **`M3 Inserts`** | **4x** | iron | 2 per shroud in TOP horizontal flange at (-47, +-75.2) & (-75, +-75.2) | Bolted up under the deck in Step 16.1 |
 
 ---
 
-### Step 16.1 — Bolt M8 Rail Saddle & Clamp M8 (1150 RPM) with Outboard Double-Shear Plate
-*4x M4 inserts in M8 saddle bottom -> 4x M4x10 BH UP from rail | Clamp M8 in BOTH rail saddle & shear plate (4x M4x30)!*
-
-> **WARNING:** METAL WASHERS ONLY: Use STEEL M4 washers on both sides of ALL 4 M8 split-clamp pinch bolts (2 on full-height rail saddle + 2 on outboard double-shear plate)!
-
-![Step 16.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_1.png)
-
-| Qty | Part |
-|---:|---|
-| **1x** | 5203 1150 RPM Motor M8 (5203-2402-0005) |
-| **2x** | m8_magazine_motor_clamp_saddle_right (Ø37.8mm clamp!) & magazine_outboard_double_shear_plate_right (PETG-CF!) |
-
-| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
-|---|---:|---|---|---|
-| **`M4x10 BH`** | **4x** | 2.5 mm | Driven UPWARD from inside right 17-hole rail into bottom M4 inserts! | Into 4x Ruthex M4 inserts · 0 nylocks |
-| **`M4x30 SHCS`** | **4x** | 3 mm | 2 on rail saddle top ears (Ø37.8) + 2 on double-shear collar (Ø36.4) | 8x METAL M4 washers + 4x M4 Nylock |
-
----
-
-### Step 16.2 — Install Gecko 1 & Gecko 2 72 mm Feeder Wheels on Coaxial Swing Arms
-*M8 shaft: B2 32T -> Gecko 1 pivot bearing -> B1 33T | Gecko 2 on J2 + 20 mm J2 LEFT pin + collar*
-
-> **STOP — ORDER TRAP:** M8 SHAFT LOADING ORDER: slide onto the M8 output shaft B2 32T (outboard lane, belt B2 looped on) -> Gecko 1 arm pivot bearing -> B1 33T (inboard lane, belt B1 looped on). J2 LEFT 20 mm pin: fit 1 REX collar between the left-shroud J2 bearing (Y 51..55) and the Gecko 2 left arm bearing (Y 64.6..70.4) — nothing else stops it.
-
-![Step 16.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_2.png)
-
-| Qty | Part |
-|---:|---|
-| **2x** | 72 mm Gecko Wheels (3612-4008-0072) |
-| **3x** | gecko1_coaxial_swing_arm_on_m8 & gecko2_coaxial_swing_arm_left/right.3mf |
-| **2+1x** | 102 mm Gecko 1 + 142 mm Gecko 2 shafts + 20 mm J2 LEFT pin (new cut, 82 mm #2) |
-
-| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
-|---|---:|---|---|---|
-| **`6x14 Dowel`** | **1x** | press | Press trimmed 6x14 mm steel dowel into Gecko 1 arm 6.1 mm bore | Spring anchor pin |
-| **`M3x6 Set Screw`** | **1x** | 1.5 mm | Printed REX collar on the J2 LEFT pin, in the 9.6 mm gap shroud bearing <-> Gecko 2 left arm bearing | Stops the pin sliding into the ball lane |
-
----
-
-### Step 16.3 — Loop All 3 HTD-3M Magazine Belts & Hook Both Gecko Return Springs
-*Inboard lane (Y=-59.8): 2x 213-3M-06 (B1+B3) | Outboard lane (Y=-75.2): 258-3M-06 (B2) | Lock 12x M3x6 + hook springs!*
-
-> **WARNING:** 3-BELT LANE ORDER: Inboard (Y=-59.8) holds B1 (M8 33T -> G1 33T) & B3 (J2 33T -> G2 33T). Outboard (Y=-75.2) holds B2 (M8 32T -> J2 32T)!
-
-![Step 16.3 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_3.png)
-
-| Qty | Part |
-|---:|---|
-| **4+2x** | Printed HTD-3M Pulleys: 4x 33T + 2x 32T |
-| **2+1x** | 2x Gates 213-3M-06 (B1 & B3) + 1x Gates 258-3M-06 (B2) |
-| **1+1x** | Gecko 1 Extension Spring + Gecko 2 Torsion Spring (on J2 stub) |
-
-| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
-|---|---:|---|---|---|
-| **`M3x6 Set Screw`** | **12x** | 1.5 mm | 2 per each of the 6 HTD-3M pulleys on REX flats | Into captive M3 hex nuts |
-
----
-
-## STAGE 6 — ACRYLIC TURRET & SHOOTER
-
-### Step 17.1 — ORDER TRAP #4: Tap Acrylic Deck & Hang 3125 Injector UNDER It
+### Step 15.3 — BENCH Cage 1/3: Tap Acrylic Deck & Hang 3125 Injector UNDER It
 *Tap 9x 3.3 mm M4 (soapy water) -> 4x M4x20 from the 3125 box UP through the module, NO washer*
 
 > **STOP — ORDER TRAP:** SCREW LENGTH: the module is ~15.5 mm tall from its screw-head recess to the deck. M4x14 bottoms out with <=2 mm (or zero) thread in the acrylic. Use the 4x M4x20 SHCS that ship with the 3125: tip ends ~1.9 mm BELOW the deck top, so the M5 saddle and left DS plate still sit flat. Tap with SOAPY WATER only; finger-tight + 1/4 turn.
 
-![Step 17.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_17_1.png)
+![Step 15.3 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_15_3.png)
 
 | Qty | Part |
 |---:|---|
@@ -721,16 +663,56 @@
 
 ---
 
-### Step 18.1 — Mount Acrylic Turret Deck on Towers & Upper Rear Crossbar
-*2x M4x16 down into crossbar (washer on top only) + 2x M4x8 UP into (-160,-68) & (-128,-124)*
+### Step 16.1 — BENCH Cage 2/3: Bolt Both Shrouds UNDER the Deck (Foot Brackets)
+*Deck on 2 blocks >=200 mm -> shrouds up under it -> foot bracket on top -> 2x M3x20 + washer per side DOWN into the shroud inserts -> fit the 3 shroud sensors NOW*
 
-> **WARNING:** WRONG HOLES IN OLD MANUAL: (8.9,104) & (8.9,168) are the M5 saddle's front tapped holes (Step 20.1) — (8.9,104) sits right over the 3125 injector. The deck's 2 bottom-up holes are (-160,-68) [later covered by the right foot bracket] & (-128,-124) [later covered by the M6 saddle]. Only ONE printed washer on the M4x16s (on the acrylic) — a 2nd washer inside leaves the nylock's nylon unengaged.
+> **STOP — ORDER TRAP:** WHY A BENCH CAGE (live-CAD sequence check): set into the robot loose, the shrouds float (no J-chute bolts) — and the 142 mm Gecko 2 shaft CANNOT be fed in on the robot at all: the right-mid tower leaves 108 mm and the Expansion Hub plate 54 mm of the 141 mm straight run it needs. So deck + both shrouds + Gecko 2 are built as ONE rigid cage on the bench and dropped in together (17.1). The shrouds hang 182 mm below the deck, so rest the deck on two blocks/boxes >=200 mm tall. Foot brackets go on NOW; the acrylic side plates bolt to them later (19.2, M3x12 only). SENSORS NOW TOO: once the cage is on the robot, ballCount2 can't get past the M7 saddle and throatColor has ~2 mm past the Expansion Hub — mount all 3 left-shroud sensors (lens inward, current Dec 18 shroud) before the drop; the cage drops with them fitted (0 hits).
 
-![Step 18.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_18_1.png)
+![Step 16.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_1.png)
 
 | Qty | Part |
 |---:|---|
-| **1x** | Pre-assembled Turret Deck + 3125 Injector |
+| **2x** | turret_side_plate_foot_bracket_left/right.3mf |
+| **2x** | Both shrouds from 15.1/15.2 + deck/3125 from 15.3 |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`M3x20 SHCS`** | **4x** | 2.5 mm | 2/side: foot bracket -> deck -> shroud TOP insert at (-75, +-75.2) & (-47, +-75.2) | 4x M3 flat washers · snug only · NO Loctite (acrylic!) |
+| **`M3x8 SHCS`** | **6x** | 2.5 mm | throatColor, ballCount1, ballCount2 into the LEFT shroud: non-port ear into tower insert + clamp tab over the port ear (see 26.1) | Into Ruthex M3 inserts · lens INWARD |
+
+---
+
+### Step 16.2 — BENCH Cage 3/3: Gecko 2 Into the Cage, 142 mm Shaft From the RIGHT
+*Wheel + 2 spacers between shrouds, arms outboard, B3 33T + 213 belt on the right -> 142 mm shaft from the RIGHT -> 20 mm J2 LEFT pin + collar*
+
+> **STOP — ORDER TRAP:** BENCH ONLY — impossible on the robot (towers / hub plate leave 108 / 54 mm of the 141 mm run; the 3125 blocks the left side at 9 mm). Feed the shaft in from the RIGHT: right-arm shaft 1611 -> B3 Gecko 2 33T (213 belt looped on) -> right shroud arc slot -> spacer -> wheel -> spacer -> left slot -> left-arm 1611. Then the 20 mm J2 LEFT pin in from the left: left-arm pivot 1611 -> REX collar -> left-shroud bearing. Let the B3 J2 33T hang in the belt loop between the right-shroud J2 bearing and the right-arm pivot — the J2 jackshaft threads it in 18.2. Zip-tie the right arm to the shroud so it can't swing during the drop.
+
+![Step 16.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_16_2.png)
+
+| Qty | Part |
+|---:|---|
+| **1+2x** | 72 mm Gecko Wheel (3612-4008-0072) + gecko2_shaft_spacer_left/right |
+| **2+4x** | gecko2_coaxial_swing_arm_left/right.3mf + 4x 1611 Flanged Bearings |
+| **1+1x** | 142 mm Gecko 2 REX shaft + 20 mm J2 LEFT pin (new cut, 82 mm #2) + 1 printed REX collar |
+| **2+1x** | B3: 2x printed HTD-3M 33T (Gecko 2 + J2) + Gates 213-3M-06 belt |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`M3x6 Set Screw`** | **2x** | 1.5 mm | B3 Gecko 2 33T on the 142 mm shaft flats (inboard lane, Y -64..-56) | Captive M3 nuts · snug now, lock in 18.3 |
+| **`M3x6 Set Screw`** | **1x** | 1.5 mm | Printed REX collar on the J2 LEFT pin, in the 9.6 mm gap shroud bearing <-> Gecko 2 left arm bearing | Stops the pin sliding into the ball lane |
+
+---
+
+### Step 17.1 — ORDER TRAP: M7 20T Off & M7 Out -> Drop the Cage onto the Towers
+*20T + 215 belt off, loosen 2 M7 pinch bolts, slide M7 ~30 mm OUTBOARD -> lower cage straight down -> 2x M4x16 down + 2x M4x8 UP*
+
+> **STOP — ORDER TRAP:** LEFT SHROUD vs M7 (live CAD): M7's output shaft and 20T sit inside the left shroud's pocket — the cage hits the 20T after 18 mm of drop and the bare shaft after 30 mm. Slide the 20T off (2 set screws, keep the 215 belt with it), loosen M7's 2 M4x30 pinch bolts and slide M7 >=25 mm OUTBOARD (+Y; 30 mm to be safe) — the saddle stays bolted. If Step 11.2 was already done, slide the left stage-1 20T off its stub too (it hits at 60 mm). Then lower the cage straight down: deck, shrouds, feet and Gecko 2 clear everything else (0 hits; the J-chute rises through the deck cutout). Crossbar screws: (8.9,104)/(8.9,168) are M5-saddle holes, NOT deck-mount holes; one printed washer on the M4x16s only.
+
+![Step 17.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_17_1.png)
+
+| Qty | Part |
+|---:|---|
+| **1x** | Bench cage (deck + 3125 + feet + both shrouds + Gecko 2) from 16.2 |
 | **2x** | PRINTED 1 mm M4 Acrylic Washers |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
@@ -739,6 +721,84 @@
 | **`M4x8 SHCS`** | **2x** | 3 mm | UP from inside the upper rear crossbar into tapped (-160,-68) & (-128,-124) | No washer · tip ends 0.85 mm below deck top · DRY & SNUG |
 
 ---
+
+### Step 17.2 — Re-Seat M7, Fit the Lip Sensor + Adapter -> THEN Do Step 11.2
+*20T (215 belt looped on) into the left shroud pocket -> M7 back in (-Y) through it -> 20T at Y=+61.6 -> 2x M4x30 + STEEL washers*
+
+> **STOP — ORDER TRAP:** LIP SENSOR FIRST: bolt lip_color_sensor_flipped_adapter + lipColor (lens inward) to j_chute_part3 now (M3x25 + M3x6 + clamp tab, see 26.1) — once the intake hangs, wheel 5 sits 3 mm above it and the funnel wing blocks the side. THEN DO STEP 11.2 (intake on its pivot stubs) — this is its correct slot: it must come AFTER the cage drop (its left stage-1 20T blocks the drop) and BEFORE Step 18.2 (the left stub is pushed in from INBOARD, and the Gecko 1 wheel blocks that path once fitted; from outboard the S1 cage blocks it at 33 mm). Live CAD: the 20T drops into the pocket from above and M7 slides back in with 0 hits.
+
+![Step 17.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_17_2.png)
+
+| Qty | Part |
+|---:|---|
+| **1+1x** | M7 20T HTD-5M pulley + 215-5M stage-1 belt (removed in 17.1) |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`M4x30 SHCS`** | **2x** | 3 mm | Re-tighten M7 split-clamp ears — heads on -X (REAR) | 4x METAL M4 washers + 2x M4 Nylock |
+| **`M3x6 Set Screw`** | **2x** | 1.5 mm | 20T pulley centered at Y=+61.6 mm on REX flats | Into captive M3 hex nuts |
+| **`M3x25 + M3x6 + M3x8`** | **1+1+1x** | 2.5 mm | Lip adapter + lipColor onto j_chute_part3 inserts + clamp tab (as drawn in 26.1) | Into existing part3 / adapter inserts |
+
+---
+
+### Step 18.1 — Bolt M8 Saddle & Drop In the Outboard DS Plate (M8 Stays OUT)
+*4x M4 inserts in M8 saddle bottom -> 4x M4x10 BH UP from rail | DS plate + J2 1611 lowered in from above, loose*
+
+> **STOP — ORDER TRAP:** ORDER: the DS plate drops in from above only while the J2 jackshaft and the M8 motor are both OUT (live CAD), so it goes in now and rides loose until M8 slides through its Ø36.4 collar in 18.3. Leave both M4x30 pinch bolts out for now.
+
+![Step 18.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_18_1.png)
+
+| Qty | Part |
+|---:|---|
+| **1x** | m8_magazine_motor_clamp_saddle_right (Ø37.8 mm clamp, PETG-CF) + 4x Ruthex M4 inserts |
+| **1+1x** | magazine_outboard_double_shear_plate_right (PETG-CF) + 1x 1611 (J2 outer bearing) |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`M4x10 BH`** | **4x** | 2.5 mm | Driven UPWARD from inside right 17-hole rail into bottom M4 inserts! | Into 4x Ruthex M4 inserts · 0 nylocks |
+
+---
+
+### Step 18.2 — Lower Gecko 1 In, Hang Pulleys, J2 Shaft In From OUTBOARD
+*Bench G1 arm+102 shaft+wheel -> lower in | M8 axis: B2 32T, G1 pivot, B1 33T (belts on) | J2: spring + B2 32T -> 40 mm shaft from outboard*
+
+> **STOP — ORDER TRAP:** BENCH-BUILD GECKO 1 FIRST: outer 1611 -> arm -> inner 1611 on the 102 mm shaft, B1 33T just inboard of the arm, 34 mm spacer, wheel, collar at Y 16..22. Lower it in from above (live CAD: 0 hits) with its pivot 1611 on the M8 axis and the 213 belt (B1) looped over the hanging B1 M8 33T; hang B2 M8 32T (258 belt, outboard lane) beside it. M8 shaft order outboard->in: B2 32T -> Gecko 1 pivot -> B1 33T. At J2 (between the DS plate and the Gecko 2 right arm): torsion spring + B2 J2 32T; B3 J2 33T already hangs in its belt from 16.2. Push the 40 mm J2 shaft in from OUTBOARD: DS 1611 -> spring -> B2 -> Gecko 2 right-arm pivot -> B3 -> right-shroud 1611 (0 hits). Cut the 16.2 zip tie.
+
+![Step 18.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_18_2.png)
+
+| Qty | Part |
+|---:|---|
+| **1+3x** | gecko1_coaxial_swing_arm_on_m8.3mf + 3x 1611 (pivot + 2 shaft) + 6x14 steel dowel |
+| **1+1+1x** | 102 mm Gecko 1 shaft + 72 mm Gecko wheel + gecko1 spacer/retaining collar |
+| **3+2x** | Printed HTD-3M: B1 M8 33T, B1 Gecko 1 33T, B2 M8 32T, B2 J2 32T + 213-3M (B1) & 258-3M (B2) belts |
+| **1+1x** | 40 mm J2 jackshaft + Gecko 2 torsion spring |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`6x14 Dowel`** | **1x** | press | Press trimmed 6x14 mm steel dowel into Gecko 1 arm 6.1 mm bore | Spring anchor pin |
+
+---
+
+### Step 18.3 — Slide M8 In LAST, Clamp, Lock 12 Set Screws & Hook Springs
+*M8 through saddle collar -> DS collar -> B2 32T -> G1 pivot -> B1 33T | 4x M4x30 + STEEL washers + nylocks | 12x M3x6 | springs*
+
+> **WARNING:** M8 GOES IN LAST (live CAD: slides in from outboard with every other magazine part fitted, 0 hits). Belt lanes: inboard (Y=-59.8) = B1 (M8 33T -> G1 33T) & B3 (J2 33T -> G2 33T); outboard (Y=-75.2) = B2 (M8 32T -> J2 32T). STEEL washers on both sides of all 4 pinch bolts. Hook the Gecko 1 extension spring onto the 15.1 pin.
+
+![Step 18.3 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_18_3.png)
+
+| Qty | Part |
+|---:|---|
+| **1x** | 5203 1150 RPM Motor M8 (5203-2402-0005) |
+| **1+1x** | Gecko 1 extension spring + (Gecko 2 torsion spring already on J2) |
+
+| Fastener | Qty | Tool | Where It Goes | Nut / Insert |
+|---|---:|---|---|---|
+| **`M4x30 SHCS`** | **4x** | 3 mm | 2 on rail saddle top ears (Ø37.8) + 2 on double-shear collar (Ø36.4) | 8x METAL M4 washers + 4x M4 Nylock |
+| **`M3x6 Set Screw`** | **12x** | 1.5 mm | 2 per each of the 6 HTD-3M pulleys on REX flats | Into captive M3 hex nuts |
+
+---
+
+## STAGE 6 — ACRYLIC TURRET & SHOOTER
 
 ### Step 19.1 — Hand Slip-Fit 6x 1611 Flanged Bearings Into Recut Acrylic Side Plates
 *Slide 3x 1611 bearings by HAND into each acrylic side plate (flanges OUTBOARD) — NEVER hammer acrylic!*
@@ -754,19 +814,20 @@
 
 ---
 
-### Step 19.2 — Bolt Acrylic Side Plates to Foot Brackets & Down Through Deck
-*3x M3x12 + M3 washers/side FROM INSIDE into foot inserts -> 2x M3x20 + M3 washers/side down through foot + deck!*
+### Step 19.2 — Bolt Acrylic Side Plates to the Pre-Installed Foot Brackets
+*3x M3x12 + M3 washers/side FROM INSIDE the shooter box into the foot-bracket inserts (feet + 4x M3x20 already in since 16.1)*
+
+> **PRO TIP:** The 4x M3x20 (foot -> deck -> shroud) went in on the bench at Step 16.1 — do not remove them. Lower each side plate straight down outboard-face against its foot bracket (live CAD: clear), then drive the 3 M3x12s from inside.
 
 ![Step 19.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_19_2.png)
 
 | Qty | Part |
 |---:|---|
-| **2x** | turret_side_plate_foot_bracket_left/right.3mf |
+| **2x** | Acrylic side plates from 19.1 (foot brackets already bolted on in 16.1) |
 
 | Fastener | Qty | Tool | Where It Goes | Nut / Insert |
 |---|---:|---|---|---|
 | **`M3x12 SHCS`** | **6x** | 2.5 mm | 3/side FROM INSIDE shooter box -> acrylic -> foot inserts | 6x M3 flat washers · snug only |
-| **`M3x20 SHCS`** | **4x** | 2.5 mm | 2/side down through foot + deck -> shroud top inserts | 4x M3 flat washers · snug only |
 
 ---
 
@@ -848,9 +909,9 @@
 ---
 
 ### Step 21.2 — ORDER TRAP: Mount BOTH Acrylic Double-Shear Plates NOW
-*Drop each plate in vertically BEFORE shafts & motors: 2x M4x45 BH (L), 2x M4x50 BH (R) from inside*
+*RIGHT: -60 tube through the foot-bracket bore FIRST, then drop plate + 48 tube + 2x M4x50 | LEFT: drop plate, tubes wait for 22.1*
 
-> **STOP — ORDER TRAP:** IMPOSSIBLE IF LEFT FOR LATER: each DS plate's closed 23.6 mm hole surrounds the M5/M6 shaft (motor outboard, pulley inboard); the left plate must slide 13 mm onto the main shaft but the M5 saddle blocks it at <6 mm; the right plate's arc slot traps the counter shaft. So: plates FIRST (motors OUT, no main/counter shaft). Live CAD: both plates drop in clear; all 4 inside bolt paths clear.
+> **STOP — ORDER TRAP:** IMPOSSIBLE IF LEFT FOR LATER: each DS plate's closed 23.6 mm hole surrounds the M5/M6 shaft (motor outboard, pulley inboard); the left plate must slide 13 mm onto the main shaft but the M5 saddle blocks it at <6 mm; the right plate's arc slot traps the counter shaft. So: plates FIRST (motors OUT, no main/counter shaft). TUBE TRAPS (live-CAD sequence check, Dec 30): the RIGHT 27.3 mm tube at (-60,240) runs through a bore in the right foot bracket and is boxed in once the plate is down — slide it in from OUTBOARD until it touches the side plate, THEN drop the right plate (0 hits), add the (48,262) tube and the 2 M4x50s. LEFT plate: drop it in (0 hits) and hang it on its 2 M4x45s with NO tubes — the -46 tube sits over the M5 20T and the 48 tube in front of the main 20T, so both go in after the left 20Ts + 260 belt are hung in 22.1.
 
 ![Step 21.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_21_2.png)
 
@@ -867,9 +928,9 @@
 ---
 
 ### Step 22.1 — Main Flywheel Shaft Goes In LAST Through Both DS Bearings
-*Hang left 20T + 260 belt -> hold stacks + 96 mm Gecko in box -> push 194 mm shaft in from the RIGHT*
+*Hang left 20Ts + 260 belt -> fit the 2 LEFT tubes + M4x45s -> hold stacks + 96 mm Gecko in box -> push 194 mm shaft in from the RIGHT*
 
-> **PRO TIP:** Both shaft corridors are live-CAD clear with every motor/saddle installed, so the 194 mm shaft can be pushed in from the right through: DS-R bearing -> 27 mm outer spacer -> side-plate bearing -> stack -> Rhino -> stack -> side-plate bearing -> outer spacer -> left 20T -> DS-L bearing. Hub clamps hold it axially. GECKO: tread centered at Y=0 puts the 1310 hub (Ø24 x 22) inside the inner plate's center hole, ~1 mm short of the 1313 hub nose — clamp the 1310 there.
+> **PRO TIP:** Both shaft corridors are live-CAD clear with every motor/saddle installed, so the 194 mm shaft can be pushed in from the right through: DS-R bearing -> 27 mm outer spacer -> side-plate bearing -> stack -> 96 mm Gecko -> stack -> side-plate bearing -> outer spacer -> left 20T -> DS-L bearing. Hub clamps hold it axially. LEFT TUBES NOW: with both left 20Ts + 260 belt hanging, drop the (-46,330) 22.3 mm tube in from ABOVE and slide the (48,262) tube in from the FRONT (both 0 hits), then the 2 M4x45s + printed washers + nylocks. GECKO: tread centered at Y=0 puts the 1310 hub (Ø24 x 22) inside the inner plate's center hole, ~1 mm short of the 1313 hub nose — clamp the 1310 there.
 
 ![Step 22.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_22_1.png)
 
@@ -928,7 +989,7 @@
 ### Step 24.1 — Slip-Fit Exit Hood onto REX Hinge Stubs (+ Left Collar)
 *Drop hood in -> 19.5 mm RIGHT (to S6) & 21 mm LEFT stubs through (-116,382) bearings -> left collar*
 
-> **STOP — ORDER TRAP:** LEFT HINGE STUB HAS ONLY 4.4 mm IN THE HOOD'S BLIND BORE and nothing outboard stops it: cut it 21 mm (cut sheet updated) and lock a REX collar against the left bearing (Y ~62..70, live-CAD clear). The right stub is held by the S6 4001 coupler (Step 24.2).
+> **STOP — ORDER TRAP:** LEFT HINGE STUB HAS ONLY 4.4 mm IN THE HOOD'S BLIND BORE and nothing outboard stops it: cut it 21 mm (cut sheet updated) and lock a REX collar against the left bearing (Y ~62..70, live-CAD clear). The right stub is held by the S6 4001 coupler: SLIDE THE 4001 COUPLER ONTO THE RIGHT STUB'S OUTBOARD END NOW (loose) — once the S6 cradle is in (24.2) the coupler has no way on (live CAD).
 
 ![Step 24.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_24_1.png)
 
@@ -944,7 +1005,9 @@
 ---
 
 ### Step 24.2 — Mount S6 Hood Pitch Servo Cradle on Right Acrylic Side Plate
-*Fasten S6 in cradle (4x M3x10) -> bolt cradle to right side plate (3x M3x12 + M3 washers) -> fit 4001 coupler (loose!)*
+*Fasten S6 in cradle (4x M3x10) -> slide cradle in so the S6 spline enters the 4001 already on the stub -> 3x M3x12 + M3 washers (coupler loose!)*
+
+> **STOP — ORDER TRAP:** COUPLER FIRST (live-CAD sequence check): the 4001 coupler must already be on the right hood stub (Step 24.1). With the S6 + cradle in place the coupler is boxed in by the servo, the stub and the side-plate bearing. Slide the cradle straight in from outboard so the spline enters the coupler (0 hits), bolt the cradle, leave the coupler loose until 25.1.
 
 ![Step 24.2 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_24_2.png)
 
@@ -980,10 +1043,10 @@
 
 ## STAGE 7 — SENSORS, GUARDS, WIRING & SIGNS
 
-### Step 26.1 — Mount All 4 Lens-INWARD REV Sensors (Shroud x3 + Lip Adapter)
+### Step 26.1 — REFERENCE: How the 4 Lens-INWARD REV Sensors Mount (Fitted at 16.1 & 17.2!)
 *Non-port ear: M3x8 into tower | port ear: clamp tab + M3x8 | lip: adapter on part3 (M3x25 + M3x6)*
 
-> **WARNING:** PRINT THE CURRENT cad/3MF/v12 MOUNTS (Dec 18 fix): shroud towers and the lip-adapter tower are D-flatted so they no longer touch the REV case noses, and the adapter corner is trimmed to an R26 arc so intake wheel 5 clears it (0 mm3 in live CAD). Already printed the old ones? File 0.5 mm off each tower and saw the adapter corner to the arc. Remove the old outward-facing lip sensor from part3 first.
+> **STOP — ORDER TRAP:** ALREADY FITTED EARLIER — DO NOT WAIT FOR THIS PAGE (live-CAD sequence check): ballCount2 cannot slide out of / into its shroud pocket past the M7 saddle (18 mm) and throatColor has ~2 mm spare past the Expansion Hub, so all 3 shroud sensors go on at the BENCH in Step 16.1 (the cage drops with them on: 0 hits). The lip sensor + adapter are boxed in by intake wheel 5 (3 mm above) and the left funnel wing, so they go on in Step 17.2 BEFORE Step 11.2. Here: just route and plug the 4 I2C cables. PRINT THE CURRENT cad/3MF/v12 MOUNTS (Dec 18 fix): shroud towers and the lip-adapter tower are D-flatted so they no longer touch the REV case noses, and the adapter corner is trimmed to an R26 arc so intake wheel 5 clears it (0 mm3 in live CAD). Already printed the old ones? File 0.5 mm off each tower and saw the adapter corner to the arc. Remove the old outward-facing lip sensor from part3 first.
 
 ![Step 26.1 Studio 3D Exploded Render](assembly_images/lego_substeps/studio_26_1.png)
 

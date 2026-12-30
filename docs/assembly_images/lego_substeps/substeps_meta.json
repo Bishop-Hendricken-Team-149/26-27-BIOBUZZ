@@ -1114,7 +1114,7 @@
         "color": "amber"
       },
       {
-        "text": "NO J-chute bolts \u2014 shrouds hang from deck",
+        "text": "BENCH: shrouds bolt UNDER the deck in 16.1",
         "xy": [
           742.2,
           169.0
@@ -1123,119 +1123,8 @@
       }
     ]
   },
-  "16.1": {
-    "raw": "raw_16_1.png",
-    "labels": [
-      {
-        "text": "4x M4x10 BH UP into M8 bottom inserts",
-        "xy": [
-          661.8,
-          829.0
-        ],
-        "color": "purple"
-      },
-      {
-        "text": "2x M4x30 + METAL Washers (Rail Saddle)",
-        "xy": [
-          553.0,
-          298.0
-        ],
-        "color": "blue"
-      },
-      {
-        "text": "2x M4x30 + Washers (Double-Shear)",
-        "xy": [
-          995.1,
-          563.3
-        ],
-        "color": "blue"
-      },
-      {
-        "text": "Full-Height M8 PETG-CF Clamp Saddle",
-        "xy": [
-          629.4,
-          436.2
-        ],
-        "color": "dark"
-      }
-    ]
-  },
-  "16.2": {
-    "raw": "raw_16_2.png",
-    "labels": [
-      {
-        "text": "Gecko 2 Wheel + Dual Coaxial Arms",
-        "xy": [
-          558.8,
-          153.5
-        ],
-        "color": "dark"
-      },
-      {
-        "text": "Gecko 1 Wheel + Cantilever Arm",
-        "xy": [
-          920.3,
-          477.7
-        ],
-        "color": "dark"
-      },
-      {
-        "text": "6x14 Steel Dowel (press/epoxy)",
-        "xy": [
-          662.5,
-          676.4
-        ],
-        "color": "amber"
-      },
-      {
-        "text": "J2 LEFT pin 20 mm + REX collar",
-        "xy": [
-          782.2,
-          293.7
-        ],
-        "color": "amber"
-      }
-    ]
-  },
-  "16.3": {
-    "raw": "raw_16_3.png",
-    "labels": [
-      {
-        "text": "B1 & B3: 213-3M-06 (Inboard Y=-59.8)",
-        "xy": [
-          465.0,
-          85.4
-        ],
-        "color": "green"
-      },
-      {
-        "text": "B2: 258-3M-06 (Outboard Y=-75.2)",
-        "xy": [
-          559.2,
-          250.6
-        ],
-        "color": "blue"
-      },
-      {
-        "text": "Gecko 2 Torsion Spring (J2 stub)",
-        "xy": [
-          543.7,
-          397.0
-        ],
-        "color": "amber"
-      },
-      {
-        "text": "Gecko 1 Extension Spring -> Step 15.1 pin",
-        "xy": [
-          915.8,
-          644.0
-        ],
-        "color": "red"
-      }
-    ]
-  },
-  "17.1": {
-    "raw": "raw_17_1.png",
+  "15.3": {
+    "raw": "raw_15_3.png",
     "labels": [
       {
         "text": "3125 Injector UNDER Cast Acrylic Deck",
@@ -1263,32 +1152,214 @@
       }
     ]
   },
-  "18.1": {
-    "raw": "raw_18_1.png",
+  "16.1": {
+    "raw": "raw_16_1.png",
     "labels": [
       {
-        "text": "2x M4x16 + 1 PRINTED Washer + Nylock",
+        "text": "4x M3x20 + washers DOWN: foot -> deck -> shroud",
         "xy": [
-          657.6,
-          430.9
+          583.3,
+          257.0
+        ],
+        "color": "green"
+      },
+      {
+        "text": "Shrouds hang UNDER the deck (no J-chute bolts)",
+        "xy": [
+          754.4,
+          640.7
+        ],
+        "color": "dark"
+      },
+      {
+        "text": "Deck on >=200 mm blocks (shrouds hang 182 mm)",
+        "xy": [
+          701.6,
+          222.7
+        ],
+        "color": "amber"
+      }
+    ]
+  },
+  "16.2": {
+    "raw": "raw_16_2.png",
+    "labels": [
+      {
+        "text": "142 mm Gecko 2 shaft: push in from the RIGHT",
+        "xy": [
+          468.3,
+          399.7
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "J2 LEFT 20 mm pin + REX collar",
+        "xy": [
+          951.4,
+          406.5
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "B3 213 belt: Gecko 2 33T <-> J2 33T (hangs)",
+        "xy": [
+          632.7,
+          351.3
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "17.1": {
+    "raw": "raw_17_1.png",
+    "labels": [
+      {
+        "text": "Lower the WHOLE cage straight down",
+        "xy": [
+          698.8,
+          137.4
+        ],
+        "color": "red"
+      },
+      {
+        "text": "M7 slid ~30 mm OUTBOARD, 20T OFF",
+        "xy": [
+          721.9,
+          600.9
+        ],
+        "color": "amber"
+      },
+      {
+        "text": "2x M4x16 + 1 printed washer + nylock",
+        "xy": [
+          957.0,
+          270.2
         ],
         "color": "blue"
       },
       {
         "text": "2x M4x8 UP from inside crossbar",
         "xy": [
-          943.2,
-          450.7
+          678.1,
+          309.3
+        ],
+        "color": "purple"
+      }
+    ]
+  },
+  "17.2": {
+    "raw": "raw_17_2.png",
+    "labels": [
+      {
+        "text": "Slide M7 back IN (-Y) through the 20T",
+        "xy": [
+          840.5,
+          450.4
+        ],
+        "color": "red"
+      },
+      {
+        "text": "20T + 215 belt at Y=+61.6 (2x M3x6)",
+        "xy": [
+          675.2,
+          389.6
+        ],
+        "color": "green"
+      },
+      {
+        "text": "2x M4x30 + METAL washers + nylocks",
+        "xy": [
+          838.8,
+          384.3
+        ],
+        "color": "blue"
+      }
+    ]
+  },
+  "18.1": {
+    "raw": "raw_18_1.png",
+    "labels": [
+      {
+        "text": "4x M4x10 BH UP into saddle inserts",
+        "xy": [
+          665.1,
+          726.6
         ],
         "color": "purple"
       },
       {
-        "text": "Cast Acrylic Turret Deck (Z=216..222)",
+        "text": "DS plate: lower in from above (loose)",
         "xy": [
-          834.3,
-          325.9
+          718.3,
+          208.9
+        ],
+        "color": "red"
+      },
+      {
+        "text": "Full-Height M8 PETG-CF Clamp Saddle",
+        "xy": [
+          646.8,
+          507.6
         ],
         "color": "dark"
+      }
+    ]
+  },
+  "18.2": {
+    "raw": "raw_18_2.png",
+    "labels": [
+      {
+        "text": "Gecko 1 sub-assembly: lower in from ABOVE",
+        "xy": [
+          878.4,
+          231.8
+        ],
+        "color": "red"
+      },
+      {
+        "text": "40 mm J2 shaft: push in from OUTBOARD",
+        "xy": [
+          475.2,
+          407.4
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "M8 axis: B2 32T -> G1 pivot -> B1 33T",
+        "xy": [
+          692.4,
+          581.1
+        ],
+        "color": "green"
+      }
+    ]
+  },
+  "18.3": {
+    "raw": "raw_18_3.png",
+    "labels": [
+      {
+        "text": "Slide M8 in from OUTBOARD (last!)",
+        "xy": [
+          640.6,
+          483.8
+        ],
+        "color": "red"
+      },
+      {
+        "text": "4x M4x30 + METAL washers + nylocks",
+        "xy": [
+          604.5,
+          398.5
+        ],
+        "color": "blue"
+      },
+      {
+        "text": "B1 & B3 inboard / B2 outboard lane",
+        "xy": [
+          648.5,
+          300.4
+        ],
+        "color": "green"
       }
     ]
   },
@@ -1341,12 +1412,12 @@
         "color": "green"
       },
       {
-        "text": "2x M3x20 + Washers DOWN into shroud",
+        "text": "Foot bracket + M3x20s already in (16.1)",
         "xy": [
           742.4,
           323.9
         ],
-        "color": "green"
+        "color": "dark"
       },
       {
         "text": "Printed Foot Bracket (M3 inserts)",
@@ -1633,24 +1704,24 @@
       {
         "text": "3x M3x12 + Washers FROM INSIDE",
         "xy": [
-          390.7,
-          460.6
+          468.0,
+          455.5
         ],
         "color": "green"
       },
       {
         "text": "S6 Servo + 4x M3x10 into cradle",
         "xy": [
-          898.4,
-          445.9
+          848.8,
+          444.4
         ],
         "color": "green"
       },
       {
         "text": "S6 4001 Coupler (leave loose for 25.1!)",
         "xy": [
-          624.5,
-          378.6
+          643.4,
+          393.9
         ],
         "color": "amber"
       }

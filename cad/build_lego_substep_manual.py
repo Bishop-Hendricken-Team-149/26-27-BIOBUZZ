@@ -1,9 +1,9 @@
 """
-Build the COMPLETE 61-SUBSTEP STUDIO LEGO ASSEMBLY MANUAL for HIVE-QUEEN (FTC 149, v111426zf):
-  1. docs/09_LEGO_ASSEMBLY_MANUAL.md             (all 61 dedicated studio_X_Y.png substep cards!)
+Build the COMPLETE 64-SUBSTEP STUDIO LEGO ASSEMBLY MANUAL for HIVE-QUEEN (FTC 149, v111426zf):
+  1. docs/09_LEGO_ASSEMBLY_MANUAL.md             (all 64 dedicated studio_X_Y.png substep cards!)
   2. docs/HIVE_QUEEN_149_LEGO_ASSEMBLY_MANUAL.pdf (65-page studio-grade LEGO booklet!)
 
-Layout per substep page (61 pages):
+Layout per substep page (64 pages):
   - Soft LEGO sky-blue canvas (#EBF4FF)
   - Bold LEGO substep header bar ("8.4", stage pill, title, subtitle, page counter)
   - Authentic white rounded top-left LEGO PARTS & FASTENERS BOX with:
@@ -52,6 +52,8 @@ def build_markdown():
     A("3. **Filament Tiers (1-Spool PETG-CF Budget):** **MUST BE PETG-CF/PETG (`5` parts):** M5/M6/M7/M8 motor clamps + `htd5m_16t_9mm_rex8.3mf`. **PREFER PETG-CF/PETG/PLA+ (`5` parts):** exit hood + S1/Switch cages + funnel wings. **PLA/PLA+ OK:** all 5 J-Chute pieces, shrouds, hub plates, mounts, sheds, signs & 49-pc printed hardware kit. *(5x intake wheels stay TPU 95A; 0 odometry cradles needed!)*")
     A("4. **Axial Retention Kit (independent review):** print `cad/3MF/v12/rex_retention_collars_10x.3mf` (9x 8 mm + 1x 5 mm REX collars, captive M3 nut + `M3x6` set screw). They go on the intake front roller + both intake stubs (11.2), the G407 right stub (12.3), the J2 left pin (16.2), the left counter-arm stub (20.2) and the left hood stub (24.1) — none of those shafts has any other axial stop in the CAD. Re-check `docs/HIVE_QUEEN_149_REX_SHAFT_CUT_SHEET.pdf` (hood-left 21 mm, counter-left 22 mm, new J2-left pin 20 mm).")
     A("5. **Sensor mounts are fixed in place:** `cad/3MF/v12/sprung_magazine_shroud_left.3mf` + `lip_color_sensor_flipped_adapter.3mf` (Dec 18 fix) (towers no longer touch the REV case noses; adapter corner no longer sits inside intake wheel 5).")
+    A("6. **Stage 5 re-sequenced (live-CAD assembly-path check, Dec 30):** the shrouds are never set into the robot loose. Order is now 14.3 indexer -> 15.1–16.2 **bench cage** (deck + 3125 + foot brackets + both shrouds + Gecko 2; the 142 mm Gecko 2 shaft cannot be fed in on the robot) -> 17.1 pull M7's 20T, slide M7 out, drop the cage -> 17.2 re-seat M7 -> **then Step 11.2** -> 18.1 M8 saddle + DS plate -> 18.2 Gecko 1 + pulleys + J2 shaft -> 18.3 **M8 motor last**. Old 16.1/16.2/16.3/17.1/18.1 content lives in 15.3–18.3; 19.2 is now side plates -> feet only.")
+    A("7. **Other order traps found by the same check:** the 3 left-shroud sensors go on at the bench in 16.1 and the lip sensor + adapter in 17.2 (26.1 is now a reference/wiring page); the RIGHT DS-plate tube at (-60,240) goes through the foot-bracket bore BEFORE the right DS plate, and the 2 LEFT tubes go in after the left 20Ts hang (21.2/22.1); the S6 4001 coupler goes onto the right hood stub BEFORE the S6 cradle (24.1/24.2).")
     A("")
     A("![Pinpoint V2 VHB + Zip-Tie Direct U-Channel Mount](assembly_images/pinpoint_vhb_ziptie_mount.png)")
     A("")

@@ -52,3 +52,25 @@ scans for all 39 shafts/stubs/pins, belt-length closure, mesh checks on the 3MFs
 - `docs/HIVE_QUEEN_149_REX_SHAFT_CUT_SHEET.pdf` (20 cuts; generator `cad/build_rex_cut_sheet.py`).
 - `cad/lego_substeps_catalog.py` — 17 substeps corrected (11.1, 11.2, 12.3, 14.3, 15.2, 16.2, 17.1, 18.1, 19.3, 20.1, 20.2, 21.2, 22.1, 22.2, 23.1, 24.1, 26.1) + P_SENSORS visibility.
 - Probes: `cad/tmp/ir_*.py` / `.out` / `.json`.
+
+---
+
+## UPDATE Dec 30 — full step-order re-verification (live-CAD straight-path sweep)
+
+Method: for every install unit of Stages 5–7 (21 magazine/intake units + 36 shooter/hood/sensor/sign units), each was withdrawn from its final position along ±X/±Y/±Z in 3 mm steps up to 210 mm against live B-Rep (`cad/tmp/ir_seq_probe*.py`, results `cad/tmp/ir_seq_blockers*.json`, `ir_seq2.json`, `ir_seq7.json`). A unit can go in at a given step iff some direction is blocked only by parts installed later. Compound checks: cage drop, M7 slide, DS-plate tubes. Belts/springs treated as flexible.
+
+| Finding | Evidence | Fix (manual) |
+|---|---|---|
+| 142 mm Gecko 2 shaft cannot be fed in on the robot | needs 141 mm axial run; right-mid tower at 108 mm, Expansion Hub plate 54 mm, 3125 9 mm | Bench cage: deck + 3125 + feet + both shrouds + Gecko 2 (15.3, 16.1, 16.2) |
+| Shrouds float if set in loose (user report) | no J-chute bolts; only deck inserts | Shrouds bolted under the deck on the bench (16.1) |
+| Cage drop blocked by M7 | 20T hit at 18 mm, bare shaft 30 mm; 0 hits with 20T off + M7 ≥25 mm outboard | 17.1 pull 20T / slide M7 out; 17.2 re-seat (0 hits) |
+| Step 11.2 vs cage / Gecko 1 | left stage-1 20T hits cage at 60 mm; left stub must enter from inboard (S1 cage blocks outboard at 33 mm) and Gecko 1 wheel blocks inboard path | 11.2 done after 17.2, before 18.2 |
+| 16.1 timing | DS plate drops in only with J2 shaft + M8 out; Gecko 1 arm needs M8 out; right shroud needs Gecko 1 out | 18.1 saddle + DS plate → 18.2 Gecko 1 + pulleys + J2 from outboard → 18.3 M8 motor LAST (all 0 hits) |
+| ballCount2 / throatColor access | bc2 blocked by M7 saddle at 18 mm; throat ~2 mm past Exp Hub | 3 shroud sensors fitted on the bench (16.1); cage+sensors drop 0 hits |
+| lip sensor + adapter | wheel 5 3 mm above, funnel wing at side | fitted in 17.2, before 11.2 |
+| Right DS tube (-60,240) | runs through a bore in the right foot bracket; boxed in once the plate is down | slide tube in from outboard before the right plate (21.2) |
+| Left DS tubes | (-46,330) over M5 20T, (48,262) in front of main 20T | left tubes after left 20Ts + 260 belt (22.1); plates alone drop 0 hits |
+| S6 4001 coupler | boxed in by servo + stub + bearing once the cradle is in | coupler onto right hood stub in 24.1, cradle slides on (24.2, 0 hits) |
+| Everything else in 19.x–30.x | free direction exists in the written order | unchanged |
+
+Manual: 64 substeps (old 16.3 merged; new 15.3/17.2/18.2/18.3), rebuilt PDF.
